@@ -1,0 +1,195 @@
+# Artifact 5 Log: The Moonshot: GameTime
+
+GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo (React Native) codebase for iOS, Android and web, with Supabase for the database, auth and Realtime. It is a two-person team project. My teammate Reece (GitHub `rresnik2`) owns the repo, [rresnik2/gametime](https://github.com/rresnik2/gametime), leads the project and builds the app. I build the original browser games and the streaming backend. The web app is live at <https://gametime-gold.vercel.app/>, and our first original game, Ringward, is live at <https://ringward-umber.vercel.app>. It fills the Artifact 5 slot ("The Moonshot") on my portfolio's Artifacts page.
+
+**Sources.** I rebuilt this log from:
+
+- the repo's git history and GitHub's PR and issue lists (`gh pr list`, `gh issue list`, read-only), including who opened, reviewed and merged each PR,
+- the decision records in `docs/decisions/` (001 to 019 on `main`), `PHASE_1_PLAN.md` and the README,
+- my Claude Code session transcripts from Nov 15 to Dec 6 (my prompts and Claude's end-of-session summaries),
+- Phase 11 of my portfolio log (`logs/artifact-1-portfolio.md`) for the portfolio card.
+
+Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
+
+**Last updated:** 2026-12-06 (through commit `4660b79` on `main`, plus my open branches up to `74145a8`)
+
+---
+
+## 1. Origin: what started it and why
+
+GameTime is Reece's project. He wrote the product plan (`GameTime — Product Plan.pdf`, Nov 15) and set up the repo the same day: the Expo skeleton, design tokens and CI (`e46a11f`), then Supabase schema v1 with row-level security tests (`4ee2830`). The plan sets four class phases: (1) plan and design, (2) watch the feed, (3) go live and chat, (4) polish and demo. It also calls for one original browser game that streamers can play and stream inside the app.
+
+I joined with push access the same night. I had already built a browser game, The Biosphere Realm (my Artifact 2), so my first idea was to use it to test how the live and game features might work. I told Claude: *"could you push my game The Biospshere Realm, to test how the live feature or the game feauture might work"*. That became my first PR, [#5](https://github.com/rresnik2/gametime/pull/5). I picked GameTime as my Moonshot because it is the largest, most ambitious thing I'm part of: a real multi-platform product with live video, a database, two people and a real review process.
+
+## 2. Planning and analysis
+
+Most of the planning was Reece's, written as decision records and a phase plan. The parts that shaped my work:
+
+- **Phase 1 plan (Reece, Nov 15).** The goal for weeks 1–2 is that nobody is blocked on a decision, a design or setup, and that the riskiest path (OBS → video service → playback in the app on iOS, Android and web) is proven end to end. The gate demo was set for Fri Nov 27 and later moved to **Fri Dec 4** (Reece, Nov 30).
+- **Backlog (Reece, Nov 16, [#7](https://github.com/rresnik2/gametime/pull/7)).** 90 tickets for Phases 2–4 in `docs/backlog.md`, filed as issues #9–#90 and #93–#94, plus six game-networking tickets #102–#107 on Nov 17 (decision 010).
+- **Game concept scoring (Reece, decision 009, Nov 16–17).** My Biosphere Realm (PR #5) was weighed against three new concepts on eight criteria out of 40. Ringward scored 37; Biosphere scored 24 as is and 25 in a streaming mode, and failed "readable on a phone stream" and "clear on swipe-in". Reece picked **Ringward re-themed as "shooting fish in a barrel"**: a goldfish turns a shield to block cannonballs, and viewers fire the cannonballs.
+- **D1 streaming spike (decision 001).** Reece did the playback half on Nov 17 ([#113](https://github.com/rresnik2/gametime/pull/113)): `expo-video` plays live HLS on the iOS Simulator and in Chrome, `hls.js` covers browsers without native HLS, first frame around 0.7–1.6 s on web. His cost estimate favored Amazon IVS. The ingest half (an IVS channel, OBS ingest, start/end events, latency, Android) is mine.
+- **Team split (Reece, decision 015, Nov 22).** Reece builds the app (feed, playback, auth, profiles, chat, Go Live screens, design, QA, demo). I build the original game and everything that happens when someone goes live (provider and ingest, webhooks, viewer counts, OBS settings and guide, the game's sessions and Realtime policies). By folder: he owns `src/`, I own `games/` and `supabase/functions/`. The backlog split 59 issues (100 points) to him and 31 (53 points) to me. Each side's changes go through a PR the other reviews.
+- **My own priority rankings.** On Nov 28 and Dec 2 I asked Claude to rank my assigned issues: *"rank all these issues on the order to work on... consider how many issues its unblocks"*. The Dec 2 analysis counted every open issue downstream of each one through the "Depends on" fields. It found that my top priority wasn't any of my 35 issues but the D1 spike: the gate demo depended on it, and it blocked 6 of my issues and 21 downstream issues, 8 of them Reece's. After D1, #59 (the create-ingest Edge Function) unblocked the most (21).
+- **Scope changes (Reece).** Decision 016 (Nov 29) moved seven tickets to Phase 3, including my online duo (#105). Decisions 017 and 018 (Nov 30) put The Biosphere Realm back into the MVP alongside Ringward, with networked viewer "omens", which added six tickets (#127–#132), five of them mine.
+
+## 3. Timeline
+
+### Phase 1: Repo setup and my first PR (Nov 15–16)
+
+**Reece:** the Expo skeleton and CI (`e46a11f`), Supabase schema, seed and RLS tests (`4ee2830`), then four PRs that evening: Vercel preview deploys ([#1](https://github.com/rresnik2/gametime/pull/1)), EAS build profiles ([#2](https://github.com/rresnik2/gametime/pull/2)), the hosted Supabase project ([#3](https://github.com/rresnik2/gametime/pull/3)) and handover notes for agents and teammates ([#4](https://github.com/rresnik2/gametime/pull/4)).
+
+**Me:** I asked Claude to *"analyze everything in this repo and tell me about it"*, then to push The Biosphere Realm as a test game.
+
+- **Added:** [#5](https://github.com/rresnik2/gametime/pull/5), "Add The Biosphere Realm as a candidate original game" (`946a974`). Claude copied the playable game into `games/the-biosphere-realm/`, added a local test-data row, had the linter skip `games/`, and updated the handover notes. All four CI checks passed, and Reece merged it on Nov 16.
+- **Changed:** the first commit and PR description carried Claude co-author and "Generated with" lines. On *"Yes, remove it"*, Claude rewrote the commit under my name only and force-pushed with a lease. Since then every GameTime commit and PR goes out under my name only.
+- **Added (portfolio):** the same night I added GameTime as Artifact 5 on my portfolio ([Sudip-Portfolio PR #2](https://github.com/SudipKing/Sudip-Portfolio/pull/2), `16bd35f`, merged as `58670a0`).
+
+### Phase 2: Reece's design sprint and the game pick (Nov 16–17)
+
+All of this was Reece's work:
+
+- **Added:** the GameTime mark, app icons and splash ([#6](https://github.com/rresnik2/gametime/pull/6)), the Phases 2–4 backlog and issue-filing script ([#7](https://github.com/rresnik2/gametime/pull/7)), low-fidelity wireframes for every MVP screen ([#91](https://github.com/rresnik2/gametime/pull/91)).
+- **Analysis:** game concepts, the Ringward design and a greybox with viewer raids and duo ([#8](https://github.com/rresnik2/gametime/pull/8)), mockups of the top three concepts ([#98](https://github.com/rresnik2/gametime/pull/98)), and decision 009 picking Ringward as fish in a barrel ([#108](https://github.com/rresnik2/gametime/pull/108), [#109](https://github.com/rresnik2/gametime/pull/109)).
+- **Changed:** vertical feed with landscape streams rotating when joined (decision 011, [#92](https://github.com/rresnik2/gametime/pull/92)); the game may be quick or long-form, replacing the 1–3 minute round limit (decision 012, [#96](https://github.com/rresnik2/gametime/pull/96)); game networking tickets (decision 010, [#100](https://github.com/rresnik2/gametime/pull/100)).
+- **Added:** Jev (TypeSafe) as a dev-time judgment tool and CI failure triage (decision 013, [#99](https://github.com/rresnik2/gametime/pull/99), [#101](https://github.com/rresnik2/gametime/pull/101)).
+- **Analysis:** D1 playback spike and cost estimate ([#113](https://github.com/rresnik2/gametime/pull/113)).
+
+### Phase 3: A shared session engine (Nov 22)
+
+My Biosphere Realm lost the game pick, but I still wanted both games, and any future game, to follow the same rules for who can act. I asked Claude: *"Can you come up with a framework and engin, with rules that can be reused for each game. I'd like there to be an optional role or host, players, viewers, and AI's... run a test by applying it to the Biosphere Realm."* I reviewed it locally first, then said *"push it"*.
+
+- **Added:** [#114](https://github.com/rresnik2/gametime/pull/114) (`a0cbc88`): `games/engine/gametime-engine.js` with four roles (optional host, players, viewers, AIs) and twelve house rules: actions applied between simulation steps, every action checked twice, refusals as plain sentences, one viewer budget that doesn't grow with the audience, choices instead of free text, signed-out viewers watch only, host safety controls, AIs under the same rules as people, a one-line status for swipe-ins, and a log. Each game supplies a small adapter.
+- **Analysis:** applied to The Biosphere Realm as the test. Players and AIs rule kingdoms, viewers send omens, the host holds the controls, and a `?session` demo mode simulates people. 31 tests ran in a new CI job; 5 viewers and 500 viewers produced the same 12 omens; in a 10-year AI run every AI move was accepted.
+- Because the repo froze scope at the MVP, Claude wrote it up as decision 014 marked **Proposed** for Reece to decide. Reece's answer on Nov 30 was "maybe", and it is still Proposed.
+- **Reece**, same day: decision 015, the team-of-two split ([#115](https://github.com/rresnik2/gametime/pull/115)).
+
+### Phase 4: Ringward deploy, CI and core loop (Nov 26–28)
+
+- **Added:** [#116](https://github.com/rresnik2/gametime/pull/116), a standalone Vercel config for Ringward, and [#117](https://github.com/rresnik2/gametime/pull/117), CI that publishes the Ringward build and docs for Vercel previews. Both opened Nov 26 (no transcript survives) and merged Nov 28.
+- **Fixed:** #117 had been stacked on #116's branch, and its base was never switched to `main`, so it merged into `chore/ringward-vercel` instead of `main`. Claude caught this on Nov 28. A direct PR ([#118](https://github.com/rresnik2/gametime/pull/118)) had conflicts because `main` held the squashed version of #116, so it was closed and replaced by [#119](https://github.com/rresnik2/gametime/pull/119), which applied only #117's commit onto `main` (`3c34fbf`).
+- **Fixed / Added:** [#120](https://github.com/rresnik2/gametime/pull/120), Ringward core loop (`caf4a77`) for issue [#28](https://github.com/rresnik2/gametime/issues/28). Most of the loop already existed in Reece's greybox, so the work was the 60 fps target. On my laptop at 1080p it ran at 55–57 fps. Testing one effect at a time found the cause: a full-screen `multiply` fill for the old-film sepia wash on every frame. Moving the wash to a CSS layer over the canvas gave a steady 60 fps for solo, duo and FRENZY! with 20 simulated viewers. It also added an fps meter (`F` or `?fps`) and a raid win card that says how many throwers you beat.
+
+### Phase 5: Game sessions, OBS guide, and reviewing Reece's PRs (Nov 29–Dec 1)
+
+I said *"start on the next issue"*. Claude took [#102](https://github.com/rresnik2/gametime/issues/102) itself and handed [#68](https://github.com/rresnik2/gametime/issues/68), a docs-only task with no shared files, to a subagent.
+
+- **Added:** [#123](https://github.com/rresnik2/gametime/pull/123) (`0aef789`): a `game_sessions` table (one row per Ringward stream) and Realtime channel policies. On `ringward:<stream_id>`, signed-in users receive while live and only the streamer sends. `ringward-duo:<stream_id>` is limited to the streamer and their partner. 26 database tests. Docker can't run on my PC (virtualization is off in firmware), so the generated types were written by hand and CI was the first place the tests ran.
+- **Fixed:** the first CI run failed on a typo in the test fixtures, not the migration (`6ee4f59`). Auto-fix watched the PR after that.
+- **Added:** [#124](https://github.com/rresnik2/gametime/pull/124) (`ea48a11`): `docs/obs-setup.md` with OBS settings (1280×720, 2,500 Kbps, 2 s keyframes), seven steps of in-app guide copy for Reece's Go Live screen, error copy, eight values marked as waiting on D1, and six questions for Reece.
+- On Nov 30 I asked which of the eight open PRs needed merging first. I reviewed, approved and merged Reece's [#122](https://github.com/rresnik2/gametime/pull/122) (sign-up, log-in, session), [#125](https://github.com/rresnik2/gametime/pull/125) (Ringward production URL), [#133](https://github.com/rresnik2/gametime/pull/133) (Terms of Service and Community Guidelines), [#126](https://github.com/rresnik2/gametime/pull/126) (decisions 017 and the Dec 4 gate), [#134](https://github.com/rresnik2/gametime/pull/134) (decision 019, the AWS account) and [#121](https://github.com/rresnik2/gametime/pull/121) (one required approval, auto-delete merged branches, the stacked-PR pitfall). Claude rebased the ones that conflicted. Reece merged my #123 and #124 that night.
+- **Reece**, same days: decision 016 (Phase 2 scope cut), decisions 017 and 018 (Biosphere back in the MVP with viewer omens), decision 019 (a separate AWS member account, `gametime-streaming`, in us-west-2, with IAM Identity Center sign-in).
+
+### Phase 6: Closing issues properly and a batch of game PRs (Dec 2)
+
+- I merged Reece's [#135](https://github.com/rresnik2/gametime/pull/135), which recorded pushing my game-sessions migration to the hosted database, closing [#102](https://github.com/rresnik2/gametime/issues/102).
+- **Analysis:** the issue ranking described in section 2, with D1 at the top.
+- **Changed:** I asked Claude to close #27, #28 and #36. It closed them by hand while some checklist items were still open. I pushed back: *"make sure to do a pr to close each issue? U are doing/fixing the issue right rather than close and forget?"* Claude reopened them and opened [#136](https://github.com/rresnik2/gametime/pull/136) (#27), [#137](https://github.com/rresnik2/gametime/pull/137) (#28, waiting on a 60 fps check on the OBS capture machine) and [#138](https://github.com/rresnik2/gametime/pull/138) (#36, waiting on confirming the Supabase variables in Vercel). Since then issues only close through a PR with "Closes #N".
+- Then I said: *"start working on #29 round flow, also have subagents start working on the low priority issues"*. Claude did #29, subagents did the others, and Claude checked each PR's CI and diff itself:
+  - **Added:** [#142](https://github.com/rresnik2/gametime/pull/142), round flow for [#29](https://github.com/rresnik2/gametime/issues/29): a session best score with "NEW BEST!", R to restart at once, and the controls on the title card. **Changed:** the best score used to be saved in the browser, which broke the ticket's "no saves" rule, so it now lasts for the session only; the PR asks Reece to confirm.
+  - **Added:** [#139](https://github.com/rresnik2/gametime/pull/139), a deployable static build of The Biosphere Realm for its own Vercel project (#130).
+  - **Added:** [#140](https://github.com/rresnik2/gametime/pull/140), the production games list and `games.play_url` (#58). It flagged that the other nine games are placeholders, two colors clash, and there's no cover art yet.
+  - **Added:** [#141](https://github.com/rresnik2/gametime/pull/141), Biosphere session switches and Realtime channel policies (#128).
+- In the evening, *"start on the next issuses and minor ones"*:
+  - **Added:** [#143](https://github.com/rresnik2/gametime/pull/143), Ringward host sign-in and stream channel (#103): press H, sign in, and the game finds your stream, creates or reuses its `game_sessions` row and joins the channel, retrying from 1 s to 30 s if the connection drops.
+  - **Fixed:** on #143, adding the Supabase library on Windows made npm drop Linux-only optional packages from the lockfile, which broke CI's install (`8ac934e`). Also on #143, the host panel's sign-in form still showed when it should have been hidden, because a CSS rule overrode the hide (`b3bf809`).
+  - **Added:** [#144](https://github.com/rresnik2/gametime/pull/144), Ringward sound (#64): every sound synthesized in code (cannon thump, shield clang, BONK, win fanfare, slide whistle, a ragtime loop that speeds up in FRENZY!), a limiter so bursts can't clip in OBS, and mute and volume keys.
+  - **Added:** [#145](https://github.com/rresnik2/gametime/pull/145), viewer raids on the host (#104): launches checked against the round state, a 4 s cooldown and a queue of 8, with a Viewer raids switch in the host panel.
+  - **Added:** [#146](https://github.com/rresnik2/gametime/pull/146), online duo partner (#105): invite links in a locked table, partner input at about 30 Hz and host state at about 20 Hz, under 1 KB per update, and a round won under 75 ms of simulated delay each way. Kept as a draft after Reece's decision 021 (merged Dec 4) parked online duo and moved sound into Phase 2.
+- Claude then posted a summary of all 11 open PRs on [#142](https://github.com/rresnik2/gametime/pull/142), tagging Reece, with merge order and what each needed first. Reece reviewed the batch on Dec 3 and requested changes on #137, #138, #140, #143 and #145.
+
+### Phase 7: The D1 streaming spike (Dec 2–6)
+
+This is my part of the Phase 1 gate: prove that OBS can push video into a provider and that start/end events come back.
+
+- **Dec 2.** *"start on the D1 streaming spike"*. Claude installed the AWS CLI and OBS Studio and started the AWS SSO sign-in in a terminal tab. I didn't have the access portal URL handy and had to leave (*"i have to leave, well resume tis later"*), so it paused at the sign-in with nothing created in AWS.
+- **Dec 4 (gate demo day).** Two fresh sign-in attempts. The browser step worked, but AWS reported no accounts available to me, so the problem was access on Reece's side. Claude drafted a message for me to send him. I don't have a record of the gate demo itself.
+- **Dec 6, morning.** After Reece said he'd fixed the access, the sign-in worked and the `gametime` CLI profile was saved, set to us-west-2. Then every IVS, EventBridge and CloudWatch Logs call in us-west-2 failed with an explicit deny from an organization service control policy. I asked why Claude was testing in another region; it had run read-only list calls in us-east-1 and us-east-2 to diagnose, and only us-east-2 was allowed, which showed a region lock. IVS isn't offered in us-east-2, so switching regions wasn't an option. Reece changed the policy the same morning.
+- **Added (AWS, us-west-2, tagged `project=gametime`, `purpose=d1-spike`):** an EventBridge rule `gametime-d1-spike-stream-state` that catches every IVS Stream State Change event, a CloudWatch log group `/aws/events/gametime-d1-spike` with 7-day retention, and a resource policy letting EventBridge write to it.
+- **Not created:** the IVS channel. AWS rejected `create-channel` with `PendingVerification` because the new account is still being verified. That evening I was told the account was verified and Claude retried, but AWS still returned the same error. So there is still no channel, no OBS ingest test and no latency number.
+
+### Phase 8: Merging Reece's app PRs and a privacy fix (Dec 4–6)
+
+- **Dec 4.** I asked which of Reece's open PRs were good to merge and had Claude review them. I posted approvals on [#147](https://github.com/rresnik2/gametime/pull/147), [#148](https://github.com/rresnik2/gametime/pull/148), [#150](https://github.com/rresnik2/gametime/pull/150), [#151](https://github.com/rresnik2/gametime/pull/151) and [#152](https://github.com/rresnik2/gametime/pull/152), and requested changes on [#149](https://github.com/rresnik2/gametime/pull/149) (StreamPlayer reported "playing" when stuck on its first frame) and [#153](https://github.com/rresnik2/gametime/pull/153) (device game picks copied into the account again on every sign-in, including onto a different account on a shared device). #147 merged. Claude stopped at #148: updating it from `main` dismissed my approval, and re-approving its own conflict fix would have skipped the review the rule exists for.
+- **Dec 6, evening.** *"review all the open PRs that reece opened and merge them in order. make sure its safe to merge and breaks nothing."* After checking Reece's fixes on #149 and #153, I merged seven in dependency order: [#148](https://github.com/rresnik2/gametime/pull/148) (decision 023), [#150](https://github.com/rresnik2/gametime/pull/150) (remove the Squads tab), [#149](https://github.com/rresnik2/gametime/pull/149) (StreamPlayer), [#151](https://github.com/rresnik2/gametime/pull/151) (feed data), [#152](https://github.com/rresnik2/gametime/pull/152) (age gate), [#153](https://github.com/rresnik2/gametime/pull/153) (onboarding and device favorites) and [#155](https://github.com/rresnik2/gametime/pull/155) (AWS access notes). Only doc tables conflicted, and each passed CI before merging. `main` ended at `4660b79`.
+- I requested changes on [#154](https://github.com/rresnik2/gametime/pull/154) (live feed: a refresh loop with no limit and an off-screen stream playing after a refresh), [#156](https://github.com/rresnik2/gametime/pull/156) (profiles) and [#157](https://github.com/rresnik2/gametime/pull/157) (app tests).
+- I couldn't push #151's database changes to the hosted project because my Supabase account isn't in the GameTime org, so I asked Reece on #151 to run the push.
+- **Fixed:** a reviewer had noticed that `is_blocked_by` was callable through the public API, so anyone could check whether any user had blocked any other. I opened issue [#158](https://github.com/rresnik2/gametime/issues/158) and the fix, [#159](https://github.com/rresnik2/gametime/pull/159), which moves the check into a private schema the API doesn't serve while chat and the feeds still use it. All seven CI checks pass; it is waiting on Reece's approval and a database push after merge.
+
+## 4. Features
+
+Mine first, then Reece's main features for context.
+
+| Feature | What it does | Added (date, commit) |
+|---|---|---|
+| The Biosphere Realm in the repo | My god-sim game as a candidate original game in `games/` | Nov 16, `946a974` ([#5](https://github.com/rresnik2/gametime/pull/5)) |
+| Shared session engine | Roles (host, players, viewers, AIs) and twelve house rules any game can use through an adapter; tested on Biosphere | Nov 22, `a0cbc88` ([#114](https://github.com/rresnik2/gametime/pull/114)) |
+| Ringward standalone deploy and CI build | Own Vercel project and a CI job that tests and publishes the game build | Nov 28, `e9d6526`, `3c34fbf` ([#116](https://github.com/rresnik2/gametime/pull/116), [#119](https://github.com/rresnik2/gametime/pull/119)) |
+| Ringward 60 fps, fps meter, raid win card | Steady 60 fps at 1080p; `?fps` meter; win card shows throwers beaten | Nov 28, `caf4a77` ([#120](https://github.com/rresnik2/gametime/pull/120)) |
+| Game sessions and channel policies | `game_sessions` table, raid and duo channel rules, 26 tests | Nov 30, `0aef789` ([#123](https://github.com/rresnik2/gametime/pull/123)) |
+| OBS setup guide | OBS settings, in-app guide copy and error copy | Nov 30, `ea48a11` ([#124](https://github.com/rresnik2/gametime/pull/124)) |
+| Ringward round flow | Session best, R to restart, controls on title card | Dec 2, `2daf2c7` ([#142](https://github.com/rresnik2/gametime/pull/142), open) |
+| Biosphere deploy, games list, Biosphere channels | Static build for Vercel; production `games` rows and `play_url`; Biosphere session switches and policies | Dec 2, `534163f`, `6b3a316`, `69f8ed8` ([#139](https://github.com/rresnik2/gametime/pull/139)–[#141](https://github.com/rresnik2/gametime/pull/141), open) |
+| Host sign-in, sound, raids, online duo | Host joins its stream's channel; synthesized audio; networked viewer raids; invite-link duo | Dec 2, `8cb251b`, `73cc337`, `03d5bd2`, `74145a8` ([#143](https://github.com/rresnik2/gametime/pull/143)–[#146](https://github.com/rresnik2/gametime/pull/146), open) |
+| D1 spike event logging (AWS) | EventBridge rule and log group for IVS stream start/end in us-west-2 | Dec 6 (AWS, not in git) |
+| Private `is_blocked_by` | Moves the block check out of the public API | Dec 6, [#159](https://github.com/rresnik2/gametime/pull/159) (open) |
+| App skeleton, CI, schema (Reece) | Expo app with five tabs, CI, Supabase schema v1 with RLS | Nov 15, `e46a11f`, `4ee2830` |
+| Sign-up, log-in, session (Reece) | Auth for the app | Nov 30, `d4aa6dc` ([#122](https://github.com/rresnik2/gametime/pull/122)) |
+| StreamPlayer, feed data, age gate, onboarding (Reece) | HLS playback on iOS/Android/web; ranked feed RPCs; 13+ age gate; device favorites | Dec 6, `34703a3`, `192d591`, `3fdabfc`, `18dbbc8` ([#149](https://github.com/rresnik2/gametime/pull/149), [#151](https://github.com/rresnik2/gametime/pull/151)–[#153](https://github.com/rresnik2/gametime/pull/153)) |
+
+## 5. Bug fixes
+
+| Bug | Cause | Fix | Date / commit |
+|---|---|---|---|
+| Ringward at 55–57 fps at 1080p | Full-screen `multiply` blend for the sepia wash every frame | Moved the wash to a CSS layer over the canvas | Nov 28, `caf4a77` ([#120](https://github.com/rresnik2/gametime/pull/120)) |
+| CI build work landed on the wrong branch | #117 was stacked on #116 and never retargeted to `main` | Replayed #117's commit onto `main` in #119; closed the conflicting #118 | Nov 28, `3c34fbf` ([#119](https://github.com/rresnik2/gametime/pull/119)) |
+| Game-sessions test run failed in CI | Typo in the test fixtures from a find-and-replace | Qualified the last fixture insert, no bare select | Nov 29, `6ee4f59` ([#123](https://github.com/rresnik2/gametime/pull/123)) |
+| Best score saved in the browser | Went against the ticket's "no saves" rule | Best score kept for the session only | Dec 2, `2daf2c7` ([#142](https://github.com/rresnik2/gametime/pull/142), open) |
+| CI install failed on #143 | npm on Windows dropped Linux-only optional packages from the lockfile | Rebuilt the lockfile from the base copy plus the new entries; noted in `AGENTS.md` | Dec 2, `8ac934e` |
+| Host panel sign-in form showed when hidden | A CSS rule overrode the hide | Fixed the rule | Dec 2, `b3bf809` |
+| Anyone could read anyone's block list | `is_blocked_by` was exposed through the public API | Moved it to a private schema | Dec 6, [#158](https://github.com/rresnik2/gametime/issues/158) / [#159](https://github.com/rresnik2/gametime/pull/159) (open) |
+| StreamPlayer said "playing" on a stuck first frame; onboarding re-copied device picks (Reece's code) | Found in my review on Dec 4 | Reece fixed both before I merged | Dec 6, `34703a3`, `18dbbc8` |
+
+## 6. Removed and abandoned
+
+- **The Biosphere Realm as the one MVP game** (Nov 17). It scored 24/40 and lost to Ringward in decision 009. It came back as a second MVP game in decisions 017 and 018 (Nov 30), with viewer omens.
+- **The 1–3 minute round limit** (Nov 16, decision 012). Reece dropped it for "a viewer who swipes in can tell what's happening within a few seconds".
+- **Caching full-screen gradients** (Nov 28). Tried as an fps fix; it ran slower (about 50 fps), so it was reverted.
+- **PR #118** (Nov 28). Closed because of conflicts and replaced by #119.
+- **Closing issues by hand** (Dec 2). Claude closed #27, #28 and #36 directly; I had them reopened and closed through PRs #136–#138 instead.
+- **The saved best score** in Ringward (Dec 2, #142). Replaced with a per-session best.
+- **Online duo for the MVP** (Nov 29 and Dec 4, decisions 016 and 021, Reece). Moved out of Phase 2 and parked; my #146 stays a draft. Local keyboard duo stays.
+- **The Squads tab** (Reece, decision 023, [#150](https://github.com/rresnik2/gametime/pull/150), Dec 6).
+- **"Second original game" on the v2 list** (decision 017). Removed because Biosphere is now in the MVP.
+- **Reece's test PR [#112](https://github.com/rresnik2/gametime/pull/112)** (Nov 17), a CI triage check, closed by design.
+
+## 7. Decisions
+
+- **Split by area and folder (decision 015, Reece).** Reece owns the app and `src/`; I own the games, `games/`, `supabase/functions/` and the streaming backend. Two people rarely edit the same files, and each reviews the other's PRs.
+- **Ringward, re-themed as fish in a barrel, as the main game (decision 009, Reece).** It scored highest on readability on a phone stream and clarity on swipe-in.
+- **Propose the session engine instead of just shipping it (decision 014, mine).** The repo freezes scope at the MVP, so I wrote it as "Proposed" and left the call to the project lead. It is still open.
+- **Amazon IVS in a separate AWS member account, us-west-2 (decisions 001 and 019, Reece).** Cheaper by his estimate, closest IVS region to the database, and nothing runs in the management account.
+- **Close issues only through a PR with "Closes #N" (mine, Dec 2).** Closing by hand hid unfinished checklist items.
+- **Sole authorship on GitHub (mine).** No Claude co-author or "Generated with" lines in commits or PRs.
+- **Rank my issues by how much they unblock (mine).** That's why D1 and #59 moved to the top, ahead of game polish.
+- **Don't let Claude re-approve its own conflict fixes (Dec 4).** When updating a branch dismissed my approval, a fresh approval had to be given for the new commit instead of being skipped.
+- **Leave hosted database pushes and AWS changes to an explicit go-ahead.** Pushes to the hosted Supabase project and anything created in AWS were done only after I approved them, and Reece runs the pushes I can't.
+- **Two MVP games, with Ringward first (decisions 017 and 018, Reece).** If the games fall behind, Biosphere's networked omens are cut first.
+
+## 8. Where it stands / next
+
+**Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, StreamPlayer and feed data merged; Ringward at <https://ringward-umber.vercel.app> with the 60 fps core loop. My game-sessions migration is on the hosted database.
+
+**Blocked:** the D1 spike. The AWS sign-in works, the org policy is fixed, and the EventBridge rule and log group exist in us-west-2, but IVS still says the account is pending verification. If it doesn't clear, Reece can open an Account and billing support case. Once it does: create the IVS channel, stream a test pattern with ffmpeg and OBS, measure latency, test on Android, and fill the eight D1 placeholders in the OBS guide. #59 (create-ingest) and #60 (webhook) come right after.
+
+**Waiting on Reece:** my open PRs [#136](https://github.com/rresnik2/gametime/pull/136)–[#146](https://github.com/rresnik2/gametime/pull/146) and [#159](https://github.com/rresnik2/gametime/pull/159), several with requested changes to address (#137, #138, #140, #143, #145); the database push for #151 (and later #140, #141, #146, #159); the 60 fps check on the OBS capture machine for #137; the Vercel settings for #138.
+
+**On Reece's side:** fixes for #154, #156 and #157, which I held with changes requested.
+
+**Later:** Playtest #1 (#31, needs real people), OBS screenshots for the guide (#68), and a live test of host sign-in, raids and duo against Supabase, which none of my game PRs have had yet because Docker doesn't run on my PC.
+
+## 9. Update history
+
+| Date | Change to this log |
+|---|---|
+| 2026-12-06 | Log created as one of five per-artifact logs |
