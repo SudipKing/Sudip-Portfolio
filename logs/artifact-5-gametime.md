@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-07 (through commit `4660b79` on `main`, plus my open branches up to `d21274e`)
+**Last updated:** 2026-12-07 (through commit `4660b79` on `main`, plus my open branches up to `02e18bd`)
 
 ---
 
@@ -116,13 +116,16 @@ This is my part of the Phase 1 gate: prove that OBS can push video into a provid
 - I couldn't push #151's database changes to the hosted project because my Supabase account isn't in the GameTime org, so I asked Reece on #151 to run the push.
 - **Fixed:** a reviewer had noticed that `is_blocked_by` was callable through the public API, so anyone could check whether any user had blocked any other. I opened issue [#158](https://github.com/rresnik2/gametime/issues/158) and the fix, [#159](https://github.com/rresnik2/gametime/pull/159), which moves the check into a private schema the API doesn't serve while chat and the feeds still use it. All seven CI checks pass; it is waiting on Reece's approval and a database push after merge.
 
-### Phase 9: The create-ingest function while IVS waits (Dec 7)
+### Phase 9: The create-ingest function and the video webhook while IVS waits (Dec 7)
 
 - *"while we wait on the case to be openeded, start working on the next issue"*. IVS was still refusing to make a channel while AWS verifies the account, so I moved to [#59](https://github.com/rresnik2/gametime/issues/59) (P3-VID-01), the next thing on my critical path and most of which doesn't need a live channel.
 - **Added:** [#163](https://github.com/rresnik2/gametime/pull/163) (`d21274e`), the `create-live-stream` Edge Function. A streamer's first call creates an IVS Basic low-latency channel and stores the OBS server, stream key and playback URL in `stream_keys`; later calls just return them. A reset action stops any live broadcast and rotates the key. Only signed-in users who are 16+ get one, and provider errors stay in the function log. IVS calls are signed with SigV4 written against Web Crypto, so there's no AWS SDK and the code runs under Node for tests as well as in Deno.
 - **Added:** a migration giving `stream_keys` `ingest_url` and `playback_url` columns, pgTAP tests that only the owner can read them, and 21 Node tests (`npm run test:functions`, now in CI), including AWS's published SigV4 test vectors.
 - **Changed:** the app's lint, typecheck and Jest now skip `supabase/functions/`.
-- Not done: running it against a real channel, the IAM secrets (#71), the database push and a deploy step (#70). So the PR says "Part of #59" instead of closing it.
+- Not done: running it against a real channel, the IAM secrets (#71), the database push and a deploy step (#70). So the PR says "Part of #59" instead of closing it. CI passed on all checks, including the database job, so my hand-edited types were right.
+- *"start on the next issue, #60 the webhook"*. **Added:** [#164](https://github.com/rresnik2/gametime/pull/164) (`02e18bd`), stacked on #163 because it needs the new `playback_url` column. The `video-webhook` function takes IVS stream start/end events from EventBridge and refuses anything without a shared secret header. EventBridge can't sign requests, so a secret over HTTPS stands in for a signature. The rules live in one database function, `apply_stream_event`, that only the service role can call: pending → live → ended, with repeats, an end that arrives before its start, and delayed events from older broadcasts all leaving the stream alone. 24 pgTAP checks and 11 more Node tests on example payloads shaped like the IVS docs.
+- Found a gap for Reece's Go Live screen: if a streamer starts OBS before tapping Go Live, the start event comes before the stream exists, so it stays pending. I flagged it in the PR; for now the guide should say to tap Go Live first.
+- Not done for #60: the EventBridge connection and API destination in AWS (I'll approve those first), the secret (#71), real recorded events and the database push.
 
 ## 4. Features
 
@@ -144,6 +147,7 @@ Mine first, then Reece's main features for context.
 | App skeleton, CI, schema (Reece) | Expo app with five tabs, CI, Supabase schema v1 with RLS | Nov 15, `e46a11f`, `4ee2830` |
 | Sign-up, log-in, session (Reece) | Auth for the app | Nov 30, `d4aa6dc` ([#122](https://github.com/rresnik2/gametime/pull/122)) |
 | `create-live-stream` Edge Function | A streamer's persistent IVS ingest and stream key, plus key reset; 16+ only | Dec 7, `d21274e` ([#163](https://github.com/rresnik2/gametime/pull/163), open) |
+| `video-webhook` Edge Function | IVS start/end events move a stream pending → live → ended; idempotent, secret-checked | Dec 7, `02e18bd` ([#164](https://github.com/rresnik2/gametime/pull/164), open) |
 | StreamPlayer, feed data, age gate, onboarding (Reece) | HLS playback on iOS/Android/web; ranked feed RPCs; 13+ age gate; device favorites | Dec 6, `34703a3`, `192d591`, `3fdabfc`, `18dbbc8` ([#149](https://github.com/rresnik2/gametime/pull/149), [#151](https://github.com/rresnik2/gametime/pull/151)–[#153](https://github.com/rresnik2/gametime/pull/153)) |
 
 ## 5. Bug fixes
@@ -182,7 +186,8 @@ Mine first, then Reece's main features for context.
 - **Sole authorship on GitHub (mine).** No Claude co-author or "Generated with" lines in commits or PRs.
 - **Rank my issues by how much they unblock (mine).** That's why D1 and #59 moved to the top, ahead of game polish.
 - **Don't let Claude re-approve its own conflict fixes (Dec 4).** When updating a branch dismissed my approval, a fresh approval had to be given for the new commit instead of being skipped.
-- **Build #59 before D1 clears (Dec 7).** The function only needs IVS's documented API, so I wrote and tested it against that and left the live check for when the account is verified.
+- **Build #59 and #60 before D1 clears (Dec 7).** Both only need IVS's documented API and event format, so I wrote and tested them against that and left the live checks for when the account is verified.
+- **A shared secret header for the webhook (Dec 7).** IVS events come through EventBridge, which can't sign requests, so the API destination sends a secret that the function checks.
 - **Leave hosted database pushes and AWS changes to an explicit go-ahead.** Pushes to the hosted Supabase project and anything created in AWS were done only after I approved them, and Reece runs the pushes I can't.
 - **Two MVP games, with Ringward first (decisions 017 and 018, Reece).** If the games fall behind, Biosphere's networked omens are cut first.
 
@@ -190,7 +195,7 @@ Mine first, then Reece's main features for context.
 
 **Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, StreamPlayer and feed data merged; Ringward at <https://ringward-umber.vercel.app> with the 60 fps core loop. My game-sessions migration is on the hosted database.
 
-**Blocked:** the D1 spike. The AWS sign-in works, the org policy is fixed, and the EventBridge rule and log group exist in us-west-2, but IVS still says the account is pending verification. If it doesn't clear, Reece can open an Account and billing support case. Once it does: create the IVS channel, stream a test pattern with ffmpeg and OBS, measure latency, test on Android, and fill the eight D1 placeholders in the OBS guide. #59's function is written and in review as [#163](https://github.com/rresnik2/gametime/pull/163), waiting on a live channel to test against; #60 (webhook) comes next.
+**Blocked:** the D1 spike. The AWS sign-in works, the org policy is fixed, and the EventBridge rule and log group exist in us-west-2, but IVS still says the account is pending verification. If it doesn't clear, Reece can open an Account and billing support case. Once it does: create the IVS channel, stream a test pattern with ffmpeg and OBS, measure latency, test on Android, and fill the eight D1 placeholders in the OBS guide. #59's function is written and in review as [#163](https://github.com/rresnik2/gametime/pull/163), waiting on a live channel to test against; #60's webhook is in review as [#164](https://github.com/rresnik2/gametime/pull/164), stacked on #163; it also needs the EventBridge connection and API destination created in AWS. Reece's Go Live screen should tell streamers to tap Go Live before starting OBS.
 
 **Waiting on Reece:** my open PRs [#136](https://github.com/rresnik2/gametime/pull/136)–[#146](https://github.com/rresnik2/gametime/pull/146) and [#159](https://github.com/rresnik2/gametime/pull/159), several with requested changes to address (#137, #138, #140, #143, #145); the database push for #151 (and later #140, #141, #146, #159); the 60 fps check on the OBS capture machine for #137; the Vercel settings for #138.
 
@@ -204,3 +209,4 @@ Mine first, then Reece's main features for context.
 |---|---|
 | 2026-12-06 | Log created as one of five per-artifact logs |
 | 2026-12-07 | Phase 9: #59's create-live-stream function (PR #163) |
+| 2026-12-07 | Phase 9: #60's video webhook (PR #164) |
