@@ -133,6 +133,7 @@ This is my part of the Phase 1 gate: prove that OBS can push video into a provid
 - *"Yes, do #50"*. That's one of Reece's small app tickets. Partway through I found that Reece's decision 032, from the same day, had cut #50 to v2. I chose to finish it anyway and leave the call to him.
 - **Added:** [#189](https://github.com/rresnik2/gametime/pull/189) (`99b490d`), "Share a stream". There's a Share button on the feed card's action rail: the system share sheet on iOS and Android, and on web the browser's share sheet or a copied link with "Link copied". Links are `/stream/<id>`. The new `/stream/[id]` route opens a live stream in the Live tab, opens an ended one on the streamer's profile, and shows "Stream not found" for a bad id. A first-time visitor keeps the stream through onboarding, and `vercel.json` rewrites `/stream/:id` to the static page. There are 9 new tests.
 - Not done: https links don't open the native app yet (that needs universal/app links and a new build), and I haven't tried it by hand on a device. On my Windows checkout the legal-docs test fails, on `main` too, because of CRLF line endings, not this change. The PR can't merge without Reece's approval, and he has to decide whether share comes back into Phase 3.
+- *"Their are 45 issues assigned to Reece. Go thru them and make a list on what to prioritize first ... Reece is tking a break"*. **Analysis:** I ranked Reece's 45 open issues against PHASE_3_PLAN.md's order of work and each ticket's dependencies. What blocks us most while he's away isn't a ticket. It's that `main` needs his approval to merge, and only he can reach the Supabase org (deploys, secrets, SMTP for #186). Of his tickets, the Go Live chain (#39 → #40 → #41 → #42) comes first, since it calls my functions and unblocks my own #62 and #67. Next come chat and the safety tickets before the usability test, then Discover and the Raid/Omen sheets. #32, #17, #15/#20 and #93 are the first to cut. Phase 4 waits until after Jan 8.
 
 ### Phase 11: Six agents on every open issue of mine (Dec 9–10)
 
@@ -236,6 +237,8 @@ Mine first, then Reece's main features for context.
 
 **Mine, in person:** the 60 fps check on the OBS machine (#28), OBS and phone readability tests and the 5-second test (#30, #131), the 10 OBS screenshots (#68), the gameplay recording (#81), and end-to-end runs of host sign-in and raids against local Supabase before #143 and #145 merge.
 
+**While Reece is on a break:** I take his Go Live chain first (#39 → #40 → #41 → #42), then chat (#54, #43) and the safety tickets. Before he goes, he needs to say how my PRs get merged without his review, and add me to the Supabase org.
+
 **Needs people:** playtest #1 (Reece, before Dec 15) for #65's tuning, then playtest #2 (#67) and the freeze (#80).
 
 ## 9. Update history
@@ -247,3 +250,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-07 | Phase 9: #60's video webhook (PR #164) |
 | 2026-12-10 | Phase 10: the small-issues check and #50's share a stream (PR #189) |
 | 2026-12-10 | Phase 11: six agents on every open issue; 15 PRs; section 8 rewritten |
+| 2026-12-10 | Phase 10: priority list for Reece's 45 open issues while he's on a break |
