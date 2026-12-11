@@ -134,6 +134,19 @@ This is my part of the Phase 1 gate: prove that OBS can push video into a provid
 - **Added:** [#189](https://github.com/rresnik2/gametime/pull/189) (`99b490d`), "Share a stream". There's a Share button on the feed card's action rail: the system share sheet on iOS and Android, and on web the browser's share sheet or a copied link with "Link copied". Links are `/stream/<id>`. The new `/stream/[id]` route opens a live stream in the Live tab, opens an ended one on the streamer's profile, and shows "Stream not found" for a bad id. A first-time visitor keeps the stream through onboarding, and `vercel.json` rewrites `/stream/:id` to the static page. There are 9 new tests.
 - Not done: https links don't open the native app yet (that needs universal/app links and a new build), and I haven't tried it by hand on a device. On my Windows checkout the legal-docs test fails, on `main` too, because of CRLF line endings, not this change. The PR can't merge without Reece's approval, and he has to decide whether share comes back into Phase 3.
 
+### Phase 11: Six agents on every open issue of mine (Dec 9–10)
+
+- *"start on the next issue, open its pr, then keep working on the next ones till all of them are closed … Use subagents to keep working"*. By then #163 and #164 had merged (Dec 8), and so had #140, #141 and #144. I had 27 open issues left. Claude split them into six workstreams, each run by an agent in its own worktree under the same rules: notes updated in the same PR, "Closes #N" only when every checklist item is done, no attribution lines, nothing pushed to the hosted database or created in AWS or Vercel, and no merging.
+- Mid-way I said *"if the pr doesnt need reece's review, merge it. If not just merge and keep working."* My account has push access but not admin, and `main` needs one approval, so nothing could merge without Reece. Every PR below is waiting on his review.
+- Retried the approved D1 channel on Dec 9. AWS still said `PendingVerification`, so nothing was created and every live test is still blocked.
+- **Fixed (process):** the agents picked numbers in parallel, so three PRs used migration `20261209000100` and three used decision 028. Claude gave each workstream its own range and the agents renamed theirs. Reece's Phase 3 plan (#187, Dec 10) then took 032. All six agents also stopped once when I hit my usage limit and were resumed after it reset.
+- **Changed:** [#143](https://github.com/rresnik2/gametime/pull/143), [#145](https://github.com/rresnik2/gametime/pull/145) and [#146](https://github.com/rresnik2/gametime/pull/146), Ringward host sign-in, raids and duo, with every point of Reece's Dec 3 reviews fixed. **Fixed:** a viewer named `__proto__` could skip the raid cooldown and fill the queue (now `Map`s, with tests); a revoked session looped "Reconnecting" forever instead of going back to sign-in. #146 stays a draft (decision 021) and decision 020 now has the Realtime budget: steady duo play uses about Supabase Free's whole per-second limit, which is for Reece to weigh.
+- **Added:** [#173](https://github.com/rresnik2/gametime/pull/173) (#70) Deno lint and type checks for Edge Functions in CI, plus the deploy runbook. The new check caught a real type error in my SigV4 code that the Node tests had missed. [#176](https://github.com/rresnik2/gametime/pull/176) (#107) the `ringward-launch` function and [#179](https://github.com/rresnik2/gametime/pull/179) (#129) `biosphere-omen`: signed-in viewers only, refused when the stream isn't live, raids or omens are off, or the streamer blocked them; a cooldown kept in the database; the name always taken from `profiles` (decision 030).
+- **Added:** [#174](https://github.com/rresnik2/gametime/pull/174) (#53, part of #61) decision 028's caps (Basic channel, 720p30 at about 2.6 Mbps, 4 hours a stream) and a pg_cron job that ends stale pending streams and over-cap live ones, with a `stop-streams` function to cut the broadcast at IVS. [#175](https://github.com/rresnik2/gametime/pull/175) (#57) `get_stream_summary` for the stream's owner. [#184](https://github.com/rresnik2/gametime/pull/184) (follow-up to #60) stops any broadcast that has no Go Live in the app, which also fixes the "OBS before Go Live" gap: OBS's own reconnect brings the stream up once the streamer taps Go Live.
+- **Added:** [#188](https://github.com/rresnik2/gametime/pull/188) (#63, part of #65, #30 and #58) Ringward's final art drawn in code, a title screen with its own logo, a cover image and migration, hit and score effects, and a phone-size readability pass. It held 60 fps at 1080p in headless Chrome on my laptop's GPU.
+- **Added:** [#180](https://github.com/rresnik2/gametime/pull/180) (#71) a runbook and scripts for the IAM user, function secrets and EventBridge webhook (decision 029); [#182](https://github.com/rresnik2/gametime/pull/182) (#68) the OBS error copy and an exact screenshot list; [#177](https://github.com/rresnik2/gametime/pull/177) (#79) the replay-loop script that stops when two real streams are live; [#183](https://github.com/rresnik2/gametime/pull/183) (#88) read-only cost scripts and a budget report template. **Changed:** [#137](https://github.com/rresnik2/gametime/pull/137) now leaves #28's 60 fps line unticked, as Reece asked.
+- **Removed:** a scratch draft PR, [#178](https://github.com/rresnik2/gametime/pull/178), used once to run the Deno checks across stacked branches, then closed.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
@@ -156,6 +169,13 @@ Mine first, then Reece's main features for context.
 | Sign-up, log-in, session (Reece) | Auth for the app | Nov 30, `d4aa6dc` ([#122](https://github.com/rresnik2/gametime/pull/122)) |
 | `create-live-stream` Edge Function | A streamer's persistent IVS ingest and stream key, plus key reset; 16+ only | Dec 7, `d21274e` ([#163](https://github.com/rresnik2/gametime/pull/163), open) |
 | `video-webhook` Edge Function | IVS start/end events move a stream pending → live → ended; idempotent, secret-checked | Dec 7, `02e18bd` ([#164](https://github.com/rresnik2/gametime/pull/164), open) |
+| Stream caps and housekeeping | 4-hour cap, pending streams ended after 30 min, over-cap broadcasts stopped at IVS | Dec 9, [#174](https://github.com/rresnik2/gametime/pull/174) (open) |
+| Stop unclaimed broadcasts | A broadcast with no Go Live is stopped; OBS reconnects once Go Live is tapped | Dec 9, [#184](https://github.com/rresnik2/gametime/pull/184) (open) |
+| Stream summary | Duration, peak viewers, new followers, chat and reactions for the owner | Dec 9, [#175](https://github.com/rresnik2/gametime/pull/175) (open) |
+| Viewer launch and omen functions | Server-checked raids and omens with cooldowns and real usernames | Dec 9, [#176](https://github.com/rresnik2/gametime/pull/176), [#179](https://github.com/rresnik2/gametime/pull/179) (open) |
+| Edge Functions in CI | Deno lint and type checks, deploy runbook | Dec 9, [#173](https://github.com/rresnik2/gametime/pull/173) (open) |
+| Ringward final art | Art drawn in code, title screen, cover image, hit and score effects | Dec 10, [#188](https://github.com/rresnik2/gametime/pull/188) (open) |
+| Streaming runbooks and scripts | IAM user and secrets, EventBridge webhook, replay loop, cost check | Dec 10, [#180](https://github.com/rresnik2/gametime/pull/180), [#177](https://github.com/rresnik2/gametime/pull/177), [#183](https://github.com/rresnik2/gametime/pull/183) (open) |
 | StreamPlayer, feed data, age gate, onboarding (Reece) | HLS playback on iOS/Android/web; ranked feed RPCs; 13+ age gate; device favorites | Dec 6, `34703a3`, `192d591`, `3fdabfc`, `18dbbc8` ([#149](https://github.com/rresnik2/gametime/pull/149), [#151](https://github.com/rresnik2/gametime/pull/151)–[#153](https://github.com/rresnik2/gametime/pull/153)) |
 
 ## 5. Bug fixes
@@ -168,6 +188,9 @@ Mine first, then Reece's main features for context.
 | Best score saved in the browser | Went against the ticket's "no saves" rule | Best score kept for the session only | Dec 2, `2daf2c7` ([#142](https://github.com/rresnik2/gametime/pull/142), open) |
 | CI install failed on #143 | npm on Windows dropped Linux-only optional packages from the lockfile | Rebuilt the lockfile from the base copy plus the new entries; noted in `AGENTS.md` | Dec 2, `8ac934e` |
 | Host panel sign-in form showed when hidden | A CSS rule overrode the hide | Fixed the rule | Dec 2, `b3bf809` |
+| A viewer named `__proto__` skipped the raid cooldown | Per-viewer state kept in a plain object keyed by username | `Map`s keyed by viewer id, with tests | Dec 9, [#145](https://github.com/rresnik2/gametime/pull/145) (open) |
+| Expired host session looped "Reconnecting" forever | No auth-state listener | Back to sign-in on sign-out; session checked before each retry | Dec 9, [#143](https://github.com/rresnik2/gametime/pull/143) (open) |
+| SigV4 helper failed Deno's type check | `hmac()` took a type Deno rejects; Node tests didn't type-check | Takes a `BufferSource` | Dec 9, [#173](https://github.com/rresnik2/gametime/pull/173) (open) |
 | Anyone could read anyone's block list | `is_blocked_by` was exposed through the public API | Moved it to a private schema | Dec 6, [#158](https://github.com/rresnik2/gametime/issues/158) / [#159](https://github.com/rresnik2/gametime/pull/159) (open) |
 | StreamPlayer said "playing" on a stuck first frame; onboarding re-copied device picks (Reece's code) | Found in my review on Dec 4 | Reece fixed both before I merged | Dec 6, `34703a3`, `18dbbc8` |
 
@@ -198,21 +221,22 @@ Mine first, then Reece's main features for context.
 - **A shared secret header for the webhook (Dec 7).** IVS events come through EventBridge, which can't sign requests, so the API destination sends a secret that the function checks.
 - **Leave hosted database pushes and AWS changes to an explicit go-ahead.** Pushes to the hosted Supabase project and anything created in AWS were done only after I approved them, and Reece runs the pushes I can't.
 - **Two MVP games, with Ringward first (decisions 017 and 018, Reece).** If the games fall behind, Biosphere's networked omens are cut first.
+- **Let agents work every issue in parallel, but no merging and no hosted changes (Dec 9).** Speed without giving up Reece's review or the go-ahead rule for the database, AWS and Vercel.
+- **One owner for migration and decision numbers (Dec 9).** Parallel agents collided twice, so numbers are handed out per workstream.
+- **Stop broadcasts that have no Go Live (Dec 9, decision 028 amendment).** It closes a billing leak and the "OBS before Go Live" gap at once; it never stops a stream that's already pending or live.
 - **Build #50 even though decision 032 cut it (Dec 10).** It was small and already half written when I found the cut, so I opened the PR and said up front that Reece decides whether it comes back into Phase 3 or waits for v2.
 
 ## 8. Where it stands / next
 
-**Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, StreamPlayer and feed data merged; Ringward at <https://ringward-umber.vercel.app> with the 60 fps core loop. My game-sessions migration is on the hosted database.
+**Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, the live feed, profiles and viewer counts; Ringward at <https://ringward-umber.vercel.app>. My create-live-stream and video-webhook functions (#163, #164) are merged and their migrations are on the hosted database, but neither is deployed or has run against IVS.
 
-**Blocked:** the D1 spike. The AWS sign-in works, the org policy is fixed, and the EventBridge rule and log group exist in us-west-2, but IVS still says the account is pending verification. If it doesn't clear, Reece can open an Account and billing support case. Once it does: create the IVS channel, stream a test pattern with ffmpeg and OBS, measure latency, test on Android, and fill the eight D1 placeholders in the OBS guide. #59's function is written and in review as [#163](https://github.com/rresnik2/gametime/pull/163), waiting on a live channel to test against; #60's webhook is in review as [#164](https://github.com/rresnik2/gametime/pull/164), stacked on #163; it also needs the EventBridge connection and API destination created in AWS. Reece's Go Live screen should tell streamers to tap Go Live before starting OBS.
+**Blocked on AWS:** IVS still says the account is pending verification (checked Dec 9). Until it clears there's no channel, no OBS ingest test, no latency number, and no live check of the caps, the cut-off or the webhook (#59, #60, #61, #62).
 
-**Waiting on Reece:** my open PRs [#136](https://github.com/rresnik2/gametime/pull/136)–[#146](https://github.com/rresnik2/gametime/pull/146) and [#159](https://github.com/rresnik2/gametime/pull/159), several with requested changes to address (#137, #138, #140, #143, #145); the database push for #151 (and later #140, #141, #146, #159); the 60 fps check on the OBS capture machine for #137; the Vercel settings for #138.
+**Waiting on Reece's review (all CI green):** [#137](https://github.com/rresnik2/gametime/pull/137), [#139](https://github.com/rresnik2/gametime/pull/139), [#143](https://github.com/rresnik2/gametime/pull/143) → [#145](https://github.com/rresnik2/gametime/pull/145), [#173](https://github.com/rresnik2/gametime/pull/173) → [#176](https://github.com/rresnik2/gametime/pull/176) → [#179](https://github.com/rresnik2/gametime/pull/179), [#174](https://github.com/rresnik2/gametime/pull/174) → [#184](https://github.com/rresnik2/gametime/pull/184), [#175](https://github.com/rresnik2/gametime/pull/175), [#177](https://github.com/rresnik2/gametime/pull/177), [#180](https://github.com/rresnik2/gametime/pull/180), [#181](https://github.com/rresnik2/gametime/pull/181), [#182](https://github.com/rresnik2/gametime/pull/182), [#183](https://github.com/rresnik2/gametime/pull/183), [#188](https://github.com/rresnik2/gametime/pull/188) and [#189](https://github.com/rresnik2/gametime/pull/189); #146 stays a draft. After merging he pushes the new migrations, deploys the functions and sets their secrets using the runbooks.
 
-**Share (#50):** [#189](https://github.com/rresnik2/gametime/pull/189) is open. Reece decides whether share comes back into Phase 3 (decision 032 cut it to v2) and reviews it before it can merge.
+**Mine, in person:** the 60 fps check on the OBS machine (#28), OBS and phone readability tests and the 5-second test (#30, #131), the 10 OBS screenshots (#68), the gameplay recording (#81), and end-to-end runs of host sign-in and raids against local Supabase before #143 and #145 merge.
 
-**On Reece's side:** fixes for #154, #156 and #157, which I held with changes requested.
-
-**Later:** Playtest #1 (#31, needs real people), OBS screenshots for the guide (#68), and a live test of host sign-in, raids and duo against Supabase, which none of my game PRs have had yet because Docker doesn't run on my PC.
+**Needs people:** playtest #1 (Reece, before Dec 15) for #65's tuning, then playtest #2 (#67) and the freeze (#80).
 
 ## 9. Update history
 
@@ -222,3 +246,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-07 | Phase 9: #59's create-live-stream function (PR #163) |
 | 2026-12-07 | Phase 9: #60's video webhook (PR #164) |
 | 2026-12-10 | Phase 10: the small-issues check and #50's share a stream (PR #189) |
+| 2026-12-10 | Phase 11: six agents on every open issue; 15 PRs; section 8 rewritten |
