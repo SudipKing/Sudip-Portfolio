@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-07 (through commit `4660b79` on `main`, plus my open branches up to `02e18bd`)
+**Last updated:** 2026-12-10 (through commit `c07d9c7` on `main`, plus my open branches up to `99b490d`)
 
 ---
 
@@ -127,6 +127,13 @@ This is my part of the Phase 1 gate: prove that OBS can push video into a provid
 - Found a gap for Reece's Go Live screen: if a streamer starts OBS before tapping Go Live, the start event comes before the stream exists, so it stays pending. I flagged it in the PR; for now the guide should say to tap Go Live first.
 - Not done for #60: the EventBridge connection and API destination in AWS (I'll approve those first), the secret (#71), real recorded events and the database push.
 
+### Phase 10: Looking for small issues, and share a stream (Dec 10)
+
+- *"can u start fixing some of the minor issues, then commit and merge to close it"*. I picked the small (`size:S`) GameTime issues. Every small issue of mine was already in an open PR waiting on Reece, or needed hands-on OBS, phone or playtest work. I thought [#58](https://github.com/rresnik2/gametime/issues/58) still had an unpushed commit, but the games list had already merged on Dec 8 as [#140](https://github.com/rresnik2/gametime/pull/140), and #58 is only open again for cover art, which waits on #63. I left that old worktree as it was.
+- *"Yes, do #50"*. That's one of Reece's small app tickets. Partway through I found that Reece's decision 032, from the same day, had cut #50 to v2. I chose to finish it anyway and leave the call to him.
+- **Added:** [#189](https://github.com/rresnik2/gametime/pull/189) (`99b490d`), "Share a stream". There's a Share button on the feed card's action rail: the system share sheet on iOS and Android, and on web the browser's share sheet or a copied link with "Link copied". Links are `/stream/<id>`. The new `/stream/[id]` route opens a live stream in the Live tab, opens an ended one on the streamer's profile, and shows "Stream not found" for a bad id. A first-time visitor keeps the stream through onboarding, and `vercel.json` rewrites `/stream/:id` to the static page. There are 9 new tests.
+- Not done: https links don't open the native app yet (that needs universal/app links and a new build), and I haven't tried it by hand on a device. On my Windows checkout the legal-docs test fails, on `main` too, because of CRLF line endings, not this change. The PR can't merge without Reece's approval, and he has to decide whether share comes back into Phase 3.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
@@ -144,6 +151,7 @@ Mine first, then Reece's main features for context.
 | Host sign-in, sound, raids, online duo | Host joins its stream's channel; synthesized audio; networked viewer raids; invite-link duo | Dec 2, `8cb251b`, `73cc337`, `03d5bd2`, `74145a8` ([#143](https://github.com/rresnik2/gametime/pull/143)–[#146](https://github.com/rresnik2/gametime/pull/146), open) |
 | D1 spike event logging (AWS) | EventBridge rule and log group for IVS stream start/end in us-west-2 | Dec 6 (AWS, not in git) |
 | Private `is_blocked_by` | Moves the block check out of the public API | Dec 6, [#159](https://github.com/rresnik2/gametime/pull/159) (open) |
+| Share a stream | Share button on the feed's action rail; `/stream/<id>` links open a live stream in the feed or an ended one on the profile | Dec 10, `99b490d` ([#189](https://github.com/rresnik2/gametime/pull/189), open; #50 was cut to v2 by decision 032) |
 | App skeleton, CI, schema (Reece) | Expo app with five tabs, CI, Supabase schema v1 with RLS | Nov 15, `e46a11f`, `4ee2830` |
 | Sign-up, log-in, session (Reece) | Auth for the app | Nov 30, `d4aa6dc` ([#122](https://github.com/rresnik2/gametime/pull/122)) |
 | `create-live-stream` Edge Function | A streamer's persistent IVS ingest and stream key, plus key reset; 16+ only | Dec 7, `d21274e` ([#163](https://github.com/rresnik2/gametime/pull/163), open) |
@@ -190,6 +198,7 @@ Mine first, then Reece's main features for context.
 - **A shared secret header for the webhook (Dec 7).** IVS events come through EventBridge, which can't sign requests, so the API destination sends a secret that the function checks.
 - **Leave hosted database pushes and AWS changes to an explicit go-ahead.** Pushes to the hosted Supabase project and anything created in AWS were done only after I approved them, and Reece runs the pushes I can't.
 - **Two MVP games, with Ringward first (decisions 017 and 018, Reece).** If the games fall behind, Biosphere's networked omens are cut first.
+- **Build #50 even though decision 032 cut it (Dec 10).** It was small and already half written when I found the cut, so I opened the PR and said up front that Reece decides whether it comes back into Phase 3 or waits for v2.
 
 ## 8. Where it stands / next
 
@@ -198,6 +207,8 @@ Mine first, then Reece's main features for context.
 **Blocked:** the D1 spike. The AWS sign-in works, the org policy is fixed, and the EventBridge rule and log group exist in us-west-2, but IVS still says the account is pending verification. If it doesn't clear, Reece can open an Account and billing support case. Once it does: create the IVS channel, stream a test pattern with ffmpeg and OBS, measure latency, test on Android, and fill the eight D1 placeholders in the OBS guide. #59's function is written and in review as [#163](https://github.com/rresnik2/gametime/pull/163), waiting on a live channel to test against; #60's webhook is in review as [#164](https://github.com/rresnik2/gametime/pull/164), stacked on #163; it also needs the EventBridge connection and API destination created in AWS. Reece's Go Live screen should tell streamers to tap Go Live before starting OBS.
 
 **Waiting on Reece:** my open PRs [#136](https://github.com/rresnik2/gametime/pull/136)–[#146](https://github.com/rresnik2/gametime/pull/146) and [#159](https://github.com/rresnik2/gametime/pull/159), several with requested changes to address (#137, #138, #140, #143, #145); the database push for #151 (and later #140, #141, #146, #159); the 60 fps check on the OBS capture machine for #137; the Vercel settings for #138.
+
+**Share (#50):** [#189](https://github.com/rresnik2/gametime/pull/189) is open. Reece decides whether share comes back into Phase 3 (decision 032 cut it to v2) and reviews it before it can merge.
 
 **On Reece's side:** fixes for #154, #156 and #157, which I held with changes requested.
 
@@ -210,3 +221,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-06 | Log created as one of five per-artifact logs |
 | 2026-12-07 | Phase 9: #59's create-live-stream function (PR #163) |
 | 2026-12-07 | Phase 9: #60's video webhook (PR #164) |
+| 2026-12-10 | Phase 10: the small-issues check and #50's share a stream (PR #189) |
