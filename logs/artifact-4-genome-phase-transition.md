@@ -13,7 +13,7 @@ Genome Phase Transition is a research codebase I built for Prof. Chris Marriott 
 
 Gaps: everything before Oct 23 was done in ChatGPT (planning, the meeting summaries, the Oct 17 commits through its GitHub connector), and I have no ChatGPT transcripts here; for that period I rely on `PHASE_LOG.md` and the diffs. The ten commits on the snapshot branch (Oct 30, merged as PR #3) were made in ChatGPT too; the Nov 2 Claude session calls it "ChatGPT's PR #3", and its description says no full run had been done. There is no transcript for the Nov 4 session that added `CLAUDE.md` and ran the 60-run November batch; only its commits and its log entry survive. The Oct 23 progress report, Nov 19 progress report and Nov 27 cluster report were Claude artifacts, which I reference by what the transcripts say about them.
 
-**Last updated:** 2026-12-11 (phase-resolved genome comparison, not yet committed; last commit `8fb9390` on `research/functional-activity`, merged on GitHub as PR #16, `ed2f2ac`)
+**Last updated:** 2026-12-11 (through commit `e5bfbe4` on `research/phase-genomes`, open as PR #17)
 
 ---
 
@@ -172,7 +172,7 @@ Written as one of five per-artifact logs for my portfolio, from the sources list
 
 ### Phase 13: Do phases have their own genomes? (Dec 11)
 
-- **Added:** I asked for a phase-resolved genome comparison that ties together the clustering, rule conservation, rule origins, functional activity and prepared-data work instead of rebuilding any of it. Claude added section 8 of `fgea-core.js` (`FGEA.PG`), `analysis/phase-genomes.js` (also `fgea.js phases` and `phases-compare`) and tab 8 "Phase genomes" in the analyzer page. One streamed, resumable pass over the genealogy captures the living population at chosen ticks with organism, founder, parent and ancestor ids. Boundaries are graded as observed change, candidate or corroborated (backed by at least two of population dynamics, colour labels and genetic composition), and never called real phase transitions. Phases and transition checkpoints are compared with exact distances computed from rule counts (no pairwise genome comparisons), cluster fates matched by genome similarity and by descent, rules gained and lost (carried kept apart from executed), founder lineages and independent runs. The page can also capture phases from an uploaded `.hxlg` and re-analyse with other boundaries, ticks or thresholds. Not committed yet.
+- **Added:** I asked for a phase-resolved genome comparison that ties together the clustering, rule conservation, rule origins, functional activity and prepared-data work instead of rebuilding any of it. Claude added section 8 of `fgea-core.js` (`FGEA.PG`), `analysis/phase-genomes.js` (also `fgea.js phases` and `phases-compare`) and tab 8 "Phase genomes" in the analyzer page. One streamed, resumable pass over the genealogy captures the living population at chosen ticks with organism, founder, parent and ancestor ids. Boundaries are graded as observed change, candidate or corroborated (backed by at least two of population dynamics, colour labels and genetic composition), and never called real phase transitions. Phases and transition checkpoints are compared with exact distances computed from rule counts (no pairwise genome comparisons), cluster fates matched by genome similarity and by descent, rules gained and lost (carried kept apart from executed), founder lineages and independent runs. The page can also capture phases from an uploaded `.hxlg` and re-analyse with other boundaries, ticks or thresholds. When I said *"Branch, commit, PR"*, Claude committed it as `e5bfbe4` on a new branch and opened [PR #17](https://github.com/SudipKing/Genome-Phase-Transition/pull/17).
 - **Changed:** in the page, re-analysis first moved a checkpoint to the nearest captured tick. That could put a "before" checkpoint on its boundary, so a checkpoint that wasn't captured is now left out and listed instead.
 - **Analysis:** on f1 to f3, every run has corroborated boundaries, but 3, 4 and 6 phases. Phases differ only weakly: pairs across a boundary are more different than pairs at the same time lag within a phase, but a random-boundary null doesn't rule out chance (p = 0.06, 0.22, 0.09), and only 1 to 12% of the distance between consecutive phases isn't explained by diversity within them. No phase has a characteristic genome: 98 to 99% of genomes are distinct and no cluster holds 1% at t = 8. What the first boundary lines up with is the loss of most founder lineages (65 to 4 in f1). Most founder-lineage pairs became more similar over time without a shared ancestor. Write-up: `analysis/PHASE-GENOMES.md`. Tests: `test-phase-genomes.js`, 67 checks, including the page path matching the command line; all existing suites still pass. f1 took 47 s at a 610 MB peak.
 
@@ -205,7 +205,7 @@ Written as one of five per-artifact logs for my portfolio, from the sources list
 | `.hxlg` upload in the analyzer | Streams binary exports in the browser with memory tied to the living population | Dec 4, `9fb96e5` |
 | Rule origins and persistence | Novel, independent and within-lineage emergence; per-rule histories; rule age | Dec 4, `03bb885` |
 | Verified replay and functional activity | Re-measures old runs with execution counts; analyzer tab 7 | Dec 4, `8fb9390` |
-| Phase-resolved genome comparison | Graded phase boundaries, checkpoint capture, phase vs phase genome and rule comparison, cluster fates, founder lineages, cross-run; analyzer tab 8 | Dec 11, not committed yet |
+| Phase-resolved genome comparison | Graded phase boundaries, checkpoint capture, phase vs phase genome and rule comparison, cluster fates, founder lineages, cross-run; analyzer tab 8 | Dec 11, `e5bfbe4` (PR #17) |
 
 ## 5. Bug fixes
 
@@ -258,13 +258,13 @@ Written as one of five per-artifact logs for my portfolio, from the sources list
 
 ## 8. Where it stands / next
 
-**Now:** the simulator with genome and lineage colouring, the `.hxlg` export, the genealogy and lineage explorers, the Genome Cluster Explorer with its analysis panel, and the Functional Genome Evolution Analyzer with eight tabs (tab 8, phase genomes, is not committed yet). All 16 PRs are merged on GitHub; my local clone is one merge behind (PR #16, `ed2f2ac`).
+**Now:** the simulator with genome and lineage colouring, the `.hxlg` export, the genealogy and lineage explorers, the Genome Cluster Explorer with its analysis panel, and the Functional Genome Evolution Analyzer with eight tabs (tab 8, phase genomes, is in open PR #17). All 16 PRs are merged on GitHub; my local clone is one merge behind (PR #16, `ed2f2ac`).
 
 **The answer so far:** the endpoints of different runs share the same rules once colours are relabelled, and the final phase has a recognisable rule signature. But the last transition looks largely geometric: once the grid fills, only fully surrounded conditions can occur, so what genomes *do* changes far more than what they *carry*. Phase-resolved genomes (Dec 11) add that phases are only weakly different genetically: no phase has a characteristic genome or dominant cluster, and the first boundary mostly lines up with founder lineages dying out. Everything outside the one ablation experiment is correlation.
 
 **Next:**
 
-- Commit the phase-genome work on a new branch and open a PR.
+- Review and merge PR #17 (phase genomes).
 - Run the phase comparison on the c runs and on replayed runs, which add executed-rule comparisons between phases.
 - Replay the other nine c runs with execution counts (only c6 is done), and finish seed 7.
 - Decide on the unmerged November batch branch (`68be3ea`, `d1de59a`): merge it, redo it, or drop it.
@@ -279,3 +279,4 @@ Written as one of five per-artifact logs for my portfolio, from the sources list
 |---|---|
 | 2026-12-06 | Log created as one of five per-artifact logs |
 | 2026-12-11 | Phase 13: phase-resolved genome comparison, f1 to f3 results, two decisions |
+| 2026-12-11 | Phase 13: committed as `e5bfbe4`, PR #17 opened |
