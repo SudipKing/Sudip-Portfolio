@@ -135,6 +135,7 @@ This is my part of the Phase 1 gate: prove that OBS can push video into a provid
 - Not done: https links don't open the native app yet (that needs universal/app links and a new build), and I haven't tried it by hand on a device. On my Windows checkout the legal-docs test fails, on `main` too, because of CRLF line endings, not this change. The PR can't merge without Reece's approval, and he has to decide whether share comes back into Phase 3.
 - *"Their are 45 issues assigned to Reece. Go thru them and make a list on what to prioritize first ... Reece is tking a break"*. **Analysis:** I ranked Reece's 45 open issues against PHASE_3_PLAN.md's order of work and each ticket's dependencies. What blocks us most while he's away isn't a ticket. It's that `main` needs his approval to merge, and only he can reach the Supabase org (deploys, secrets, SMTP for #186). Of his tickets, the Go Live chain (#39 → #40 → #41 → #42) comes first, since it calls my functions and unblocks my own #62 and #67. Next come chat and the safety tickets before the usability test, then Discover and the Raid/Omen sheets. #32, #17, #15/#20 and #93 are the first to cut. Phase 4 waits until after Jan 8.
 - *"Yes, start #39"*. **Added:** [#191](https://github.com/rresnik2/gametime/pull/191) (`93d546e`), Go Live setup (P3-APP-01), the first of Reece's tickets I've taken. Behind the existing 16+ gate, the Go Live tab now takes a title (1–140 characters), one game (favorites first, a search box, and `?game=` to pre-fill it) and the orientation (landscape by default, decision 011), then creates a `pending` stream. If I already have a pending or live stream, it shows that one. If another device makes one in between, the insert hits the one-active-stream index and the screen shows that stream instead of an error. There are 8 new tests. Not done: I haven't run it against a database or tried it by hand (no Docker on my PC), and the stream key and OBS guide are #40.
+- *"Yes, start #40"*. **Added:** [#192](https://github.com/rresnik2/gametime/pull/192) (`b17df24`), stacked on #191: Connect OBS (P3-APP-02). While the stream waits for OBS, the Go Live screen shows the server and stream key from my `create-live-stream` function. The key is hidden until you tap Show, and Reset stream key asks first and then calls the function's reset. Under that are the seven OBS steps from `docs/obs-setup.md`, sized for the orientation picked in setup (1920×1080 or 1080×1920). The key is never logged, and a test checks that. Copy buttons are web only, because the apps have no clipboard module yet and adding one means a new build. The PR says "Part of #40" because it hasn't run against a real IVS channel, the D1 values aren't final, and the screenshots (#68) aren't taken.
 
 ### Phase 11: Six agents on every open issue of mine (Dec 9–10)
 
@@ -168,6 +169,7 @@ Mine first, then Reece's main features for context.
 | Private `is_blocked_by` | Moves the block check out of the public API | Dec 6, [#159](https://github.com/rresnik2/gametime/pull/159) (open) |
 | Share a stream | Share button on the feed's action rail; `/stream/<id>` links open a live stream in the feed or an ended one on the profile | Dec 10, `99b490d` ([#189](https://github.com/rresnik2/gametime/pull/189), open; #50 was cut to v2 by decision 032) |
 | Go Live setup | Title, game and orientation; creates a pending stream or resumes the one already pending or live | Dec 10, `93d546e` ([#191](https://github.com/rresnik2/gametime/pull/191), open) |
+| Connect OBS | Stream key (hidden, show, copy on web, reset with confirmation) and the OBS steps for the stream's orientation | Dec 10, `b17df24` ([#192](https://github.com/rresnik2/gametime/pull/192), open, stacked on #191) |
 | App skeleton, CI, schema (Reece) | Expo app with five tabs, CI, Supabase schema v1 with RLS | Nov 15, `e46a11f`, `4ee2830` |
 | Sign-up, log-in, session (Reece) | Auth for the app | Nov 30, `d4aa6dc` ([#122](https://github.com/rresnik2/gametime/pull/122)) |
 | `create-live-stream` Edge Function | A streamer's persistent IVS ingest and stream key, plus key reset; 16+ only | Dec 7, `d21274e` ([#163](https://github.com/rresnik2/gametime/pull/163), open) |
@@ -239,7 +241,7 @@ Mine first, then Reece's main features for context.
 
 **Mine, in person:** the 60 fps check on the OBS machine (#28), OBS and phone readability tests and the 5-second test (#30, #131), the 10 OBS screenshots (#68), the gameplay recording (#81), and end-to-end runs of host sign-in and raids against local Supabase before #143 and #145 merge.
 
-**While Reece is on a break:** I take his Go Live chain first (#39 → #40 → #41 → #42; #39 is in review as [#191](https://github.com/rresnik2/gametime/pull/191)), then chat (#54, #43) and the safety tickets. Before he goes, he needs to say how my PRs get merged without his review, and add me to the Supabase org.
+**While Reece is on a break:** I take his Go Live chain first (#39 → #40 → #41 → #42; #39 is in review as [#191](https://github.com/rresnik2/gametime/pull/191) and #40 as [#192](https://github.com/rresnik2/gametime/pull/192), stacked on it), then chat (#54, #43) and the safety tickets. Before he goes, he needs to say how my PRs get merged without his review, and add me to the Supabase org.
 
 **Needs people:** playtest #1 (Reece, before Dec 15) for #65's tuning, then playtest #2 (#67) and the freeze (#80).
 
@@ -254,3 +256,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-10 | Phase 11: six agents on every open issue; 15 PRs; section 8 rewritten |
 | 2026-12-10 | Phase 10: priority list for Reece's 45 open issues while he's on a break |
 | 2026-12-10 | Phase 10: #39's Go Live setup (PR #191) |
+| 2026-12-10 | Phase 10: #40's Connect OBS screen (PR #192) |
