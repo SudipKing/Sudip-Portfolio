@@ -12,7 +12,7 @@ The Biosphere Realm is a WorldBox-style god simulation that runs entirely in the
 
 **Gaps.** The first version of the game was brainstormed and built in an earlier Claude chat outside Claude Code. I don't have those prompts, so section 1 and Phase 0 describe that version from the code and docs it handed over. Some of my prompts were long and I quote only parts of them. Times are Pacific, matching the commit dates.
 
-**Last updated:** 2026-12-06 (through commit `dad7ebe` on `main`)
+**Last updated:** 2026-12-12 (through `c50ec47` on `main`)
 
 ---
 
@@ -261,6 +261,14 @@ I asked Claude to *"develop better visuals, improve performace issues and increa
 
 Claude updated `CLAUDE.md` and left `BIOSPHERE_LOG.md` alone because it is my course write-up. On *"Commit them"* and *"Push it"*, it committed and pushed `dad7ebe`. This is the last commit on `main`.
 
+### Phase 15: Saving the full session history (Dec 12, `c50ec47`)
+
+I asked Claude to go through my Claude Code chats and sessions and save everything I said, everything it said and everything it did into a history file in each project's repo, because *"soon i wont have acess to this account and i want to pick it up again from the moment its at rather than starting new."*
+
+Claude converted the saved session transcripts on my PC into Markdown with a script: every prompt and reply in order, every tool call with its input, and each result (long output cut to its start). Images were dropped, and emails, tokens, AWS account IDs and the Supabase project ref were redacted. Each file opens with a "How to pick this up again" section (repo, branch, latest commit, and the prompt to give a new account), a table of the sessions, and where each one ended.
+
+- **Added:** `HISTORY.md` (2.9 MB) with all 18 Claude Code sessions on this game, from the Oct 12 repo setup through the Nov 4 visuals and performance pass, including the sessions Claude started for side tasks (save/load divergence, sim speed, seasons, unit drawing, boat sprites, kingdom borders). Committed to `main` as `c50ec47` and pushed.
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -360,7 +368,11 @@ Claude updated `CLAUDE.md` and left `BIOSPHERE_LOG.md` alone because it is my co
 - **Free local `claude -p` instead of the paid API,** because my class access covers Claude Code but not the API.
 - **The project log stays mine.** On Nov 4 Claude updated the technical notes in `CLAUDE.md` but did not edit `BIOSPHERE_LOG.md`, my course write-up.
 
+- **Keep the full session history in the repo (Dec 12).** I'm losing access to this Claude account, so `HISTORY.md` lets a new account pick the game up from where it stands instead of starting over.
+
 ## 8. Where it stands / next
+
+**Session history:** `HISTORY.md` on `main` (`c50ec47`, pushed) holds every session so far.
 
 **Live now** (`main` at `dad7ebe`, Nov 4): 21 source files in `src/`, still with no dependencies. Seven starting peoples plus monolith-uplifted ones; eight tech eras, generals, villages, revolts, great beasts and kingdom hunts, the storyteller, seeded worlds with exact save/load; six power tabs plus the Divine hand; animated surf. On the AI side: chronicles from Claude (headless or through copy and paste on the live page) and a kingdom Claude can rule through a local bridge.
 
@@ -384,3 +396,5 @@ My portfolio's Artifact 3 card is Mind Map Canvas, so the Chronicler and Ruler s
 | Date | Change to this log |
 |---|---|
 | 2026-12-06 | Log created as one of five per-artifact logs |
+| 2026-12-12 | Phase 15: `HISTORY.md` with all 18 sessions (`c50ec47`) |
+| 2026-12-12 | Phase 15: noted that `c50ec47` was pushed |
