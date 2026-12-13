@@ -13,7 +13,7 @@ Genome Phase Transition is a research codebase I built for Prof. Chris Marriott 
 
 Gaps: everything before Oct 23 was done in ChatGPT (planning, the meeting summaries, the Oct 17 commits through its GitHub connector), and I have no ChatGPT transcripts here; for that period I rely on `PHASE_LOG.md` and the diffs. The ten commits on the snapshot branch (Oct 30, merged as PR #3) were made in ChatGPT too; the Nov 2 Claude session calls it "ChatGPT's PR #3", and its description says no full run had been done. There is no transcript for the Nov 4 session that added `CLAUDE.md` and ran the 60-run November batch; only its commits and its log entry survive. The Oct 23 progress report, Nov 19 progress report and Nov 27 cluster report were Claude artifacts, which I reference by what the transcripts say about them.
 
-**Last updated:** 2026-12-12 (PR #19 merged: `CLAUDE.md` uses my noreply address)
+**Last updated:** 2026-12-13 (Phase 16: seed 11 run to its endpoint, phases tested against population-only boundaries)
 
 ---
 
@@ -189,6 +189,16 @@ I asked for my git email to be GitHub's noreply address, because this repo is pu
 - **Changed:** `CLAUDE.md`'s commit identity now uses my noreply address, on branch `chore/noreply-email`, in [PR #19](https://github.com/SudipKing/Genome-Phase-Transition/pull/19). Older commits keep the old author email: rewriting history would break old links and clones, and I chose not to.
 - **Changed:** merged #19 the same day (`2d2f94a`). I merged it locally instead of on GitHub, because a merge made on the website would use my account's main email.
 
+### Phase 16: A long run, and phases taken from population dynamics only (Dec 13)
+
+I asked for less tooling and more data: run the existing engine headlessly, independently of my laptop if possible, long enough to see real development, and analyse it with the FGEA and prepared-data tools we already have, keeping measured results apart from interpretation.
+
+- **Analysis:** Claude checked first. `analysis/run.js` loads the app's own simulation files unchanged, so it is the same model. The session runs on my laptop, though, and had no separate machine. The limit is memory: the genealogy log stays in RAM, about 30 to 35 bytes per organism, and only about 1.3 GB was free. Claude ran one job at a time with a watchdog that would stop the run if free memory stayed below 350 MB.
+- **Analysis:** seed 11 (new), default parameters, instrumented, full `.hxlg`, checkpoints every 10 000 ticks, capped at 200 000 with the c-runs' settle rule. It settled at **tick 85 000** with 9.2 M organisms in 14 minutes, peaking at about 810 MB. It ended on a full grid with red and green about 50/50 and blue gone, the same kind of endpoint as the c runs. One founder lineage is left from tick 12 000.
+- **Analysis:** `prepare.js` (166 s, 206 MB), `fgea.js analyze --prepared` and `phase-genomes.js`. The tool's default boundaries partly use the genetic evidence family, so they can't be used to test whether genomes differ by phase. Claude reran it with boundaries from the **population-dynamics family only** (10 boundaries, 11 phases), plus a strict version and the default as checks. Pairs across a boundary are more different than pairs at the same time lag (excess 1.4 conditions), but random boundary placements do that often enough (p = 0.14; 0.11 strict, 0.08 default). Diversity falls steadily (π 68 → 32, alleles 253 → 65), so most change is one directional drift, not steps at boundaries. The exception is the last boundary (77 000, grid fills): differentiation 0.24, 27 core alleles lost (mostly rules for neighbourhoods with empty cells), genomes about 50 → 25 rules, and one cluster holds 93% at t = 32. Rule use changes between phases more than rule content (functional similarity 0.38 to 0.85, genetic 0.89 to 0.98).
+- **Added:** report, tables, figures, logs and data hashes in `analysis/results/p11/` (raw data stays in the git-ignored `analysis/runs/p/p11`). Committed as `c1ff141` on branch `research/long-run-p11`, not pushed. Claude first committed it with my old Gmail address because my local checkout was behind PR #19. It caught that, rebased onto the updated `main` and reset the author to my noreply address before anything left my machine.
+- **Analysis:** `phase-genomes.js` holds its 768 MB target while streaming, but its analysis stage peaked at 1.7 to 2.0 GB on this run. That needs fixing before longer runs.
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -269,6 +279,9 @@ I asked for my git email to be GitHub's noreply address, because this repo is pu
 - **I am the sole author.** Commits and PRs carry only my name with no AI attribution. I said it on Oct 23, enforced it with a force-push on Nov 2, and wrote it into `CLAUDE.md` on Nov 4.
 - **Branches and PRs.** Every change after Oct 17 went through a branch and a PR, and all 17 were merged under my GitHub account. I merged most of them myself after reading them; for PRs #9, #10, #15 and #17 I told Claude to merge (*"Push, megre, commit"*, *"create pr and merge"*).
 
+- **Test phases against boundaries the genomes didn't help define (Dec 13).** Phases for the genome question come from population dynamics only; the tool's mixed-evidence boundaries are only a sensitivity check.
+- **One long run to its endpoint, on my laptop, one job at a time (Dec 13).** No remote machine was available to the session; a memory watchdog guards the run instead of a raised limit.
+
 - **Keep the full session history in the repo (Dec 12).** So the research can carry on from a new Claude account without starting over.
 
 ## 8. Where it stands / next
@@ -277,10 +290,14 @@ I asked for my git email to be GitHub's noreply address, because this repo is pu
 
 **Now:** the simulator with genome and lineage colouring, the `.hxlg` export, the genealogy and lineage explorers, the Genome Cluster Explorer with its analysis panel, and the Functional Genome Evolution Analyzer with eight tabs (tab 8 added by PR #17). All 17 PRs are merged on GitHub, and my local `main` is up to date with them.
 
-**The answer so far:** the endpoints of different runs share the same rules once colours are relabelled, and the final phase has a recognisable rule signature. But the last transition looks largely geometric: once the grid fills, only fully surrounded conditions can occur, so what genomes *do* changes far more than what they *carry*. Phase-resolved genomes (Dec 11) add that phases are only weakly different genetically: no phase has a characteristic genome or dominant cluster, and the first boundary mostly lines up with founder lineages dying out. Everything outside the one ablation experiment is correlation.
+**The answer so far:** the endpoints of different runs share the same rules once colours are relabelled, and the final phase has a recognisable rule signature. But the last transition looks largely geometric: once the grid fills, only fully surrounded conditions can occur, so what genomes *do* changes far more than what they *carry*. Phase-resolved genomes (Dec 11) add that phases are only weakly different genetically: no phase has a characteristic genome or dominant cluster, and the first boundary mostly lines up with founder lineages dying out. Everything outside the one ablation experiment is correlation. The seed 11 run to its endpoint (Dec 13) agrees: with phases taken from population dynamics only, genomes differ across boundaries, but not more than at random boundaries (p = 0.14). The one big genetic step is when the grid fills.
 
 **Next:**
 
+- Merge `research/long-run-p11` (not pushed yet).
+- More long instrumented runs (other seeds) with population-only phases, so the null test has more than one trajectory; Chris's always-on machine would help, since my laptop fits about one 85k-tick run at a time.
+- Test the grid-fill step with ablation experiments from `checkpoints/tick-70000.hxck`.
+- Bound the memory of `phase-genomes.js`' analysis stage (1.7 to 2.0 GB here).
 - Run the phase comparison on the c runs and on replayed runs, which add executed-rule comparisons between phases.
 - Replay the other nine c runs with execution counts (only c6 is done), and finish seed 7.
 - Decide on the unmerged November batch branch (`68be3ea`, `d1de59a`): merge it, redo it, or drop it.
@@ -300,3 +317,4 @@ I asked for my git email to be GitHub's noreply address, because this repo is pu
 | 2026-12-12 | Phase 14: `HISTORY.md` with all 9 sessions, merged in PR #18 (`eba4dd6`) |
 | 2026-12-12 | Phase 15: `CLAUDE.md` switched to my noreply address, PR #19 opened |
 | 2026-12-12 | Phase 15: PR #19 merged (`2d2f94a`) |
+| 2026-12-13 | Phase 16: seed 11 long run, population-only phase test, `c1ff141` on `research/long-run-p11`; two decisions |
