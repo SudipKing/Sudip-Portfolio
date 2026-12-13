@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-12 (PR #196 opened for `HISTORY.md`; `main` content as of Dec 10)
+**Last updated:** 2026-12-12 (D1 still pending; merged Reece's #194 and #195; `main` content as of Dec 12)
 
 ---
 
@@ -161,6 +161,13 @@ Claude converted the saved session transcripts on my PC into Markdown with a scr
 - **Added:** `HISTORY.md` with my 10 GameTime sessions, from the Nov 16 repo analysis through the Dec 11 "Minor issues" and "Next issue" sessions. They ran from my Sudip-Portfolio folder, so the file notes that. It's committed as `1624c05` on its own branch, `sudip/history`, cut from `origin/main` in a separate worktree (`gametime-wt-history`), so it doesn't touch my feature branches or any open PR.
 - **Changed:** later the same day I said to push it and open a PR. It's [#196](https://github.com/rresnik2/gametime/pull/196), docs only, and needs Reece's review before it can go into `main`.
 
+### Phase 13: D1 still waiting, so Reece's demo workaround goes in (Dec 12)
+
+- *"check if the aws vericaation is done. and if so lets do the d1 spike again"*. My SSO sign-in still worked, and there were no IVS channels. The approved `create-channel` for `gametime-d1-spike` came back `PendingVerification` again, so nothing was created. Reece had already opened an AWS Support case.
+- **Analysis:** I asked whether the spike still matters. It does: the 21 downstream issues and decision 001's latency numbers wait on it. But the Dec 4 gate demo it was meant for has passed, and the only blocker now is AWS's verification.
+- **Analysis:** I said we'd work on what isn't blocked, so Claude went through all 63 open issues. Six of mine are blocked by D1 directly (#59, #60, #61, #71, #79, #88), and about five more need those (#41, #62, #67, #80, #131). Seven of my PRs are waiting on Reece. Six issues (#30, #58, #65, #68, #130, #131) looked done because their PRs merged Dec 11, but each PR said "Part of" on purpose: what's left is in-person work (OBS on a phone, the 5-second test, the OBS screenshots), playtest #1's tuning, Biosphere's Vercel project and its cover art migration. So I didn't open a PR to close them. The only one of mine not blocked and not started is #81, and Reece's `record-clip.mjs` covers most of it.
+- **Changed (review):** I asked Claude to review Reece's [#194](https://github.com/rresnik2/gametime/pull/194) and [#195](https://github.com/rresnik2/gametime/pull/195) and merge them if they were good. #194 is notes only: my 14 PRs from Dec 11 marked merged and their 5 migrations confirmed on the hosted project. #195 is decision 033: for the Dec 13 demo, OBS publishes to MediaMTX on Reece's Mac, a Cloudflare quick tunnel serves the HLS, and a script writes the `streams` rows in production, with two looping replays from house accounts so the feed isn't empty. All the ports are local, and the tunnel only exposes HLS. I approved both and left one non-blocking note on #195: if a database call fails mid-run, the script exits without ending its rows, so they stay live with a dead URL until `--clean` is run. Then I squash-merged #195 (`04a7df0`), updated #194's branch, waited for CI and squash-merged it (`981ad98`).
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
@@ -245,6 +252,7 @@ Mine first, then Reece's main features for context.
 - **Stop broadcasts that have no Go Live (Dec 9, decision 028 amendment).** It closes a billing leak and the "OBS before Go Live" gap at once; it never stops a stream that's already pending or live.
 - **Build #50 even though decision 032 cut it (Dec 10).** It was small and already half written when I found the cut, so I opened the PR and said up front that Reece decides whether it comes back into Phase 3 or waits for v2.
 
+- **Merge Reece's demo workaround without waiting for D1 (Dec 12, decision 033).** The demo needed live video tomorrow, the script only touches its own `trycloudflare.com` rows, and it gets deleted once IVS works.
 - **Put my session history on its own branch (Dec 12).** It's a team repo, so the history file stays off `main` and out of my PRs unless Reece and I decide it belongs there. AWS account IDs and the Supabase project ref are redacted in it.
 
 ## 8. Where it stands / next
@@ -253,9 +261,9 @@ Mine first, then Reece's main features for context.
 
 **Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, the live feed, profiles and viewer counts; Ringward at <https://ringward-umber.vercel.app>. My create-live-stream and video-webhook functions (#163, #164) are merged and their migrations are on the hosted database, but neither is deployed or has run against IVS.
 
-**Blocked on AWS:** IVS still says the account is pending verification (checked Dec 9). Until it clears there's no channel, no OBS ingest test, no latency number, and no live check of the caps, the cut-off or the webhook (#59, #60, #61, #62).
+**Blocked on AWS:** IVS still says the account is pending verification (checked Dec 12; Reece has an AWS Support case open). Decision 033's Mac-and-tunnel setup (#195, merged) stands in for the Dec 13 demo. Until it clears there's no channel, no OBS ingest test, no latency number, and no live check of the caps, the cut-off or the webhook (#59, #60, #61, #62).
 
-**Waiting on Reece's review (all CI green):** [#137](https://github.com/rresnik2/gametime/pull/137), [#143](https://github.com/rresnik2/gametime/pull/143) → [#145](https://github.com/rresnik2/gametime/pull/145), [#173](https://github.com/rresnik2/gametime/pull/173) → [#176](https://github.com/rresnik2/gametime/pull/176) → [#179](https://github.com/rresnik2/gametime/pull/179), [#174](https://github.com/rresnik2/gametime/pull/174) → [#184](https://github.com/rresnik2/gametime/pull/184), [#175](https://github.com/rresnik2/gametime/pull/175), [#177](https://github.com/rresnik2/gametime/pull/177), [#180](https://github.com/rresnik2/gametime/pull/180), [#139](https://github.com/rresnik2/gametime/pull/139) → [#181](https://github.com/rresnik2/gametime/pull/181) and [#190](https://github.com/rresnik2/gametime/pull/190), [#182](https://github.com/rresnik2/gametime/pull/182), [#183](https://github.com/rresnik2/gametime/pull/183), [#188](https://github.com/rresnik2/gametime/pull/188) and [#189](https://github.com/rresnik2/gametime/pull/189); #146 stays a draft. After merging he pushes the new migrations, deploys the functions and sets their secrets using the runbooks.
+**Waiting on Reece's review (as of Dec 12, most of this list merged Dec 11; still open: #143 → #145 → #146, #177, #180, #181, #193, #196):** [#137](https://github.com/rresnik2/gametime/pull/137), [#143](https://github.com/rresnik2/gametime/pull/143) → [#145](https://github.com/rresnik2/gametime/pull/145), [#173](https://github.com/rresnik2/gametime/pull/173) → [#176](https://github.com/rresnik2/gametime/pull/176) → [#179](https://github.com/rresnik2/gametime/pull/179), [#174](https://github.com/rresnik2/gametime/pull/174) → [#184](https://github.com/rresnik2/gametime/pull/184), [#175](https://github.com/rresnik2/gametime/pull/175), [#177](https://github.com/rresnik2/gametime/pull/177), [#180](https://github.com/rresnik2/gametime/pull/180), [#139](https://github.com/rresnik2/gametime/pull/139) → [#181](https://github.com/rresnik2/gametime/pull/181) and [#190](https://github.com/rresnik2/gametime/pull/190), [#182](https://github.com/rresnik2/gametime/pull/182), [#183](https://github.com/rresnik2/gametime/pull/183), [#188](https://github.com/rresnik2/gametime/pull/188) and [#189](https://github.com/rresnik2/gametime/pull/189); #146 stays a draft. After merging he pushes the new migrations, deploys the functions and sets their secrets using the runbooks.
 
 **Mine, in person:** the 60 fps check on the OBS machine (#28), OBS and phone readability tests and the 5-second test (#30, #131), the 10 OBS screenshots (#68), the gameplay recording (#81), and end-to-end runs of host sign-in and raids against local Supabase before #143 and #145 merge.
 
@@ -278,3 +286,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-10 | Phase 10: #41's live dashboard and `end_my_stream()` (PR #193) |
 | 2026-12-12 | Phase 12: `HISTORY.md` with my 10 sessions on `sudip/history` (`1624c05`) |
 | 2026-12-12 | Phase 12: pushed `sudip/history` and opened PR #196 |
+| 2026-12-12 | Phase 13: D1 retry, unblocked-issue sort, merged Reece's #195 (`04a7df0`) and #194 (`981ad98`) |
