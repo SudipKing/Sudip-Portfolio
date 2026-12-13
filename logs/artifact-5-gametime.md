@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-10 (through commit `c07d9c7` on `main`, plus my open PRs up to #190)
+**Last updated:** 2026-12-12 (through `1624c05` on my `sudip/history` branch; `main` content as of Dec 10)
 
 ---
 
@@ -152,6 +152,14 @@ This is my part of the Phase 1 gate: prove that OBS can push video into a provid
 - **Changed:** [#139](https://github.com/rresnik2/gametime/pull/139) (#130) with Reece's review fixed: it now says "Part of #130" because the Vercel project is Reece's to create, and the ruler bridge is only called on localhost, since it always failed on the https page. **Added:** [#181](https://github.com/rresnik2/gametime/pull/181) (closes #132), Biosphere's host side: the streamer signs in, the page joins `biosphere:<stream_id>`, omens go through the session adapter's checks, the viewer's name shows only as the function sent it, and the host panel opens in its own window so OBS doesn't capture it (decision 031). It hasn't run against a real Supabase yet. **Added:** [#190](https://github.com/rresnik2/gametime/pull/190) (part of #131 and #58), a `?stream` view for phones (a status banner and labels about twice as large; map labels were 3–6 px in the feed card before) and Biosphere's cover image. Its migration waits for the Vercel URL.
 - **Removed:** a scratch draft PR, [#178](https://github.com/rresnik2/gametime/pull/178), used once to run the Deno checks across stacked branches, then closed.
 
+### Phase 12: Saving my session history (Dec 12)
+
+I asked Claude to go through my Claude Code chats and sessions and save everything I said, everything it said and everything it did into a history file in each project's repo, because *"soon i wont have acess to this account and i want to pick it up again from the moment its at rather than starting new."*
+
+Claude converted the saved session transcripts on my PC into Markdown with a script: every prompt and reply in order, every tool call with its input, and each result (long output cut to its start). Images were dropped, and emails, tokens, AWS account IDs and the Supabase project ref were redacted. Each file opens with a "How to pick this up again" section (repo, branch, latest commit, and the prompt to give a new account), a table of the sessions, and where each one ended.
+
+- **Added:** `HISTORY.md` with my 10 GameTime sessions, from the Nov 16 repo analysis through the Dec 11 "Minor issues" and "Next issue" sessions. They ran from my Sudip-Portfolio folder, so the file notes that. It's committed as `1624c05` on its own branch, `sudip/history`, cut from `origin/main` in a separate worktree (`gametime-wt-history`), so it doesn't touch my feature branches or any open PR. Not pushed.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
@@ -236,7 +244,11 @@ Mine first, then Reece's main features for context.
 - **Stop broadcasts that have no Go Live (Dec 9, decision 028 amendment).** It closes a billing leak and the "OBS before Go Live" gap at once; it never stops a stream that's already pending or live.
 - **Build #50 even though decision 032 cut it (Dec 10).** It was small and already half written when I found the cut, so I opened the PR and said up front that Reece decides whether it comes back into Phase 3 or waits for v2.
 
+- **Put my session history on its own branch (Dec 12).** It's a team repo, so the history file stays off `main` and out of my PRs unless Reece and I decide it belongs there. AWS account IDs and the Supabase project ref are redacted in it.
+
 ## 8. Where it stands / next
+
+**Session history:** `HISTORY.md` is on the local branch `sudip/history` (`1624c05`), not pushed.
 
 **Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, the live feed, profiles and viewer counts; Ringward at <https://ringward-umber.vercel.app>. My create-live-stream and video-webhook functions (#163, #164) are merged and their migrations are on the hosted database, but neither is deployed or has run against IVS.
 
@@ -263,3 +275,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-10 | Phase 10: #39's Go Live setup (PR #191) |
 | 2026-12-10 | Phase 10: #40's Connect OBS screen (PR #192) |
 | 2026-12-10 | Phase 10: #41's live dashboard and `end_my_stream()` (PR #193) |
+| 2026-12-12 | Phase 12: `HISTORY.md` with my 10 sessions on `sudip/history` (`1624c05`) |

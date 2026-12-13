@@ -20,7 +20,7 @@ Gap: most of the early site (Oct 7 to Oct 9 and Oct 18) was built in a web chat 
 | `Sudip Chaudhary` with committer `GitHub` | I edited or uploaded files myself in GitHub's web editor. |
 | `sudip` (local git) | Committed from my own computer: the theme script on Oct 9, then Claude Code on Oct 25, Oct 31 and Nov 15. |
 
-**Last updated:** 2026-12-06 (through commit `be26ca4` on `origin/main`; local `main` is at `f74bd2b`, one commit behind)
+**Last updated:** 2026-12-12 (through `5e70a26` on `artifact-logs`)
 
 ---
 
@@ -188,6 +188,15 @@ I asked Claude: *"can you make 5 separate logs, so each artifact has its own. Th
 
 - **Changed:** on the branch `artifact-logs`, `PORTFOLIO_LOG.md` was moved to `logs/artifact-1-portfolio.md` (this file) and restructured into the shared nine-section layout. Deep detail about the other artifacts moved to their own logs: `logs/artifact-2-biosphere-realm.md`, `logs/artifact-3-mind-map-canvas.md`, `logs/artifact-4-genome-phase-transition.md`, and `logs/artifact-5-gametime.md`. Not yet committed at the time of writing.
 
+### Phase 15: Saving my session history before losing access (Dec 12)
+
+I asked Claude to go through my Claude Code chats and sessions and save everything I said, everything it said and everything it did into a history file in each project's repo, because *"soon i wont have acess to this account and i want to pick it up again from the moment its at rather than starting new."*
+
+Claude converted the saved session transcripts on my PC into Markdown with a script: every prompt and reply in order, every tool call with its input, and each result (long output cut to its start). Images were dropped, and emails, tokens, AWS account IDs and the Supabase project ref were redacted. Each file opens with a "How to pick this up again" section (repo, branch, latest commit, and the prompt to give a new account), a table of the sessions, and where each one ended.
+
+- **Added:** `HISTORY.md` in this repo (`5e70a26`, on `artifact-logs`) with the three sessions run here about the portfolio itself: adding the Genome repo to the Artifact 4 card, building the Mind Map Canvas (Artifact 3), and splitting out the per-artifact logs. My GameTime sessions also ran from this folder, but their history went into the GameTime repo instead.
+- **Added (other repos):** the same kind of file in The Biosphere Realm, GameTime, Cat-Cradle, NPC-Manipulation (The Gate at Harrowmere), 3-minutes-to-midnight and underwater_explorer. Nothing was pushed.
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -248,7 +257,11 @@ I asked Claude: *"can you make 5 separate logs, so each artifact has its own. Th
 - **Changes as a PR I merge myself** (Artifacts 3 and 5), so I review each change to the live site before it goes up.
 - **One log per artifact** (Dec 6). This file covers the portfolio and the Artifacts page; each artifact's own build history lives in its own log in `logs/`.
 
+- **Keep a full session history in each repo (Dec 12).** I'm losing access to this Claude account, so each project carries its own `HISTORY.md` that a new account can read to pick up where I left off. Secrets and personal details are redacted because these repos are on GitHub.
+
 ## 8. Where it stands / next
+
+**Session history:** on 2026-12-12 `HISTORY.md` was committed here and in my other project repos (not pushed yet).
 
 **Live now:** the home page (hero with photo, About, skill cards, six experience entries, five projects, Research, Currently learning, Contact), the light/dark toggle, the budgie in the header, `resume.html`, and `artifacts.html` with all five artifacts linked to repos and live sites.
 
@@ -272,3 +285,4 @@ I asked Claude: *"can you make 5 separate logs, so each artifact has its own. Th
 | 2026-10-31 | Renamed to `PORTFOLIO_LOG.md` and expanded into a full history (`d463bee`) |
 | 2026-11-15 | Logged the Artifact 5 merge, attribution fix and scratch-file cleanup (`f74bd2b`) |
 | 2026-12-06 | Split out of `PORTFOLIO_LOG.md` into `logs/artifact-1-portfolio.md`; restructured into the shared nine-section layout; added Nov 1 and Nov 29 web-editor commits (`3ba2277`, `bd298cc`, `be26ca4`); trimmed other artifacts' detail into their own logs |
+| 2026-12-12 | Phase 15: `HISTORY.md` session records for this repo and the other projects (`5e70a26`) |
