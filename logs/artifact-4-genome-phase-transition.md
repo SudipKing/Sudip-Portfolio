@@ -13,7 +13,7 @@ Genome Phase Transition is a research codebase I built for Prof. Chris Marriott 
 
 Gaps: everything before Oct 23 was done in ChatGPT (planning, the meeting summaries, the Oct 17 commits through its GitHub connector), and I have no ChatGPT transcripts here; for that period I rely on `PHASE_LOG.md` and the diffs. The ten commits on the snapshot branch (Oct 30, merged as PR #3) were made in ChatGPT too; the Nov 2 Claude session calls it "ChatGPT's PR #3", and its description says no full run had been done. There is no transcript for the Nov 4 session that added `CLAUDE.md` and ran the 60-run November batch; only its commits and its log entry survive. The Oct 23 progress report, Nov 19 progress report and Nov 27 cluster report were Claude artifacts, which I reference by what the transcripts say about them.
 
-**Last updated:** 2026-12-12 (PR #19: `CLAUDE.md` uses my noreply address)
+**Last updated:** 2026-12-12 (PR #19 merged: `CLAUDE.md` uses my noreply address)
 
 ---
 
@@ -187,6 +187,7 @@ I'm losing access to this Claude account, so I asked Claude to make a history fi
 I asked for my git email to be GitHub's noreply address, because this repo is public and should only be about the project. Claude set it globally and checked every repo. This one's `CLAUDE.md` still told agents to commit as my personal Gmail, so I picked that one to fix.
 
 - **Changed:** `CLAUDE.md`'s commit identity now uses my noreply address, on branch `chore/noreply-email`, in [PR #19](https://github.com/SudipKing/Genome-Phase-Transition/pull/19). Older commits keep the old author email: rewriting history would break old links and clones, and I chose not to.
+- **Changed:** merged #19 the same day (`2d2f94a`). I merged it locally instead of on GitHub, because a merge made on the website would use my account's main email.
 
 ## 4. Features
 
@@ -298,3 +299,4 @@ I asked for my git email to be GitHub's noreply address, because this repo is pu
 | 2026-12-11 | PR #17 merged (`66299d3`) |
 | 2026-12-12 | Phase 14: `HISTORY.md` with all 9 sessions, merged in PR #18 (`eba4dd6`) |
 | 2026-12-12 | Phase 15: `CLAUDE.md` switched to my noreply address, PR #19 opened |
+| 2026-12-12 | Phase 15: PR #19 merged (`2d2f94a`) |
