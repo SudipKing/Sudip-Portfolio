@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-12 (through `1624c05` on my `sudip/history` branch; `main` content as of Dec 10)
+**Last updated:** 2026-12-12 (PR #196 opened for `HISTORY.md`; `main` content as of Dec 10)
 
 ---
 
@@ -158,7 +158,8 @@ I asked Claude to go through my Claude Code chats and sessions and save everythi
 
 Claude converted the saved session transcripts on my PC into Markdown with a script: every prompt and reply in order, every tool call with its input, and each result (long output cut to its start). Images were dropped, and emails, tokens, AWS account IDs and the Supabase project ref were redacted. Each file opens with a "How to pick this up again" section (repo, branch, latest commit, and the prompt to give a new account), a table of the sessions, and where each one ended.
 
-- **Added:** `HISTORY.md` with my 10 GameTime sessions, from the Nov 16 repo analysis through the Dec 11 "Minor issues" and "Next issue" sessions. They ran from my Sudip-Portfolio folder, so the file notes that. It's committed as `1624c05` on its own branch, `sudip/history`, cut from `origin/main` in a separate worktree (`gametime-wt-history`), so it doesn't touch my feature branches or any open PR. Not pushed.
+- **Added:** `HISTORY.md` with my 10 GameTime sessions, from the Nov 16 repo analysis through the Dec 11 "Minor issues" and "Next issue" sessions. They ran from my Sudip-Portfolio folder, so the file notes that. It's committed as `1624c05` on its own branch, `sudip/history`, cut from `origin/main` in a separate worktree (`gametime-wt-history`), so it doesn't touch my feature branches or any open PR.
+- **Changed:** later the same day I said to push it and open a PR. It's [#196](https://github.com/rresnik2/gametime/pull/196), docs only, and needs Reece's review before it can go into `main`.
 
 ## 4. Features
 
@@ -248,7 +249,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Session history:** `HISTORY.md` is on the local branch `sudip/history` (`1624c05`), not pushed.
+**Session history:** `HISTORY.md` is in [#196](https://github.com/rresnik2/gametime/pull/196) (branch `sudip/history`, `1624c05`), waiting on Reece's review.
 
 **Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, the live feed, profiles and viewer counts; Ringward at <https://ringward-umber.vercel.app>. My create-live-stream and video-webhook functions (#163, #164) are merged and their migrations are on the hosted database, but neither is deployed or has run against IVS.
 
@@ -276,3 +277,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-10 | Phase 10: #40's Connect OBS screen (PR #192) |
 | 2026-12-10 | Phase 10: #41's live dashboard and `end_my_stream()` (PR #193) |
 | 2026-12-12 | Phase 12: `HISTORY.md` with my 10 sessions on `sudip/history` (`1624c05`) |
+| 2026-12-12 | Phase 12: pushed `sudip/history` and opened PR #196 |
