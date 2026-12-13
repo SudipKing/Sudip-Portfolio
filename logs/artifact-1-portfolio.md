@@ -20,7 +20,7 @@ Gap: most of the early site (Oct 7 to Oct 9 and Oct 18) was built in a web chat 
 | `Sudip Chaudhary` with committer `GitHub` | I edited or uploaded files myself in GitHub's web editor. |
 | `sudip` (local git) | Committed from my own computer: the theme script on Oct 9, then Claude Code on Oct 25, Oct 31 and Nov 15. |
 
-**Last updated:** 2026-12-12 (through `15d901f` on `artifact-logs`, pushed)
+**Last updated:** 2026-12-12 (through PR #5's merge, `d0ba699`, on `main`)
 
 ---
 
@@ -196,6 +196,7 @@ Claude converted the saved session transcripts on my PC into Markdown with a scr
 
 - **Added:** `HISTORY.md` in this repo (`5e70a26`, on `artifact-logs`) with the three sessions run here about the portfolio itself: adding the Genome repo to the Artifact 4 card, building the Mind Map Canvas (Artifact 3), and splitting out the per-artifact logs. My GameTime sessions also ran from this folder, but their history went into the GameTime repo instead.
 - **Added (other repos):** the same kind of file in The Biosphere Realm, GameTime, Cat-Cradle, NPC-Manipulation (The Gate at Harrowmere), 3-minutes-to-midnight and underwater_explorer. All except GameTime were pushed to GitHub on Dec 12.
+- **Changed:** then I asked to *"merge everything after so its in main"*. The history and log commits went into `main` here through [PR #5](https://github.com/SudipKing/Sudip-Portfolio/pull/5) (`d0ba699`), and Harrowmere's `HISTORY.md` went into its `main` through [SudipKing/The-Gates-At-Harrowmere PR #3](https://github.com/SudipKing/The-Gates-At-Harrowmere/pull/3). The other repos already had it on `main`. GameTime's copy stays on its local `sudip/history` branch.
 
 ## 4. Features
 
@@ -261,7 +262,7 @@ Claude converted the saved session transcripts on my PC into Markdown with a scr
 
 ## 8. Where it stands / next
 
-**Session history:** on 2026-12-12 `HISTORY.md` was committed here and in my other project repos, and pushed for all of them except GameTime.
+**Session history:** on 2026-12-12 `HISTORY.md` was committed here and in my other project repos, pushed, and on `main` for all of them except GameTime.
 
 **Live now:** the home page (hero with photo, About, skill cards, six experience entries, five projects, Research, Currently learning, Contact), the light/dark toggle, the budgie in the header, `resume.html`, and `artifacts.html` with all five artifacts linked to repos and live sites.
 
@@ -287,3 +288,4 @@ Claude converted the saved session transcripts on my PC into Markdown with a scr
 | 2026-12-06 | Split out of `PORTFOLIO_LOG.md` into `logs/artifact-1-portfolio.md`; restructured into the shared nine-section layout; added Nov 1 and Nov 29 web-editor commits (`3ba2277`, `bd298cc`, `be26ca4`); trimmed other artifacts' detail into their own logs |
 | 2026-12-12 | Phase 15: `HISTORY.md` session records for this repo and the other projects (`5e70a26`) |
 | 2026-12-12 | Phase 15: noted that the history commits were pushed (all except GameTime) |
+| 2026-12-12 | Phase 15: history merged into `main` (PR #5) and Harrowmere's PR #3 |
