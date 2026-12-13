@@ -13,7 +13,7 @@ Genome Phase Transition is a research codebase I built for Prof. Chris Marriott 
 
 Gaps: everything before Oct 23 was done in ChatGPT (planning, the meeting summaries, the Oct 17 commits through its GitHub connector), and I have no ChatGPT transcripts here; for that period I rely on `PHASE_LOG.md` and the diffs. The ten commits on the snapshot branch (Oct 30, merged as PR #3) were made in ChatGPT too; the Nov 2 Claude session calls it "ChatGPT's PR #3", and its description says no full run had been done. There is no transcript for the Nov 4 session that added `CLAUDE.md` and ran the 60-run November batch; only its commits and its log entry survive. The Oct 23 progress report, Nov 19 progress report and Nov 27 cluster report were Claude artifacts, which I reference by what the transcripts say about them.
 
-**Last updated:** 2026-12-11 (through PR #17, merge commit `66299d3` on `main`)
+**Last updated:** 2026-12-12 (through PR #18's merge, `eba4dd6`, on `main`)
 
 ---
 
@@ -176,6 +176,12 @@ Written as one of five per-artifact logs for my portfolio, from the sources list
 - **Changed:** in the page, re-analysis first moved a checkpoint to the nearest captured tick. That could put a "before" checkpoint on its boundary, so a checkpoint that wasn't captured is now left out and listed instead.
 - **Analysis:** on f1 to f3, every run has corroborated boundaries, but 3, 4 and 6 phases. Phases differ only weakly: pairs across a boundary are more different than pairs at the same time lag within a phase, but a random-boundary null doesn't rule out chance (p = 0.06, 0.22, 0.09), and only 1 to 12% of the distance between consecutive phases isn't explained by diversity within them. No phase has a characteristic genome: 98 to 99% of genomes are distinct and no cluster holds 1% at t = 8. What the first boundary lines up with is the loss of most founder lineages (65 to 4 in f1). Most founder-lineage pairs became more similar over time without a shared ancestor. Write-up: `analysis/PHASE-GENOMES.md`. Tests: `test-phase-genomes.js`, 67 checks, including the page path matching the command line; all existing suites still pass. f1 took 47 s at a 610 MB peak.
 
+### Phase 14: Saving the full session history (Dec 12, PR #18)
+
+I'm losing access to this Claude account, so I asked Claude to make a history file for the Hex Phase Transition Research sessions the same way it had for my other projects. It converted the 9 saved session transcripts, from the Oct 23 session that first read the ChatGPT project through the Dec 11 phase-resolved genome comparison, into `HISTORY.md`: every prompt, reply and tool call in order, long output cut short, emails and token-like strings redacted, and a "How to pick this up again" section at the top.
+
+- **Added:** `HISTORY.md` (2.9 MB), committed on the branch `add-history` (`98c8e93`, `3e79bd8`) and merged into `main` through [PR #18](https://github.com/SudipKing/Genome-Phase-Transition/pull/18) (`eba4dd6`).
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -256,7 +262,11 @@ Written as one of five per-artifact logs for my portfolio, from the sources list
 - **I am the sole author.** Commits and PRs carry only my name with no AI attribution. I said it on Oct 23, enforced it with a force-push on Nov 2, and wrote it into `CLAUDE.md` on Nov 4.
 - **Branches and PRs.** Every change after Oct 17 went through a branch and a PR, and all 17 were merged under my GitHub account. I merged most of them myself after reading them; for PRs #9, #10, #15 and #17 I told Claude to merge (*"Push, megre, commit"*, *"create pr and merge"*).
 
+- **Keep the full session history in the repo (Dec 12).** So the research can carry on from a new Claude account without starting over.
+
 ## 8. Where it stands / next
+
+**Session history:** `HISTORY.md` on `main` (PR #18) holds every research session so far, so a new account can pick up from here. My second local clone at `C:\Users\sncha\Genome-Phase-Transition` is behind `main` and doesn't have it yet.
 
 **Now:** the simulator with genome and lineage colouring, the `.hxlg` export, the genealogy and lineage explorers, the Genome Cluster Explorer with its analysis panel, and the Functional Genome Evolution Analyzer with eight tabs (tab 8 added by PR #17). All 17 PRs are merged on GitHub, and my local `main` is up to date with them.
 
@@ -280,3 +290,4 @@ Written as one of five per-artifact logs for my portfolio, from the sources list
 | 2026-12-11 | Phase 13: phase-resolved genome comparison, f1 to f3 results, two decisions |
 | 2026-12-11 | Phase 13: committed as `e5bfbe4`, PR #17 opened |
 | 2026-12-11 | PR #17 merged (`66299d3`) |
+| 2026-12-12 | Phase 14: `HISTORY.md` with all 9 sessions, merged in PR #18 (`eba4dd6`) |
