@@ -20,7 +20,7 @@ Gap: most of the early site (Oct 7 to Oct 9 and Oct 18) was built in a web chat 
 | `Sudip Chaudhary` with committer `GitHub` | I edited or uploaded files myself in GitHub's web editor. |
 | `sudip` (local git) | Committed from my own computer: the theme script on Oct 9, then Claude Code on Oct 25, Oct 31 and Nov 15. |
 
-**Last updated:** 2026-12-12 (local branch cleanup; history files for Hex research and The-Chronicle)
+**Last updated:** 2026-12-12 (noreply git email; personal info check of my public repos)
 
 ---
 
@@ -200,6 +200,13 @@ Claude converted the saved session transcripts on my PC into Markdown with a scr
 - **Removed:** the local branch `artifact-4-genome` (Dec 12). Its one commit, `e87332a` from Oct 31, added the Artifact 4 card, which `main` already has. It was never pushed, and merging it would have deleted the newer logs, so Claude deleted only the local branch. `main` wasn't touched.
 - **Added (other repos):** `HISTORY.md` for Hex Phase Transition Research ([Genome-Phase-Transition PR #18](https://github.com/SudipKing/Genome-Phase-Transition/pull/18)) and for Simulation-Based-Story, which GitHub now calls The-Chronicle ([SudipKing/The-Chronicle PR #6](https://github.com/SudipKing/The-Chronicle/pull/6)). Both are merged into `main`.
 
+### Phase 16: Personal info out of my public repos (Dec 12)
+
+I switched my git email to GitHub's noreply address and asked that my public repos only hold information about the projects. Claude scanned my 10 project repos for my emails, my Windows username and the AWS IDs.
+
+- **Fixed:** this repo's `HISTORY.md` still had an AWS policy ID, so I redacted it (`9e031b3`). The history script now catches policy IDs and my email name on its own.
+- **Analysis:** what's left is my Gmail as the author on past commits in every repo, the `C:\Users\sncha` paths in the `HISTORY.md` files, and the mailto links on `index.html` and `resume.html`. I kept those. The contact links are meant to be there, and rewriting commit history would break old links and clones. Genome's `CLAUDE.md` is fixed in its own PR (Artifact 4 log, Phase 15).
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -292,3 +299,4 @@ Claude converted the saved session transcripts on my PC into Markdown with a scr
 | 2026-12-12 | Phase 15: noted that the history commits were pushed (all except GameTime) |
 | 2026-12-12 | Phase 15: history merged into `main` (PR #5) and Harrowmere's PR #3 |
 | 2026-12-12 | Phase 15: deleted the local `artifact-4-genome` branch; history files for Hex research (PR #18) and The-Chronicle (PR #6) |
+| 2026-12-12 | Phase 16: noreply git email, AWS policy ID redacted from `HISTORY.md` |

@@ -13,7 +13,7 @@ Genome Phase Transition is a research codebase I built for Prof. Chris Marriott 
 
 Gaps: everything before Oct 23 was done in ChatGPT (planning, the meeting summaries, the Oct 17 commits through its GitHub connector), and I have no ChatGPT transcripts here; for that period I rely on `PHASE_LOG.md` and the diffs. The ten commits on the snapshot branch (Oct 30, merged as PR #3) were made in ChatGPT too; the Nov 2 Claude session calls it "ChatGPT's PR #3", and its description says no full run had been done. There is no transcript for the Nov 4 session that added `CLAUDE.md` and ran the 60-run November batch; only its commits and its log entry survive. The Oct 23 progress report, Nov 19 progress report and Nov 27 cluster report were Claude artifacts, which I reference by what the transcripts say about them.
 
-**Last updated:** 2026-12-12 (through PR #18's merge, `eba4dd6`, on `main`)
+**Last updated:** 2026-12-12 (PR #19: `CLAUDE.md` uses my noreply address)
 
 ---
 
@@ -182,6 +182,12 @@ I'm losing access to this Claude account, so I asked Claude to make a history fi
 
 - **Added:** `HISTORY.md` (2.9 MB), committed on the branch `add-history` (`98c8e93`, `3e79bd8`) and merged into `main` through [PR #18](https://github.com/SudipKing/Genome-Phase-Transition/pull/18) (`eba4dd6`).
 
+### Phase 15: Keeping my email out of the public repo (Dec 12, PR #19)
+
+I asked for my git email to be GitHub's noreply address, because this repo is public and should only be about the project. Claude set it globally and checked every repo. This one's `CLAUDE.md` still told agents to commit as my personal Gmail, so I picked that one to fix.
+
+- **Changed:** `CLAUDE.md`'s commit identity now uses my noreply address, on branch `chore/noreply-email`, in [PR #19](https://github.com/SudipKing/Genome-Phase-Transition/pull/19). Older commits keep the old author email: rewriting history would break old links and clones, and I chose not to.
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -291,3 +297,4 @@ I'm losing access to this Claude account, so I asked Claude to make a history fi
 | 2026-12-11 | Phase 13: committed as `e5bfbe4`, PR #17 opened |
 | 2026-12-11 | PR #17 merged (`66299d3`) |
 | 2026-12-12 | Phase 14: `HISTORY.md` with all 9 sessions, merged in PR #18 (`eba4dd6`) |
+| 2026-12-12 | Phase 15: `CLAUDE.md` switched to my noreply address, PR #19 opened |
