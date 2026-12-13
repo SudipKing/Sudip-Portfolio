@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-12 (D1 still pending; merged Reece's #194 and #195; `main` content as of Dec 12)
+**Last updated:** 2026-12-13 (#197, #198 and #199 opened for Reece's #31, #43 and #35)
 
 ---
 
@@ -169,12 +169,30 @@ Claude converted the saved session transcripts on my PC into Markdown with a scr
 - **Changed (review):** I asked Claude to review Reece's [#194](https://github.com/rresnik2/gametime/pull/194) and [#195](https://github.com/rresnik2/gametime/pull/195) and merge them if they were good. #194 is notes only: my 14 PRs from Dec 11 marked merged and their 5 migrations confirmed on the hosted project. #195 is decision 033: for the Dec 13 demo, OBS publishes to MediaMTX on Reece's Mac, a Cloudflare quick tunnel serves the HLS, and a script writes the `streams` rows in production, with two looping replays from house accounts so the feed isn't empty. All the ports are local, and the tunnel only exposes HLS. I approved both and left one non-blocking note on #195: if a database call fails mid-run, the script exits without ending its rows, so they stay live with a dead URL until `--clean` is run. Then I squash-merged #195 (`04a7df0`), updated #194's branch, waited for CI and squash-merged it (`981ad98`).
 - **Analysis:** *"Rank all of reece's issues by priority, the same way u did mine"*. Claude counted every open issue downstream of each of Reece's 42 open issues through the "Depends on" fields, then checked the result against PHASE_3_PLAN.md and decision 032. The work that unblocks me most isn't a ticket: reviewing my open PRs, the Biosphere Vercel project, adding me to the Supabase org and deploying the functions. Of his tickets, playtest #1 (#31) comes first because of its Dec 15 date, then #35 hi-fi screens (18 downstream), #43 chat (9, including 5 of mine through #41), #186 SMTP, and the safety pair (#54, #49). #35's field says it depends on #32, but the plan does #35 first and cuts #32 first, so I went with the plan. #48 and #50 are already cut to v2, and Phase 4 waits until after Jan 8.
 
+### Phase 14: Starting on Reece's top three, #31, #35 and #43 (Dec 12–13)
+
+I asked Claude to start on Reece's three top-ranked issues in order: #31, then #35, then #43. Running playtest #1 is in-person work, so #31's part was the kit. #35 went to a subagent in its own worktree. Partway through I said to start the chat UI without waiting for #35 if it was safe. It was, because the wireframes already settle the layout, so Claude built it and then matched it to the mockups when they arrived.
+
+- **Changed:** [#197](https://github.com/rresnik2/gametime/pull/197) (part of #31). The playtest kit now has the phone viewer watch Ringward in the real GameTime feed through Reece's demo setup (decision 033), with the video call as the fallback.
+- **Added:** [#199](https://github.com/rresnik2/gametime/pull/199) (closes #35). `docs/hifi/index.html` is one page with 44 phone frames, plus landscape and desktop frames: Go Live, chat, reactions and the action rail, Discover and the game page, report and block, chat filters, and the raid and omen sheets. Search results are drawn and marked v2. `docs/hifi/REVIEW.md` lists the decisions and Reece's open questions. White on the violet and red buttons, and violet text on cards, fall below 4.5:1, so the mockups propose three new colours instead.
+- **Added:** [#198](https://github.com/rresnik2/gametime/pull/198) (part of #43), chat:
+  - The collapsed chat shows the newest 4 messages over the lower third, each fading after 6 seconds.
+  - On phones the panel is a sheet, and swiping to another stream pauses while it's open. From 1024 px wide it's a docked column. The rail has a Chat button.
+  - It loads history and then live messages over Realtime for the card on screen only, and closes the channel when the card leaves the screen.
+  - It hides blocked accounts' messages, has a 300-character limit counted the way Postgres counts characters, and handles signed-out and ended streams. A chat filter's rejection message is shown to the sender.
+  - It adds `colors.primaryText` (`#9B82FF`, 6.0:1). After the mockups came in, I matched it to them: the rail button and their violet.
+  - 167 tests. **Left:** the landscape placement (needs #93), long-press to report (#49), an emoji picker, and a run against a real Supabase.
+- **Fixed (process):** Prettier rewrote whole files in its default style, and this repo doesn't use it. I reverted those files and reapplied only my changes. The two legal-document tests fail on this PC only because Windows checks those files out with CRLF line endings; they pass on CI.
+- All three PRs have required CI green and wait on Reece's review.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
 
 | Feature | What it does | Added (date, commit) |
 |---|---|---|
+| Chat overlay and panel (Reece's #43, in review) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |
+| Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, Discover, safety, raids and omens, with contrast fixes | Dec 13, `5900f5b` ([#199](https://github.com/rresnik2/gametime/pull/199)) |
 | The Biosphere Realm in the repo | My god-sim game as a candidate original game in `games/` | Nov 16, `946a974` ([#5](https://github.com/rresnik2/gametime/pull/5)) |
 | Shared session engine | Roles (host, players, viewers, AIs) and twelve house rules any game can use through an adapter; tested on Biosphere | Nov 22, `a0cbc88` ([#114](https://github.com/rresnik2/gametime/pull/114)) |
 | Ringward standalone deploy and CI build | Own Vercel project and a CI job that tests and publishes the game build | Nov 28, `e9d6526`, `3c34fbf` ([#116](https://github.com/rresnik2/gametime/pull/116), [#119](https://github.com/rresnik2/gametime/pull/119)) |
@@ -258,6 +276,8 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
+**Reece's tickets I opened PRs for (Dec 13, CI green):** [#197](https://github.com/rresnik2/gametime/pull/197) playtest kit (#31; the playtest itself is Reece's, before Dec 15), [#199](https://github.com/rresnik2/gametime/pull/199) hi-fi (closes #35), [#198](https://github.com/rresnik2/gametime/pull/198) chat (part of #43). Next in the ranking: #186 SMTP, then the safety pair #54 and #49.
+
 **Session history:** `HISTORY.md` is in [#196](https://github.com/rresnik2/gametime/pull/196) (branch `sudip/history`, `1624c05`), waiting on Reece's review.
 
 **Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, the live feed, profiles and viewer counts; Ringward at <https://ringward-umber.vercel.app>. My create-live-stream and video-webhook functions (#163, #164) are merged and their migrations are on the hosted database, but neither is deployed or has run against IVS.
@@ -289,3 +309,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-12 | Phase 12: pushed `sudip/history` and opened PR #196 |
 | 2026-12-12 | Phase 13: D1 retry, unblocked-issue sort, merged Reece's #195 (`04a7df0`) and #194 (`981ad98`) |
 | 2026-12-12 | Phase 13: priority ranking of Reece's 42 open issues |
+| 2026-12-13 | Phase 14: #197 (playtest kit), #199 (hi-fi), #198 (chat) for Reece's #31, #35, #43 |
