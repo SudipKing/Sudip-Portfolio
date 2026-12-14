@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-14 (Supabase access and demo clips in place; IVS still pending)
+**Last updated:** 2026-12-14 (no-IVS demo running with both replays live; IVS still pending)
 
 ---
 
@@ -213,6 +213,7 @@ Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes 
 
 - **Changed (setup, not in git):** I copied Reece's two replay clips into `gametime-wt-demo/scripts/demo-live/clips/` (git-ignored). Both are 150 s with sound: Ringward 720x1280, Biosphere 1280x720.
 - **Changed (setup):** `supabase link` to the GameTime project now works. A read-only query found 7 `streams` rows, all ended, so `run.mjs` can reach the database. ffmpeg, cloudflared and `mediamtx.exe` are all in place, so the demo is ready to run. I didn't start it yet, because it puts live streams on the production feed and needs me at OBS.
+- *"Start the demo"*. I started `run.mjs --streamer sudip --title "The Biosphere Realm: live" --game the-biosphere-realm --orientation landscape` in a terminal tab at 3:43 PM. MediaMTX and the Cloudflare tunnel came up, and both replays went live (Ringward at 3:45, Biosphere a few seconds later). Both HLS playlists answered through the tunnel, and the only two live `streams` rows in production point at this run's tunnel. My own stream starts when I press Start Streaming in OBS (Custom server `rtmp://127.0.0.1:1935`, key `sudip`). Ctrl-C in that tab ends everything.
 - **Analysis (D1):** my AWS sign-in still works and there are no IVS channels, but the approved `create-channel` for `gametime-d1-spike` came back `PendingVerification` again, even with the payment method in. Nothing was created. The spike stays blocked on AWS Support.
 
 ## 4. Features
@@ -311,7 +312,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Demo without IVS (Dec 14):** ready to run from `gametime-wt-demo`: the repo is linked to the GameTime Supabase project and Reece's two clips are in `clips/`. Next: run `run.mjs` with my username and stream from OBS. Only one of us can run it at a time.
+**Demo without IVS (Dec 14):** running from `gametime-wt-demo` since 3:43 PM, with both replays live in the production feed. Next: stream from OBS as `sudip`, then Ctrl-C (or `run.mjs --clean`) to end it. Only one of us can run it at a time.
 
 **While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). [#202](https://github.com/rresnik2/gametime/pull/202) report and block (part of #49, stacked on #198, CI green). [#203](https://github.com/rresnik2/gametime/pull/203) chat filter settings (part of #51, CI green). Merge order: #198 → #202 → #201 → #203. Next in the ranking: #56 the moderation runbook, #185 the contact row, #52 signed-out prompts.
 
@@ -353,4 +354,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |
 | 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |
 | 2026-12-14 | Phase 16: #203 chat filter settings for Reece's #51 |
-| 2026-12-14 | Phase 17: Supabase link and demo clips in place; IVS still pending verification |
+| 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo started with both replays live; IVS still pending verification |
