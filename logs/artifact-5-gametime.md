@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-13 (#202 report and block for Reece's #49)
+**Last updated:** 2026-12-14 (#203 chat filter settings for Reece's #51)
 
 ---
 
@@ -204,6 +204,8 @@ Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes 
 - I merged the log branch into Sudip-Portfolio's `main` again ([SudipKing/Sudip-Portfolio#7](https://github.com/SudipKing/Sudip-Portfolio/pull/7)).
 - *"start on the next issue"*. **Added:** [#202](https://github.com/rresnik2/gametime/pull/202) (`7f07aec`, part of #49), report and block. It's stacked on #198 because a long-press on a chat message builds on that branch. One shared safety provider owns the ⋯ menu, the two-step report flow (the seven reasons, optional details, "Also block") and the block confirm, so the feed's new More button, a profile's ⋯ and a chat message all behave the same, and signed-out viewers go to sign up. Blocking tells the feed to drop that streamer's cards, the chat to hide their messages, and an open profile to refresh. Settings (a gear on your own profile) has Blocked accounts with Unblock and Undo, the terms and Log out. 16 new tests; CI green.
 - Left for later: the chat filters row in Settings (#51), the "Blocked · Undo" toast, Copy on your own messages (no clipboard module yet), and a run against a real Supabase.
+- *"Start #51"* (Dec 13–14). **Added:** [#203](https://github.com/rresnik2/gametime/pull/203) (`c593f9d`, part of #51), the streamer's chat filter screen: the two switches from the mockup, each saved at once and flipped back with "Couldn't save. Try again." if the save fails, plus a "Chat filters for my streams" row in Settings shown only to 16+ accounts (the same birth-date check as Go Live). It needed both #202's Settings and #201's table, so I branched from #202 and merged #201 in; the merge only conflicted where both PRs had added a line to the same notes. Merge order: #198 → #202 → #201 → #203. 4 new tests; CI green. Left: the live dashboard's "Filters" link, which waits until #193 and this are both in `main`.
+- **Fixed (tests):** React Native's switch isn't found by role, label or test ID queries in a test that runs after one that mounts a screen twice, so I split that test in two.
 
 ## 4. Features
 
@@ -212,6 +214,7 @@ Mine first, then Reece's main features for context.
 | Feature | What it does | Added (date, commit) |
 |---|---|---|
 | Chat overlay and panel (Reece's #43, in review) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |
+| Chat filter settings (Reece's #51, in review) | The streamer's two switches, saved at once; Settings row for 16+ | Dec 14, `c593f9d` ([#203](https://github.com/rresnik2/gametime/pull/203), stacked on #202 with #201) |
 | Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202), stacked on #198) |
 | Chat filters (Reece's #54, in review) | Built-in word list and "block links" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |
 | Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, Discover, safety, raids and omens, with contrast fixes | Dec 13, `5900f5b` ([#199](https://github.com/rresnik2/gametime/pull/199)) |
@@ -302,7 +305,7 @@ Mine first, then Reece's main features for context.
 
 **Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo` and I'm signed in to the Supabase CLI, but the link is refused until Reece adds me to the GameTime org, and I still need his two clips. Only one of us can run it at a time.
 
-**While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). [#202](https://github.com/rresnik2/gametime/pull/202) report and block (part of #49, stacked on #198, CI green). Next: #51 the filter settings screen, which also adds the Settings row.
+**While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). [#202](https://github.com/rresnik2/gametime/pull/202) report and block (part of #49, stacked on #198, CI green). [#203](https://github.com/rresnik2/gametime/pull/203) chat filter settings (part of #51, CI green). Merge order: #198 → #202 → #201 → #203. Next in the ranking: #56 the moderation runbook, #185 the contact row, #52 signed-out prompts.
 
 **Reece's tickets I opened PRs for (Dec 13, CI green):** [#197](https://github.com/rresnik2/gametime/pull/197) playtest kit (#31; the playtest itself is Reece's, before Dec 15), [#199](https://github.com/rresnik2/gametime/pull/199) hi-fi (closes #35), [#198](https://github.com/rresnik2/gametime/pull/198) chat (part of #43). Next in the ranking: #186 SMTP, then the safety pair #54 and #49.
 
@@ -341,3 +344,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |
 | 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |
 | 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |
+| 2026-12-14 | Phase 16: #203 chat filter settings for Reece's #51 |
