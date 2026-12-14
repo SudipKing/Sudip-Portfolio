@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-13 (#201 chat filters for Reece's #54; demo blocked on Supabase org access)
+**Last updated:** 2026-12-13 (#202 report and block for Reece's #49)
 
 ---
 
@@ -201,6 +201,9 @@ Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes 
 - **Added:** [#201](https://github.com/rresnik2/gametime/pull/201) (`be9b0aa`, closes #54), streamer chat filters. A `chat_filters` row per streamer (built-in list on and links allowed by default, as in the hi-fi mockup; RLS: the streamer's own row only), and a `before insert` trigger on `chat_messages` that refuses a filtered message with "Not sent: blocked by the streamer's chat filters", which #198's chat already shows. The 34-term list is in a private table no client can read. Matching is on whole words, ignoring case, with number and symbol swaps undone, stretched letters and plurals, so "Scunthorpe", "therapist" and "retardant" pass. Links are a scheme, `www.` or a common top-level domain. I wrote the choices up as decision 034 (proposed) for Reece.
 - **Analysis:** my first idea squeezed repeated letters to catch "retaaard", but it would also have turned "Niger" into a slur match. Instead each letter in a term may repeat (`r+e+t+a+r+d+`). I also dropped `!` from the swaps, since it made "retard!" read as "retardi" and slip through.
 - **Verification:** 26 pgTAP checks. Docker isn't set up on my PC (finishing it means accepting Docker's terms), so CI ran the migration and tests for the first time: all checks passed, and its type generation matched my hand-edited `database.types.ts`. It waits on Reece's review.
+- I merged the log branch into Sudip-Portfolio's `main` again ([SudipKing/Sudip-Portfolio#7](https://github.com/SudipKing/Sudip-Portfolio/pull/7)).
+- *"start on the next issue"*. **Added:** [#202](https://github.com/rresnik2/gametime/pull/202) (`7f07aec`, part of #49), report and block. It's stacked on #198 because a long-press on a chat message builds on that branch. One shared safety provider owns the ⋯ menu, the two-step report flow (the seven reasons, optional details, "Also block") and the block confirm, so the feed's new More button, a profile's ⋯ and a chat message all behave the same, and signed-out viewers go to sign up. Blocking tells the feed to drop that streamer's cards, the chat to hide their messages, and an open profile to refresh. Settings (a gear on your own profile) has Blocked accounts with Unblock and Undo, the terms and Log out. 16 new tests; CI green.
+- Left for later: the chat filters row in Settings (#51), the "Blocked · Undo" toast, Copy on your own messages (no clipboard module yet), and a run against a real Supabase.
 
 ## 4. Features
 
@@ -209,6 +212,7 @@ Mine first, then Reece's main features for context.
 | Feature | What it does | Added (date, commit) |
 |---|---|---|
 | Chat overlay and panel (Reece's #43, in review) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |
+| Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202), stacked on #198) |
 | Chat filters (Reece's #54, in review) | Built-in word list and "block links" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |
 | Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, Discover, safety, raids and omens, with contrast fixes | Dec 13, `5900f5b` ([#199](https://github.com/rresnik2/gametime/pull/199)) |
 | The Biosphere Realm in the repo | My god-sim game as a candidate original game in `games/` | Nov 16, `946a974` ([#5](https://github.com/rresnik2/gametime/pull/5)) |
@@ -290,6 +294,7 @@ Mine first, then Reece's main features for context.
 - **Build #50 even though decision 032 cut it (Dec 10).** It was small and already half written when I found the cut, so I opened the PR and said up front that Reece decides whether it comes back into Phase 3 or waits for v2.
 
 - **Merge Reece's demo workaround without waiting for D1 (Dec 12, decision 033).** The demo needed live video tomorrow, the script only touches its own `trycloudflare.com` rows, and it gets deleted once IVS works.
+- **One shared safety provider for report and block (Dec 13).** Every place that offers report and block opens the same menu and flow, and a block event updates the feed, chat and profiles, instead of each screen keeping its own modals and state.
 - **Whole-word chat filtering with a private list (Dec 13, decision 034, proposed).** It catches the common dodges without blocking ordinary words, and nobody can read the list to find what gets past it. Spaced-out letters and look-alike Unicode still get through; report and block cover those.
 - **Put my session history on its own branch (Dec 12).** It's a team repo, so the history file stays off `main` and out of my PRs unless Reece and I decide it belongs there. AWS account IDs and the Supabase project ref are redacted in it.
 
@@ -297,7 +302,7 @@ Mine first, then Reece's main features for context.
 
 **Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo` and I'm signed in to the Supabase CLI, but the link is refused until Reece adds me to the GameTime org, and I still need his two clips. Only one of us can run it at a time.
 
-**While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). Next: #49 report and block, then #51 the filter settings screen.
+**While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). [#202](https://github.com/rresnik2/gametime/pull/202) report and block (part of #49, stacked on #198, CI green). Next: #51 the filter settings screen, which also adds the Settings row.
 
 **Reece's tickets I opened PRs for (Dec 13, CI green):** [#197](https://github.com/rresnik2/gametime/pull/197) playtest kit (#31; the playtest itself is Reece's, before Dec 15), [#199](https://github.com/rresnik2/gametime/pull/199) hi-fi (closes #35), [#198](https://github.com/rresnik2/gametime/pull/198) chat (part of #43). Next in the ranking: #186 SMTP, then the safety pair #54 and #49.
 
@@ -335,3 +340,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-13 | Phase 14: #197 (playtest kit), #199 (hi-fi), #198 (chat) for Reece's #31, #35, #43 |
 | 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |
 | 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |
+| 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |
