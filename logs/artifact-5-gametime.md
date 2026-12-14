@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-14 (#203 chat filter settings for Reece's #51)
+**Last updated:** 2026-12-14 (Supabase access and demo clips in place; IVS still pending)
 
 ---
 
@@ -207,6 +207,14 @@ Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes 
 - *"Start #51"* (Dec 13–14). **Added:** [#203](https://github.com/rresnik2/gametime/pull/203) (`c593f9d`, part of #51), the streamer's chat filter screen: the two switches from the mockup, each saved at once and flipped back with "Couldn't save. Try again." if the save fails, plus a "Chat filters for my streams" row in Settings shown only to 16+ accounts (the same birth-date check as Go Live). It needed both #202's Settings and #201's table, so I branched from #202 and merged #201 in; the merge only conflicted where both PRs had added a line to the same notes. Merge order: #198 → #202 → #201 → #203. 4 new tests; CI green. Left: the live dashboard's "Filters" link, which waits until #193 and this are both in `main`.
 - **Fixed (tests):** the new switch tests passed on their own but failed when they ran after a test that mounted Settings twice in one test, so I split that test in two.
 
+### Phase 17: Supabase access and the clips arrive, AWS still pending (Dec 14)
+
+*"Reece has given me access to Gametime in Supabase and also the biosphere and rigward.mp4, which is in the downloads folder. He also set up the payment method so AWS should be verified by now."*
+
+- **Changed (setup, not in git):** I copied Reece's two replay clips into `gametime-wt-demo/scripts/demo-live/clips/` (git-ignored). Both are 150 s with sound: Ringward 720x1280, Biosphere 1280x720.
+- **Changed (setup):** `supabase link` to the GameTime project now works. A read-only query found 7 `streams` rows, all ended, so `run.mjs` can reach the database. ffmpeg, cloudflared and `mediamtx.exe` are all in place, so the demo is ready to run. I didn't start it yet, because it puts live streams on the production feed and needs me at OBS.
+- **Analysis (D1):** my AWS sign-in still works and there are no IVS channels, but the approved `create-channel` for `gametime-d1-spike` came back `PendingVerification` again, even with the payment method in. Nothing was created. The spike stays blocked on AWS Support.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
@@ -303,7 +311,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo` and I'm signed in to the Supabase CLI, but the link is refused until Reece adds me to the GameTime org, and I still need his two clips. Only one of us can run it at a time.
+**Demo without IVS (Dec 14):** ready to run from `gametime-wt-demo`: the repo is linked to the GameTime Supabase project and Reece's two clips are in `clips/`. Next: run `run.mjs` with my username and stream from OBS. Only one of us can run it at a time.
 
 **While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). [#202](https://github.com/rresnik2/gametime/pull/202) report and block (part of #49, stacked on #198, CI green). [#203](https://github.com/rresnik2/gametime/pull/203) chat filter settings (part of #51, CI green). Merge order: #198 → #202 → #201 → #203. Next in the ranking: #56 the moderation runbook, #185 the contact row, #52 signed-out prompts.
 
@@ -313,7 +321,7 @@ Mine first, then Reece's main features for context.
 
 **Live now:** the app's web build at <https://gametime-gold.vercel.app/> with auth, age gate, onboarding, the live feed, profiles and viewer counts; Ringward at <https://ringward-umber.vercel.app>. My create-live-stream and video-webhook functions (#163, #164) are merged and their migrations are on the hosted database, but neither is deployed or has run against IVS.
 
-**Blocked on AWS:** IVS still says the account is pending verification (checked Dec 12; Reece has an AWS Support case open). Decision 033's Mac-and-tunnel setup (#195, merged) stands in for the Dec 13 demo. Until it clears there's no channel, no OBS ingest test, no latency number, and no live check of the caps, the cut-off or the webhook (#59, #60, #61, #62).
+**Blocked on AWS:** IVS still says the account is pending verification (checked Dec 14, after Reece added the payment method; his AWS Support case is open). Decision 033's Mac-and-tunnel setup (#195, merged) stands in for the Dec 13 demo. Until it clears there's no channel, no OBS ingest test, no latency number, and no live check of the caps, the cut-off or the webhook (#59, #60, #61, #62).
 
 **Waiting on Reece's review (as of Dec 12, most of this list merged Dec 11; still open: #143 → #145 → #146, #177, #180, #181, #193, #196):** [#137](https://github.com/rresnik2/gametime/pull/137), [#143](https://github.com/rresnik2/gametime/pull/143) → [#145](https://github.com/rresnik2/gametime/pull/145), [#173](https://github.com/rresnik2/gametime/pull/173) → [#176](https://github.com/rresnik2/gametime/pull/176) → [#179](https://github.com/rresnik2/gametime/pull/179), [#174](https://github.com/rresnik2/gametime/pull/174) → [#184](https://github.com/rresnik2/gametime/pull/184), [#175](https://github.com/rresnik2/gametime/pull/175), [#177](https://github.com/rresnik2/gametime/pull/177), [#180](https://github.com/rresnik2/gametime/pull/180), [#139](https://github.com/rresnik2/gametime/pull/139) → [#181](https://github.com/rresnik2/gametime/pull/181) and [#190](https://github.com/rresnik2/gametime/pull/190), [#182](https://github.com/rresnik2/gametime/pull/182), [#183](https://github.com/rresnik2/gametime/pull/183), [#188](https://github.com/rresnik2/gametime/pull/188) and [#189](https://github.com/rresnik2/gametime/pull/189); #146 stays a draft. After merging he pushes the new migrations, deploys the functions and sets their secrets using the runbooks.
 
@@ -345,3 +353,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |
 | 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |
 | 2026-12-14 | Phase 16: #203 chat filter settings for Reece's #51 |
+| 2026-12-14 | Phase 17: Supabase link and demo clips in place; IVS still pending verification |
