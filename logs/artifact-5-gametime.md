@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-13 (#197, #198 and #199 opened for Reece's #31, #43 and #35)
+**Last updated:** 2026-12-13 (approved #200 and set up the no-IVS demo on Windows)
 
 ---
 
@@ -185,6 +185,14 @@ I asked Claude to start on Reece's three top-ranked issues in order: #31, then #
 - **Fixed (process):** Prettier rewrote whole files in its default style, and this repo doesn't use it. I reverted those files and reapplied only my changes. The two legal-document tests fail on this PC only because Windows checks those files out with CRLF line endings; they pass on CI.
 - All three PRs have required CI green and wait on Reece's review.
 
+### Phase 15: Running the no-IVS demo from my Windows PC (Dec 13)
+
+Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes decision 033's demo script run on Windows too, and asked me to set it up from its README's "Windows" section and approve the PR.
+
+- **Analysis (review):** I checked the PR out in its own worktree (`gametime-wt-demo`, `d830bb8`) so my other branches stayed as they were. `run.mjs` now looks for `mediamtx.exe` and the other tools in `scripts/demo-live/bin/` before PATH, and runs the repo's Supabase CLI through Node instead of `npx`, which avoids the shell problem on Windows. `record-clip.mjs` finds Chrome on Windows. The README says only one person can present at a time, because each run ends the earlier demo streams. All 8 checks were green, so I approved it.
+- **Changed (setup):** `npm install` in the worktree, cloudflared from winget (ffmpeg was already installed), and MediaMTX v1.22.1 from its GitHub release in `scripts/demo-live/bin/`.
+- Not done yet: the Supabase CLI login and link (a browser sign-in), the two replay clips from Reece, the run itself and the OBS settings.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
@@ -276,6 +284,8 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
+**Demo without IVS (Dec 13):** I approved Reece's [#200](https://github.com/rresnik2/gametime/pull/200) (Windows support). My PC has the tools in `gametime-wt-demo`; before I can present I still need the Supabase login and link and Reece's two clips. Only one of us can run it at a time.
+
 **Reece's tickets I opened PRs for (Dec 13, CI green):** [#197](https://github.com/rresnik2/gametime/pull/197) playtest kit (#31; the playtest itself is Reece's, before Dec 15), [#199](https://github.com/rresnik2/gametime/pull/199) hi-fi (closes #35), [#198](https://github.com/rresnik2/gametime/pull/198) chat (part of #43). Next in the ranking: #186 SMTP, then the safety pair #54 and #49.
 
 **Session history:** `HISTORY.md` is in [#196](https://github.com/rresnik2/gametime/pull/196) (branch `sudip/history`, `1624c05`), waiting on Reece's review.
@@ -310,3 +320,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-12 | Phase 13: D1 retry, unblocked-issue sort, merged Reece's #195 (`04a7df0`) and #194 (`981ad98`) |
 | 2026-12-12 | Phase 13: priority ranking of Reece's 42 open issues |
 | 2026-12-13 | Phase 14: #197 (playtest kit), #199 (hi-fi), #198 (chat) for Reece's #31, #35, #43 |
+| 2026-12-13 | Phase 15: approved Reece's #200 and set up the Windows demo tools |
