@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-14 (no-IVS demo running with both replays live; IVS still pending)
+**Last updated:** 2026-12-14 (#204–#206 from the OBS and phone session; IVS still pending)
 
 ---
 
@@ -229,6 +229,7 @@ Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes 
 - *"Start #68"*. My display is 1920x1080 at 125%, and at the guide's 150% OBS's 1280x800 window wouldn't fit, so I'm keeping 125% (shots come out above 1200 px wide anyway). Claude took shot 1 (the OBS download page) with headless Chrome at 1280x800 and wrote a small Pillow script that draws the `#7C5CFF` highlight 6 px outside each field, crops, scales to 1200 px and keeps each PNG under 300 KB. I take the OBS shots myself.
 - I took the nine OBS shots. Six were good and are now highlighted and exported (2a, 2b, 3, 4, 6, 7; 6 and 7 cropped to the Controls box and status bar, so about 820 px wide). Three need a retake: 5a (Win+Shift+S closed the + menu), 5b (Capture Method was Automatic, and another tab's title showed), and 5c (a small landscape Chrome window in the portrait canvas). For the retakes, Claude opened Ringward in a tall Chrome app window (`--app`, 540x960) with no tabs.
 - 5a and 5b retaken and done. **Analysis:** in OBS 33.0.3 the Sources **+** opens an "Add Source" dialog, not a menu, and Window Capture's methods are Automatic, **Modern (WGC)** and Legacy, not "Windows 10 (1903 and up)" as `docs/obs-setup.md` says, so the #68 PR updates the guide too. 5c needs one more try: Chrome ignored the window size because it was already running, so Claude restored the Ringward window and resized it to 486x840.
+- **Added:** [#206](https://github.com/rresnik2/gametime/pull/206) (closes #68), the ten OBS guide screenshots in `assets/obs-guide/`, highlighted, under 300 KB, with placeholder key and server. 5c took a third try: Fit to screen in a tall Ringward window, cropped to the preview without OBS's red handles. `docs/obs-setup.md` now records the 125% scaling and OBS 33's Add Source dialog and Modern (WGC) capture method. Left: showing the images in the app's Connect OBS screen (P3-APP-02), and the old method name in #200's demo README.
 - **Analysis (D1):** my AWS sign-in still works and there are no IVS channels, but the approved `create-channel` for `gametime-d1-spike` came back `PendingVerification` again, even with the payment method in. Nothing was created. The spike stays blocked on AWS Support.
 
 ## 4. Features
@@ -242,6 +243,7 @@ Mine first, then Reece's main features for context.
 | Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202), stacked on #198) |
 | Biosphere stream view without the session panel (#131, in review) | The `?session` test panel is hidden in the stream view; OBS URL in the demo notes; OBS and phone shots plus the 5-second test | Dec 14, `af53219` ([#204](https://github.com/rresnik2/gametime/pull/204)) |
 | Ringward OBS-to-phone check (closes #30, in review) | Stream frame, phone screenshots, 5-second test and an app note in the design doc | Dec 14 ([#205](https://github.com/rresnik2/gametime/pull/205)) |
+| OBS guide screenshots (closes #68, in review) | Ten highlighted OBS shots for the Connect OBS guide; OBS 33 names in the guide | Dec 14 ([#206](https://github.com/rresnik2/gametime/pull/206)) |
 | Chat filters (Reece's #54, in review) | Built-in word list and "block links" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |
 | Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, Discover, safety, raids and omens, with contrast fixes | Dec 13, `5900f5b` ([#199](https://github.com/rresnik2/gametime/pull/199)) |
 | The Biosphere Realm in the repo | My god-sim game as a candidate original game in `games/` | Nov 16, `946a974` ([#5](https://github.com/rresnik2/gametime/pull/5)) |
@@ -343,7 +345,7 @@ Mine first, then Reece's main features for context.
 
 **Waiting on Reece's review (as of Dec 12, most of this list merged Dec 11; still open: #143 → #145 → #146, #177, #180, #181, #193, #196):** [#137](https://github.com/rresnik2/gametime/pull/137), [#143](https://github.com/rresnik2/gametime/pull/143) → [#145](https://github.com/rresnik2/gametime/pull/145), [#173](https://github.com/rresnik2/gametime/pull/173) → [#176](https://github.com/rresnik2/gametime/pull/176) → [#179](https://github.com/rresnik2/gametime/pull/179), [#174](https://github.com/rresnik2/gametime/pull/174) → [#184](https://github.com/rresnik2/gametime/pull/184), [#175](https://github.com/rresnik2/gametime/pull/175), [#177](https://github.com/rresnik2/gametime/pull/177), [#180](https://github.com/rresnik2/gametime/pull/180), [#139](https://github.com/rresnik2/gametime/pull/139) → [#181](https://github.com/rresnik2/gametime/pull/181) and [#190](https://github.com/rresnik2/gametime/pull/190), [#182](https://github.com/rresnik2/gametime/pull/182), [#183](https://github.com/rresnik2/gametime/pull/183), [#188](https://github.com/rresnik2/gametime/pull/188) and [#189](https://github.com/rresnik2/gametime/pull/189); #146 stays a draft. After merging he pushes the new migrations, deploys the functions and sets their secrets using the runbooks.
 
-**Mine, in person:** the 60 fps check on the OBS machine (#28), the 10 OBS screenshots (#68; Settings shots can be taken now that OBS is set up), deciding #131's last fix with Reece (a bigger banner or a full-screen landscape view; #204 has the phone test), #30's done in #205, the gameplay recording (#81), and end-to-end runs of host sign-in and raids against local Supabase before #143 and #145 merge.
+**Mine, in person:** the 60 fps check on the OBS machine (#28), #68's screenshots done in #206 (the app still has to show them), deciding #131's last fix with Reece (a bigger banner or a full-screen landscape view; #204 has the phone test), #30's done in #205, the gameplay recording (#81), and end-to-end runs of host sign-in and raids against local Supabase before #143 and #145 merge.
 
 **While Reece is on a break:** I take his Go Live chain first (#39 → #40 → #41 → #42; #39 is in review as [#191](https://github.com/rresnik2/gametime/pull/191) #40 as [#192](https://github.com/rresnik2/gametime/pull/192) and #41 as [#193](https://github.com/rresnik2/gametime/pull/193), each stacked on the one before), then chat (#54, #43) and the safety tickets. Before he goes, he needs to say how my PRs get merged without his review, and add me to the Supabase org.
 
@@ -371,4 +373,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-13 | Phase 15–16: demo blocked on Supabase org access; #201 chat filters for Reece's #54 |
 | 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |
 | 2026-12-14 | Phase 16: #203 chat filter settings for Reece's #51 |
-| 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo run with my OBS stream live; #204 for #131, #205 closes #30; IVS still pending verification |
+| 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo run with my OBS stream live; #204 for #131, #205 closes #30, #206 closes #68; IVS still pending verification |
