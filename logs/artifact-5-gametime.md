@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-14 (#204–#207; IVS still pending)
+**Last updated:** 2026-12-14 (#204–#208; IVS still pending)
 
 ---
 
@@ -233,6 +233,9 @@ Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes 
 - I closed OBS and the demo. All 20 demo `streams` rows in production are ended, and no MediaMTX, cloudflared or ffmpeg is left running.
 - **Changed:** assigned myself to Reece's issues my PRs already work on: #49 (report and block, #202), #51 (chat filter settings, #203), #54 (chat filters, #201) and #158 (closed by #159), so the board shows what I'm doing. From now on I take a Reece issue only after assigning myself.
 - **Added:** [#207](https://github.com/rresnik2/gametime/pull/207) (closes #56, assigned to me first): `docs/moderation.md`, the moderation runbook (who checks and how often, the review query, removing a message, ending a stream including the IVS stop, suspending with a Supabase Auth ban, closing an account, closing reports), a team-only view `private.open_reports`, and `supabase/tests/moderation.test.sql`, which runs the whole process on the seed. Docker Desktop never finished installing on my PC (WSL has no distributions), so CI's Database job is the first run of the test.
+- **Fixed:** #207's first CI run failed one of 19 database checks. The bug was in the test, not the view: in `order by status`, `status` meant the query's own text column, so the rows sorted alphabetically. It now checks each closed report, and all 19 pass (`9cfe098`).
+- **Fixed:** [#208](https://github.com/rresnik2/gametime/pull/208), The Biosphere Realm's `SESSION is not defined`, seen in OBS's log. `ui.js` starts the frame loop before `session.js` loads, so an early frame threw, and the "Something went wrong" toast could land on stream. The session now ticks only once `session.js` is loaded. A new load-order test reproduced it first; 42 game tests pass.
+- **Analysis (what's next):** every issue of mine without a PR is waiting on something outside the code. #130 needs Biosphere's Vercel project created in Reece's Vercel team (steps in AGENTS.md); #58's last item, Biosphere's cover URL, follows from that. #65's tuning needs playtest #1's findings. Reece's #52 (sign-up prompts) changes screens still in #198 and #202, and follow and reactions aren't built, so it waits for those to merge.
 - **Analysis (D1):** my AWS sign-in still works and there are no IVS channels, but the approved `create-channel` for `gametime-d1-spike` came back `PendingVerification` again, even with the payment method in. Nothing was created. The spike stays blocked on AWS Support.
 
 ## 4. Features
@@ -248,6 +251,7 @@ Mine first, then Reece's main features for context.
 | Ringward OBS-to-phone check (closes #30, in review) | Stream frame, phone screenshots, 5-second test and an app note in the design doc | Dec 14 ([#205](https://github.com/rresnik2/gametime/pull/205)) |
 | OBS guide screenshots (closes #68, in review) | Ten highlighted OBS shots for the Connect OBS guide; OBS 33 names in the guide | Dec 14 ([#206](https://github.com/rresnik2/gametime/pull/206)) |
 | Moderation runbook (closes #56, in review) | `docs/moderation.md`, the `private.open_reports` view and a database test of the whole process | Dec 14 ([#207](https://github.com/rresnik2/gametime/pull/207)) |
+| Biosphere load-order fix (in review) | No error toast when a frame runs before `session.js` loads; load-order test | Dec 14 ([#208](https://github.com/rresnik2/gametime/pull/208)) |
 | Chat filters (Reece's #54, in review) | Built-in word list and "block links" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |
 | Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, Discover, safety, raids and omens, with contrast fixes | Dec 13, `5900f5b` ([#199](https://github.com/rresnik2/gametime/pull/199)) |
 | The Biosphere Realm in the repo | My god-sim game as a candidate original game in `games/` | Nov 16, `946a974` ([#5](https://github.com/rresnik2/gametime/pull/5)) |
