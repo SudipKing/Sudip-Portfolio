@@ -230,6 +230,7 @@ Reece opened [#200](https://github.com/rresnik2/gametime/pull/200), which makes 
 - I took the nine OBS shots. Six were good and are now highlighted and exported (2a, 2b, 3, 4, 6, 7; 6 and 7 cropped to the Controls box and status bar, so about 820 px wide). Three need a retake: 5a (Win+Shift+S closed the + menu), 5b (Capture Method was Automatic, and another tab's title showed), and 5c (a small landscape Chrome window in the portrait canvas). For the retakes, Claude opened Ringward in a tall Chrome app window (`--app`, 540x960) with no tabs.
 - 5a and 5b retaken and done. **Analysis:** in OBS 33.0.3 the Sources **+** opens an "Add Source" dialog, not a menu, and Window Capture's methods are Automatic, **Modern (WGC)** and Legacy, not "Windows 10 (1903 and up)" as `docs/obs-setup.md` says, so the #68 PR updates the guide too. 5c needs one more try: Chrome ignored the window size because it was already running, so Claude restored the Ringward window and resized it to 486x840.
 - **Added:** [#206](https://github.com/rresnik2/gametime/pull/206) (closes #68), the ten OBS guide screenshots in `assets/obs-guide/`, highlighted, under 300 KB, with placeholder key and server. 5c took a third try: Fit to screen in a tall Ringward window, cropped to the preview without OBS's red handles. `docs/obs-setup.md` now records the 125% scaling and OBS 33's Add Source dialog and Modern (WGC) capture method. Left: showing the images in the app's Connect OBS screen (P3-APP-02), and the old method name in #200's demo README.
+- I closed OBS and the demo. All 20 demo `streams` rows in production are ended, and no MediaMTX, cloudflared or ffmpeg is left running.
 - **Analysis (D1):** my AWS sign-in still works and there are no IVS channels, but the approved `create-channel` for `gametime-d1-spike` came back `PendingVerification` again, even with the payment method in. Nothing was created. The spike stays blocked on AWS Support.
 
 ## 4. Features
@@ -331,7 +332,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Demo without IVS (Dec 14):** running from `gametime-wt-demo` since 3:43 PM, with both replays live in the production feed. Next: stream from OBS as `sudip`, then Ctrl-C (or `run.mjs --clean`) to end it. Only one of us can run it at a time.
+**Demo without IVS (Dec 14):** works from my PC (`gametime-wt-demo`): Supabase linked, clips in place, OBS profiles `Untitled` (key `sudip`) and `Gametime` (placeholder key, for screenshots). It's stopped, with every demo stream ended. Run it again with `run.mjs` when needed. Only one of us can run it at a time.
 
 **While I wait on Supabase:** [#201](https://github.com/rresnik2/gametime/pull/201) chat filters (closes #54, CI green, in review). [#202](https://github.com/rresnik2/gametime/pull/202) report and block (part of #49, stacked on #198, CI green). [#203](https://github.com/rresnik2/gametime/pull/203) chat filter settings (part of #51, CI green). Merge order: #198 → #202 → #201 → #203. Next in the ranking: #56 the moderation runbook, #185 the contact row, #52 signed-out prompts.
 
