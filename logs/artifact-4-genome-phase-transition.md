@@ -13,7 +13,7 @@ Genome Phase Transition is a research codebase I built for Prof. Chris Marriott 
 
 Gaps: everything before Oct 23 was done in ChatGPT (planning, the meeting summaries, the Oct 17 commits through its GitHub connector), and I have no ChatGPT transcripts here; for that period I rely on `PHASE_LOG.md` and the diffs. The ten commits on the snapshot branch (Oct 30, merged as PR #3) were made in ChatGPT too; the Nov 2 Claude session calls it "ChatGPT's PR #3", and its description says no full run had been done. There is no transcript for the Nov 4 session that added `CLAUDE.md` and ran the 60-run November batch; only its commits and its log entry survive. The Oct 23 progress report, Nov 19 progress report and Nov 27 cluster report were Claude artifacts, which I reference by what the transcripts say about them.
 
-**Last updated:** 2026-12-13 (Phase 16: seed 11 run to its endpoint, PR #20 merged)
+**Last updated:** 2026-12-16 (Phase 17: neutral wording for the AI chat tool in the repo docs)
 
 ---
 
@@ -199,6 +199,12 @@ I asked for less tooling and more data: run the existing engine headlessly, inde
 - **Added:** report, tables, figures, logs and data hashes in `analysis/results/p11/` (raw data stays in the git-ignored `analysis/runs/p/p11`). Committed as `c1ff141` on branch `research/long-run-p11`. Claude first committed it with my old Gmail address because my local checkout was behind PR #19. It caught that, rebased onto the updated `main` and reset the author to my noreply address before anything left my machine. When I said *"Push and open PR"*, Claude pushed the branch (with `6355fbe`, this session in `HISTORY.md`) and opened [PR #20](https://github.com/SudipKing/Genome-Phase-Transition/pull/20). On *"merge the PR"*, Claude merged it locally, as with #19, so the merge commit carries my noreply address (`4a4fe17`).
 - **Analysis:** `phase-genomes.js` holds its 768 MB target while streaming, but its analysis stage peaked at 1.7 to 2.0 GB on this run. That needs fixing before longer runs.
 
+### Phase 17: Neutral wording in the docs (Dec 16)
+
+I asked Claude to go through the repo, delete every mention of one AI chat product by name, and rewrite the sentences so they still read naturally.
+
+- **Changed:** `PHASE_LOG.md`, `research-notes/genome-clusters-plan.md` and `HISTORY.md` now say "AI assistant", "AI chat" or "research project" instead, and links to those chats are removed. The docs still say an AI assistant was used and for what. A note at the top of `HISTORY.md` says the wording was edited. Committed as `3ba8c8e` on branch `docs/neutral-tool-wording`, not pushed yet. Older commits still have the original wording.
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -286,6 +292,8 @@ I asked for less tooling and more data: run the existing engine headlessly, inde
 
 ## 8. Where it stands / next
 
+**Open (Dec 16):** the docs wording change is on the local branch `docs/neutral-tool-wording`, waiting to be pushed and merged.
+
 **Session history:** `HISTORY.md` on `main` (PR #18) holds every research session so far, so a new account can pick up from here. My second local clone at `C:\Users\sncha\Genome-Phase-Transition` is behind `main` and doesn't have it yet.
 
 **Now:** the simulator with genome and lineage colouring, the `.hxlg` export, the genealogy and lineage explorers, the Genome Cluster Explorer with its analysis panel, and the Functional Genome Evolution Analyzer with eight tabs (tab 8 added by PR #17). All 20 PRs are merged on GitHub, and my local `main` is up to date with them (Dec 13).
@@ -319,3 +327,4 @@ I asked for less tooling and more data: run the existing engine headlessly, inde
 | 2026-12-13 | Phase 16: seed 11 long run, population-only phase test, `c1ff141` on `research/long-run-p11`; two decisions |
 | 2026-12-13 | Phase 16: branch pushed, PR #20 opened |
 | 2026-12-13 | Phase 16: PR #20 merged (`4a4fe17`) |
+| 2026-12-16 | Phase 17: neutral wording for the AI chat tool in the repo docs (`3ba8c8e`) |
