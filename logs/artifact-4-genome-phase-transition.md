@@ -13,7 +13,7 @@ Genome Phase Transition is a research codebase I built for Prof. Chris Marriott 
 
 Gaps: everything before Oct 23 was done in ChatGPT (planning, the meeting summaries, the Oct 17 commits through its GitHub connector), and I have no ChatGPT transcripts here; for that period I rely on `PHASE_LOG.md` and the diffs. The ten commits on the snapshot branch (Oct 30, merged as PR #3) were made in ChatGPT too; the Nov 2 Claude session calls it "ChatGPT's PR #3", and its description says no full run had been done. There is no transcript for the Nov 4 session that added `CLAUDE.md` and ran the 60-run November batch; only its commits and its log entry survive. The Oct 23 progress report, Nov 19 progress report and Nov 27 cluster report were Claude artifacts, which I reference by what the transcripts say about them.
 
-**Last updated:** 2026-12-16 (Phase 17: neutral wording for the AI chat tool in the repo docs)
+**Last updated:** 2026-12-16 (Phase 17: neutral wording for the AI chat tool in the repo docs, PR #21 merged)
 
 ---
 
@@ -203,7 +203,7 @@ I asked for less tooling and more data: run the existing engine headlessly, inde
 
 I asked Claude to go through the repo, delete every mention of one AI chat product by name, and rewrite the sentences so they still read naturally.
 
-- **Changed:** `PHASE_LOG.md`, `research-notes/genome-clusters-plan.md` and `HISTORY.md` now say "AI assistant", "AI chat" or "research project" instead, and links to those chats are removed. The docs still say an AI assistant was used and for what. A note at the top of `HISTORY.md` says the wording was edited. Committed as `3ba8c8e` on branch `docs/neutral-tool-wording`, not pushed yet. Older commits still have the original wording.
+- **Changed:** `PHASE_LOG.md`, `research-notes/genome-clusters-plan.md` and `HISTORY.md` now say "AI assistant", "AI chat" or "research project" instead, and links to those chats are removed. The docs still say an AI assistant was used and for what. A note at the top of `HISTORY.md` says the wording was edited. Committed as `3ba8c8e` on branch `docs/neutral-tool-wording`. When I said *"Push and merge"*, Claude pushed it, opened [PR #21](https://github.com/SudipKing/Genome-Phase-Transition/pull/21) and merged it locally, as with #19 and #20 (`70f65d5`). Older commits still have the original wording.
 
 ## 4. Features
 
@@ -283,7 +283,7 @@ I asked Claude to go through the repo, delete every mention of one AI chat produ
 - **Phase boundaries are graded, not assumed.** A boundary counts as corroborated only when two independent kinds of evidence agree, runs may have different numbers of phases, and none of it is called a dynamical phase transition.
 - **Compare clusters by their genomes, not their numbers.** Clusters in different phases are matched by genetic similarity, and descent from the family tree is reported separately, so similar genomes aren't taken as a shared history.
 - **I am the sole author.** Commits and PRs carry only my name with no AI attribution. I said it on Oct 23, enforced it with a force-push on Nov 2, and wrote it into `CLAUDE.md` on Nov 4.
-- **Branches and PRs.** Every change after Oct 17 went through a branch and a PR, and all 20 were merged under my GitHub account. I merged most of them myself after reading them; for PRs #9, #10, #15, #17 and #20 I told Claude to merge (*"Push, megre, commit"*, *"create pr and merge"*, *"merge the PR"*).
+- **Branches and PRs.** Every change after Oct 17 went through a branch and a PR, and all 21 were merged under my GitHub account. I merged most of them myself after reading them; for PRs #9, #10, #15, #17, #20 and #21 I told Claude to merge (*"Push, megre, commit"*, *"create pr and merge"*, *"merge the PR"*).
 
 - **Test phases against boundaries the genomes didn't help define (Dec 13).** Phases for the genome question come from population dynamics only; the tool's mixed-evidence boundaries are only a sensitivity check.
 - **One long run to its endpoint, on my laptop, one job at a time (Dec 13).** No remote machine was available to the session; a memory watchdog guards the run instead of a raised limit.
@@ -292,11 +292,9 @@ I asked Claude to go through the repo, delete every mention of one AI chat produ
 
 ## 8. Where it stands / next
 
-**Open (Dec 16):** the docs wording change is on the local branch `docs/neutral-tool-wording`, waiting to be pushed and merged.
-
 **Session history:** `HISTORY.md` on `main` (PR #18) holds every research session so far, so a new account can pick up from here. My second local clone at `C:\Users\sncha\Genome-Phase-Transition` is behind `main` and doesn't have it yet.
 
-**Now:** the simulator with genome and lineage colouring, the `.hxlg` export, the genealogy and lineage explorers, the Genome Cluster Explorer with its analysis panel, and the Functional Genome Evolution Analyzer with eight tabs (tab 8 added by PR #17). All 20 PRs are merged on GitHub, and my local `main` is up to date with them (Dec 13).
+**Now:** the simulator with genome and lineage colouring, the `.hxlg` export, the genealogy and lineage explorers, the Genome Cluster Explorer with its analysis panel, and the Functional Genome Evolution Analyzer with eight tabs (tab 8 added by PR #17). All 21 PRs are merged on GitHub, and my local `main` is up to date with them (Dec 16).
 
 **The answer so far:** the endpoints of different runs share the same rules once colours are relabelled, and the final phase has a recognisable rule signature. But the last transition looks largely geometric: once the grid fills, only fully surrounded conditions can occur, so what genomes *do* changes far more than what they *carry*. Phase-resolved genomes (Dec 11) add that phases are only weakly different genetically: no phase has a characteristic genome or dominant cluster, and the first boundary mostly lines up with founder lineages dying out. Everything outside the one ablation experiment is correlation. The seed 11 run to its endpoint (Dec 13) agrees: with phases taken from population dynamics only, genomes differ across boundaries, but not more than at random boundaries (p = 0.14). The one big genetic step is when the grid fills.
 
@@ -328,3 +326,4 @@ I asked Claude to go through the repo, delete every mention of one AI chat produ
 | 2026-12-13 | Phase 16: branch pushed, PR #20 opened |
 | 2026-12-13 | Phase 16: PR #20 merged (`4a4fe17`) |
 | 2026-12-16 | Phase 17: neutral wording for the AI chat tool in the repo docs (`3ba8c8e`) |
+| 2026-12-16 | Phase 17: PR #21 merged (`70f65d5`) |
