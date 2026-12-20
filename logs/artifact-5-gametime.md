@@ -268,6 +268,8 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - **Changed:** re-approved and squash-merged [#200](https://github.com/rresnik2/gametime/pull/200) (`9abb528`). My Dec 14 approval had been dismissed by his low-latency HLS commit.
 - **Analysis:** merging #200 gave #209 a one-line conflict in the README's scripts table (#200's "Mac or Windows" wording next to #209's new `demo/build.mjs` row). I resolved it in a scratch worktree, but pushing a merge commit to Reece's branch was blocked, so #209 is left for him to update before I approve and merge it.
 - **Analysis (D1):** my AWS sign-in still works and there are still no IVS channels. The approved `create-channel` for `gametime-d1-spike` returned `PendingVerification` again, 17 days after the first try. Nothing was created. D1 stays blocked on Reece's AWS Support case.
+- *"is there anything we can work on then?"* **Analysis:** my own issues are all waiting on IVS, Reece's admin steps or playtests. Unblocked: getting Docker working (the end-to-end runs that #143 → #145 and #181 wait on), and Reece's unassigned issues without PRs: #45 follow and unfollow (unblocks #52 and reactions), #55 Discover RPCs (before #46–#48), #20 and #15 avatars and edit profile, #185 contact the team, #17 web and tablet layout. I picked Docker first.
+- **Analysis (Docker):** virtualization is enabled in my PC's firmware, but Windows' Virtual Machine Platform feature is off, so WSL 2 can't start and Docker Desktop (installed per-user) can't run. That's why it never finished on Dec 14. The fix is `wsl --install --no-distribution` in an admin PowerShell and a restart; I have to run that myself.
 
 ## 4. Features
 
@@ -415,4 +417,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-13 | Phase 16: #202 report and block for Reece's #49 |
 | 2026-12-14 | Phase 16: #203 chat filter settings for Reece's #51 |
 | 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo run with my OBS stream live; #204 for #131, #205 closes #30, #206 closes #68, #207 closes #56, #208 Biosphere load-order fix; assigned myself to #49, #51, #54, #158; conflicts and review changes on #143, #177, #180, #181, #193; Dec 14 reflection; section 8 refreshed; IVS still pending verification |
-| 2026-12-19 | Phase 18: no merges of mine since Dec 13; merged Reece's #200 (`9abb528`); #209 left with a README conflict; D1 still PendingVerification |
+| 2026-12-19 | Phase 18: no merges of mine since Dec 13; merged Reece's #200 (`9abb528`); #209 left with a README conflict; D1 still PendingVerification; unblocked-work list; Docker blocked on Virtual Machine Platform |
