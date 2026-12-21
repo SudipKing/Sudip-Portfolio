@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-19 (merged Reece's #200; #209 needs a conflict fix; Reece hasn't merged mine since Dec 13; IVS still pending)
+**Last updated:** 2026-12-20 (local Docker and Supabase working, 210 DB tests pass; merged Reece's #200; IVS still pending)
 
 ---
 
@@ -270,6 +270,8 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - **Analysis (D1):** my AWS sign-in still works and there are still no IVS channels. The approved `create-channel` for `gametime-d1-spike` returned `PendingVerification` again, 17 days after the first try. Nothing was created. D1 stays blocked on Reece's AWS Support case.
 - *"is there anything we can work on then?"* **Analysis:** my own issues are all waiting on IVS, Reece's admin steps or playtests. Unblocked: getting Docker working (the end-to-end runs that #143 → #145 and #181 wait on), and Reece's unassigned issues without PRs: #45 follow and unfollow (unblocks #52 and reactions), #55 Discover RPCs (before #46–#48), #20 and #15 avatars and edit profile, #185 contact the team, #17 web and tablet layout. I picked Docker first.
 - **Analysis (Docker):** virtualization is enabled in my PC's firmware, but Windows' Virtual Machine Platform feature is off, so WSL 2 can't start and Docker Desktop (installed per-user) can't run. That's why it never finished on Dec 14. The fix is `wsl --install --no-distribution` in an admin PowerShell and a restart; I have to run that myself.
+- **Changed (setup, Dec 20):** I ran `wsl --install --no-distribution` as admin and restarted, and Docker Desktop's engine came up (29.x, on WSL 2). The first `supabase start` downloaded the images, then failed: turning on Virtual Machine Platform also made Windows' NAT service reserve ports 53847–54346, which covers all of Supabase's local ports (54321–54324). Restarting WinNAT as admin with Docker Desktop closed released them.
+- **Analysis:** local Supabase now runs from `gametime-wt-demo` (moved to main at `9abb528`): all 18 migrations and the seed apply, `supabase db lint` finds no errors, and `supabase test db` passes 210 tests in 11 files, the same checks as CI's Database job. So I can now run database tests and end-to-end checks on my PC instead of waiting on CI. If the port reservation comes back after a reboot, the fix is the WinNAT restart again.
 
 ## 4. Features
 
@@ -418,3 +420,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-14 | Phase 16: #203 chat filter settings for Reece's #51 |
 | 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo run with my OBS stream live; #204 for #131, #205 closes #30, #206 closes #68, #207 closes #56, #208 Biosphere load-order fix; assigned myself to #49, #51, #54, #158; conflicts and review changes on #143, #177, #180, #181, #193; Dec 14 reflection; section 8 refreshed; IVS still pending verification |
 | 2026-12-19 | Phase 18: no merges of mine since Dec 13; merged Reece's #200 (`9abb528`); #209 left with a README conflict; D1 still PendingVerification; unblocked-work list; Docker blocked on Virtual Machine Platform |
+| 2026-12-20 | Phase 18: Docker and local Supabase working on my PC (WinNAT port fix), 210 DB tests pass |
