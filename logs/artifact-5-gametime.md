@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-20 (#210 follow and unfollow, #211 Discover RPCs; end-to-end runs of #143 and #181; local Docker working; IVS still pending)
+**Last updated:** 2026-12-20 (#210 follow, #211 Discover RPCs, #212 avatars bucket, #213 edit profile; end-to-end runs of #143 and #181; IVS still pending)
 
 ---
 
@@ -285,6 +285,11 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Added:** [#211](https://github.com/rresnik2/gametime/pull/211) (closes #55, `04febd5`): migration `20261220000100` with `get_discover_games()` (game tiles with live count and viewers) and `get_live_streams(game, cursor, page_size)` (live streams by viewers, all games or one, same columns as `get_feed`), both with the feed's block filtering, which also applies to the tile counts. 20 new pgTAP tests; locally the lint is clean and all 230 database tests pass. Types regenerated. The first time I ran database tests on my own PC instead of waiting on CI.
   - **Fixed (local):** my end-to-end test streams had broken two older database tests locally, so I reset the local database to the seed (`supabase db reset`).
   - **Analysis:** #210 and #211 both add a line at the same spot in PHASE_3_PLAN.md, so whichever merges second has a one-line conflict. Next in line, #46 (Discover tab) and #47 (game page), need #211 and the hi-fi mockups in #199, both still in review.
+- *"Avatars and edit profile"*. I assigned myself to #20 and #15.
+  - **Added:** [#212](https://github.com/rresnik2/gametime/pull/212) (closes #20, `b47c974`): migration `20261220000200` creates a public `avatars` bucket (2 MB, JPEG, PNG or WebP) with storage policies that let a signed-in user upload, replace, delete and list only their own `<id>/` folder; public files are served by URL, so there's no read-all policy. 17 pgTAP tests; locally all 227 database tests pass. CI green.
+  - **Added:** [#213](https://github.com/rresnik2/gametime/pull/213) (closes #15, `89f0aa5`, stacked on #212): `/profile/edit` from the wireframe (P3): Change photo (picked, cropped square, resized to 512 px JPEG, uploaded to my folder, old or unsaved photos deleted), username with the sign-up rule, bio with a 160 counter, My games chips with at least one (decision 023), Save enabled only after a change, and "Discard changes?" on leaving. Save shows the edit on every profile at once and rolls back with a message if it fails (for example "That username is taken."). New native modules `expo-image-picker` and `expo-image-manipulator`, so iOS and Android need a new development build from Reece. 151 app tests pass (2 legal-doc tests fail only on Windows), lint and typecheck pass.
+  - **Analysis:** npm on my PC rewrote unrelated parts of `package-lock.json` (dropped `libc` fields, moved `peer`/`dev` flags), which could change what Linux CI installs. I kept the original lockfile and added only the three new package entries in npm's order.
+  - **Analysis (checked for real):** I built the web app, ran local Supabase with Storage on, and signed in as the seed user `nova`: adding two games and a new bio and pressing Save went straight back to a profile showing them, and the database had them. Through Storage's real API as `nova`, a small JPEG uploads to her own folder and loads by public URL signed out, her listing shows only her folder, pixelpilot's folder is refused by RLS, an 11 MB photo is refused as too large, and a text file as the wrong type. I couldn't pick a photo in the app itself: the web picker opens the system file dialog, which my test browser can't drive.
 
 ## 4. Features
 
@@ -437,3 +442,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-20 | Phase 18: end-to-end runs of #143 and #181 against local Supabase pass; main merged into both locally |
 | 2026-12-20 | Phase 18: pushed #143 and #181 and posted the end-to-end results; nothing mergeable without Reece's approval; no PRs missing |
 | 2026-12-20 | Phase 18: #210 (closes #45) and #211 (closes #55), Reece's tickets taken by me |
+| 2026-12-20 | Phase 18: #212 (closes #20) avatars bucket and #213 (closes #15) edit profile, checked against local Storage |
