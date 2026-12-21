@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-20 (local Docker and Supabase working, 210 DB tests pass; merged Reece's #200; IVS still pending)
+**Last updated:** 2026-12-20 (end-to-end runs of #143 and #181 pass on local Supabase; local Docker working; merged Reece's #200; IVS still pending)
 
 ---
 
@@ -272,6 +272,12 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - **Analysis (Docker):** virtualization is enabled in my PC's firmware, but Windows' Virtual Machine Platform feature is off, so WSL 2 can't start and Docker Desktop (installed per-user) can't run. That's why it never finished on Dec 14. The fix is `wsl --install --no-distribution` in an admin PowerShell and a restart; I have to run that myself.
 - **Changed (setup, Dec 20):** I ran `wsl --install --no-distribution` as admin and restarted, and Docker Desktop's engine came up (29.x, on WSL 2). The first `supabase start` downloaded the images, then failed: turning on Virtual Machine Platform also made Windows' NAT service reserve ports 53847–54346, which covers all of Supabase's local ports (54321–54324). Restarting WinNAT as admin with Docker Desktop closed released them.
 - **Analysis:** local Supabase now runs from `gametime-wt-demo` (moved to main at `9abb528`): all 18 migrations and the seed apply, `supabase db lint` finds no errors, and `supabase test db` passes 210 tests in 11 files, the same checks as CI's Database job. So I can now run database tests and end-to-end checks on my PC instead of waiting on CI. If the port reservation comes back after a reboot, the fix is the WinNAT restart again.
+- *"Yes, run them"*: the end-to-end runs Reece's approvals on #143 and #181 asked for, against local Supabase with seed accounts and test streams made in SQL.
+  - **Analysis:** both branches' Dec 14 "merge main" commits had never been pushed (17 commits each, which is why GitHub showed them behind). I tested the local versions, then merged the current main (`9abb528`) into both: #143 at `2d73c8d`, #181 at `7134b7f`. Ringward's 72 tests and the games' 55 pass. Not pushed yet.
+  - **#143 (Ringward host):** sign-in → Connected on `ringward:<id>` with its `game_sessions` row; a reload reconnects without signing in; with Realtime stopped mid-round the round kept going and the panel showed Reconnecting, and it was back to Connected about 30 s after Realtime returned; ending the stream and starting a new one moved the panel to the new channel within 20 s. All pass.
+  - **Analysis (#143):** after a global sign-out the open tab stays Connected until its access token refreshes, which can take up to an hour (the token's lifetime), not "within a minute" as the PR's steps say. When the refresh fails it goes back to the sign-in form with no RLS loop. I'll flag it for Reece; I don't think it blocks the merge.
+  - **#181 (Biosphere host):** the built-in browser blocks pop-ups I trigger, so I pointed `window.open` at an iframe for the test; auth, RLS, the channel and broadcasts were all real. Connected on `biosphere:<id>`, the chaos switch saved to `game_sessions`, omens sent with `omens:dev` landed (harvest, and lightning with chaos on) until the audience budget refused the rest, both spoofed messages were dropped, and a reload kept the sign-in and the switches. All pass. Not covered: a real pop-up window, and an omen from the app through `biosphere-omen` (#179 isn't deployed).
+  - I drafted a results comment for each PR; posting them and pushing the branches waits on my OK.
 
 ## 4. Features
 
@@ -421,3 +427,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-14 | Phase 17: Supabase link and demo clips in place, demo run with my OBS stream live; #204 for #131, #205 closes #30, #206 closes #68, #207 closes #56, #208 Biosphere load-order fix; assigned myself to #49, #51, #54, #158; conflicts and review changes on #143, #177, #180, #181, #193; Dec 14 reflection; section 8 refreshed; IVS still pending verification |
 | 2026-12-19 | Phase 18: no merges of mine since Dec 13; merged Reece's #200 (`9abb528`); #209 left with a README conflict; D1 still PendingVerification; unblocked-work list; Docker blocked on Virtual Machine Platform |
 | 2026-12-20 | Phase 18: Docker and local Supabase working on my PC (WinNAT port fix), 210 DB tests pass |
+| 2026-12-20 | Phase 18: end-to-end runs of #143 and #181 against local Supabase pass; main merged into both locally |
