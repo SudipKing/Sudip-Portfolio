@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-20 (end-to-end runs of #143 and #181 pass on local Supabase; local Docker working; merged Reece's #200; IVS still pending)
+**Last updated:** 2026-12-20 (#210 follow and unfollow, #211 Discover RPCs; end-to-end runs of #143 and #181; local Docker working; IVS still pending)
 
 ---
 
@@ -279,6 +279,12 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **#181 (Biosphere host):** the built-in browser blocks pop-ups I trigger, so I pointed `window.open` at an iframe for the test; auth, RLS, the channel and broadcasts were all real. Connected on `biosphere:<id>`, the chaos switch saved to `game_sessions`, omens sent with `omens:dev` landed (harvest, and lightning with chaos on) until the audience budget refused the rest, both spoofed messages were dropped, and a reload kept the sign-in and the switches. All pass. Not covered: a real pop-up window, and an omen from the app through `biosphere-omen` (#179 isn't deployed).
   - *"Push and post"*: pushed both branches (#143 at `2d73c8d`, #181 at `7134b7f`) and posted the results on [#143](https://github.com/rresnik2/gametime/pull/143#issuecomment-7901828465) and [#181](https://github.com/rresnik2/gametime/pull/181#issuecomment-7901828846). Required CI is green on both. They need Reece to approve again, since the new commits cleared his approvals.
 - *"merge anything thats good to go ... then open any pr's if needed."* **Analysis:** nothing can merge. Every PR into `main` needs an approval, none of mine has one, and I can't approve my own. #202 and #203 show clean only because they target #198's and #202's branches, not `main`. #145 is approved but conflicts with #143's branch. Reece's #209 still has the README conflict from #200. Every local branch already has a PR and matches GitHub, except `sudip/history` (#196), which I pushed. No new PRs needed.
+- *"start on follow and unfollow and next issues"*. I assigned myself to #45 and #55 first.
+  - **Analysis (#45):** most of it had shipped with #154 and #156 (buttons on the feed card, mini-profile and profile, optimistic counts, the Following feed). Missing: the haptic, a guard against a double tap racing an insert and a delete, and profile screens that update when a follow is saved elsewhere.
+  - **Added:** [#210](https://github.com/rresnik2/gametime/pull/210) (closes #45, `f201fda`, `8fd7f2b`): one shared `toggleFollow` in `src/features/feed/follow.ts` used by every follow button, with a light haptic on iOS and Android and the double-tap guard; `useProfile` listens to `onFollowSaved`. New unit tests plus a profile screen test; lint and typecheck pass, 137 app tests pass (the 2 legal-doc tests fail only on Windows line endings). CI green. I couldn't check it in the web app: Expo's dev server ran out of memory on my PC while bundling. Signed-out follow still opens sign-up; the sheet is #52.
+  - **Added:** [#211](https://github.com/rresnik2/gametime/pull/211) (closes #55, `04febd5`): migration `20261220000100` with `get_discover_games()` (game tiles with live count and viewers) and `get_live_streams(game, cursor, page_size)` (live streams by viewers, all games or one, same columns as `get_feed`), both with the feed's block filtering, which also applies to the tile counts. 20 new pgTAP tests; locally the lint is clean and all 230 database tests pass. Types regenerated. The first time I ran database tests on my own PC instead of waiting on CI.
+  - **Fixed (local):** my end-to-end test streams had broken two older database tests locally, so I reset the local database to the seed (`supabase db reset`).
+  - **Analysis:** #210 and #211 both add a line at the same spot in PHASE_3_PLAN.md, so whichever merges second has a one-line conflict. Next in line, #46 (Discover tab) and #47 (game page), need #211 and the hi-fi mockups in #199, both still in review.
 
 ## 4. Features
 
@@ -430,3 +436,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-20 | Phase 18: Docker and local Supabase working on my PC (WinNAT port fix), 210 DB tests pass |
 | 2026-12-20 | Phase 18: end-to-end runs of #143 and #181 against local Supabase pass; main merged into both locally |
 | 2026-12-20 | Phase 18: pushed #143 and #181 and posted the end-to-end results; nothing mergeable without Reece's approval; no PRs missing |
+| 2026-12-20 | Phase 18: #210 (closes #45) and #211 (closes #55), Reece's tickets taken by me |
