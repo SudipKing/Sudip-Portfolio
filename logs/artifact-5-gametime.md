@@ -312,6 +312,7 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Analysis:** End stream only ended my database row. With OBS left running, IVS would keep taking and billing the video, because the housekeeping job only stopped channels at the 4-hour cap.
   - **Fixed:** [#215](https://github.com/rresnik2/gametime/pull/215) (`857300a`, stacked on #193 so Reece's approval there stays): `end_my_stream` asks `stop-streams` to cut the broadcast off at once, and the every-minute job repeats it for 10 minutes. OBS reconnecting later was already handled by the webhook, and going live again stops the repeats.
   - **Analysis (checked):** 240 database tests pass locally, 18 of them new. On local Supabase with a stand-in for IVS, the request arrived 0.2 s after ending, a simulated failure was retried by the next run, and a new Go Live stopped the repeats. Not tried against real IVS, which is still pending. I started only the database container and shut Docker down after.
+- *"request Reece's review on #215, also put an update notice on the other pr's to be checked and merged if he hasnt done any request change yet"*: requested his review on #215 and #196, and posted notices on the ten PRs he has approved (please merge, #193 and #207 first), on #211 (it will conflict in the types file after those two) and on #196 (asking if he wants `HISTORY.md` on `main` at all). #199, #201, #203 and #210 already had my "ready for review" note from earlier the same day, so I didn't post again.
 
 ## 4. Features
 
@@ -476,3 +477,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-21 | Phase 19: replies posted on the ten PRs and Reece's review re-requested |
 | 2026-12-21 | Phase 19: merged Reece's #214 (`9fc58ce`); the ten approved PRs checked together |
 | 2026-12-21 | Phase 19: #215, End stream also stops the IVS broadcast |
+| 2026-12-21 | Phase 19: review requested on #215 and #196; merge notices on the PRs with no change requests |
