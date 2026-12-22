@@ -313,6 +313,9 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Fixed:** [#215](https://github.com/rresnik2/gametime/pull/215) (`857300a`, stacked on #193 so Reece's approval there stays): `end_my_stream` asks `stop-streams` to cut the broadcast off at once, and the every-minute job repeats it for 10 minutes. OBS reconnecting later was already handled by the webhook, and going live again stops the repeats.
   - **Analysis (checked):** 240 database tests pass locally, 18 of them new. On local Supabase with a stand-in for IVS, the request arrived 0.2 s after ending, a simulated failure was retried by the next run, and a new Go Live stopped the repeats. Not tried against real IVS, which is still pending. I started only the database container and shut Docker down after.
 - *"request Reece's review on #215, also put an update notice on the other pr's to be checked and merged if he hasnt done any request change yet"*: requested his review on #215 and #196, and posted notices on the ten PRs he has approved (please merge, #193 and #207 first), on #211 (it will conflict in the types file after those two) and on #196 (asking if he wants `HISTORY.md` on `main` at all). #199, #201, #203 and #210 already had my "ready for review" note from earlier the same day, so I didn't post again.
+- *"fix Reece's two small points on #207"*
+  - **Fixed:** [#216](https://github.com/rresnik2/gametime/pull/216) (`1a58510`, stacked on #207 so its approval stays): reports whose user is unknown are no longer counted together (three unrelated ones each showed 3), and the runbook uses `supabase db query --remote` instead of the outdated `--linked`.
+  - **Analysis (checked):** 231 database tests pass locally; the new count test fails without the fix. I haven't run the runbook command against the hosted project.
 
 ## 4. Features
 
@@ -379,6 +382,7 @@ Mine first, then Reece's main features for context.
 | Blocked people's live messages could show in chat | Messages arrived before the block list had loaded | Live messages wait for the block list | Dec 21, [#198](https://github.com/rresnik2/gametime/pull/198) (open) |
 | Space didn't start a Ringward round after clicking a checkbox | The checkbox counted as a typing field | Checkboxes only keep Space when reached with Tab | Dec 21, [#145](https://github.com/rresnik2/gametime/pull/145) (open) |
 | Ending a stream in the app left the IVS broadcast running and billed | End stream only updated the database row | It also asks `stop-streams` to cut the channel off, with retries | Dec 21, [#215](https://github.com/rresnik2/gametime/pull/215) (open) |
+| Unrelated open reports were counted as one person's | Reports with deleted content or a bad id all share an empty user | The count is empty when the user is unknown | Dec 21, [#216](https://github.com/rresnik2/gametime/pull/216) (open) |
 
 ## 6. Removed and abandoned
 
@@ -420,7 +424,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. [#215](https://github.com/rresnik2/gametime/pull/215) (End stream stops the broadcast) goes after #193, and its migration after #201's and #211's. Still to do: a phone check of chat, report and block.
+**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. [#215](https://github.com/rresnik2/gametime/pull/215) (End stream stops the broadcast) goes after #193, and its migration after #201's and #211's. [#216](https://github.com/rresnik2/gametime/pull/216) goes after #207, with its migration before those three. Still to do: a phone check of chat, report and block.
 
 **Demo without IVS (Dec 14):** works from my PC (`gametime-wt-demo`): Supabase linked, clips in place, OBS profiles `Untitled` (key `sudip`) and `Gametime` (placeholder key, for screenshots). It's stopped, with every demo stream ended. Run it again with `run.mjs` when needed. Only one of us can run it at a time.
 
@@ -478,3 +482,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-21 | Phase 19: merged Reece's #214 (`9fc58ce`); the ten approved PRs checked together |
 | 2026-12-21 | Phase 19: #215, End stream also stops the IVS broadcast |
 | 2026-12-21 | Phase 19: review requested on #215 and #196; merge notices on the PRs with no change requests |
+| 2026-12-21 | Phase 19: #216, Reece's two small points on #207 |
