@@ -321,7 +321,7 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Changed (from the mockup):** the app can't tell a lost OBS connection from Stop Streaming in OBS, so it doesn't claim "OBS disconnected"; the copy covers both.
   - **Analysis (checked):** 155 app tests pass (7 new; the 2 legal-doc tests fail only on my PC). I built the web app and ran it on local Supabase: ending in the app, ending from outside, and both buttons work at desktop and phone sizes. Not tried on a real phone or with OBS. Everything is off again.
   - **Analysis:** on the web, the game and orientation buttons in Go Live setup don't tell screen readers which one is selected. It's already on `main`; it fits the accessibility audit (#74).
-  - **Changed:** while I worked on #217, Reece merged #143 (`580a70c`) and #193 (`ba03b81`) and approved #180, #198, #199, #201, #210, #211 and #213. That put #145, #215 and #217 in conflict, so I merged `main` into all three (`6159637`, `3c28e4d`, `b119559`). They now go straight into `main`, and #217 closes #42.
+  - **Changed:** while I worked on #217, Reece merged #143 (`580a70c`) and #193 (`ba03b81`) and approved #180, #198, #199, #201, #210, #211 and #213. That put #145, #215 and #217 in conflict, so I merged `main` into all three (`6159637`, `3c28e4d`, `b119559`). They now go straight into `main`, and #217 closes #42. Then he merged #207 (`95adcc7`), so I did the same for #216 (`d4f0e60`).
   - **Fixed (my mistake):** #211 conflicted in the generated types file. My first push (`02466d1`) still had the conflict markers in it, because the push ran even though the fix had failed. CI caught it; `8b539e9` fixes it. Pushing cleared Reece's approval there.
 
 ## 4. Features
@@ -432,7 +432,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Update (Dec 21, late):** Reece merged #143 and #193 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215 and #217, which wait for his review. #202, #203 and #216 are stacked and wait for the PR below them.
+**Update (Dec 21, late):** Reece merged #143, #193 and #207 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215, #216 and #217, which wait for his review. #202 and #203 are stacked and wait for the PR below them.
 
 **Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. [#215](https://github.com/rresnik2/gametime/pull/215) (End stream stops the broadcast) goes after #193, and its migration after #201's and #211's. [#216](https://github.com/rresnik2/gametime/pull/216) goes after #207, with its migration before those three. [#217](https://github.com/rresnik2/gametime/pull/217) (summary) goes after #193. Still to do: a phone check of chat, report and block.
 
