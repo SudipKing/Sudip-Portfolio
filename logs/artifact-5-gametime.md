@@ -308,6 +308,10 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Changed:** approved and merged Reece's [#214](https://github.com/rresnik2/gametime/pull/214) (`9fc58ce`), a note about his new daily PR check. From Dec 22 at about 3:13 AM it reviews open PRs from his Mac, can merge `main` into my branches, and squash-merges PRs that have the other person's approval. So I pull before I push, and make a PR a draft to hold it. Reece merged #212 and #209 himself earlier in the day.
   - **Analysis:** the ten PRs Reece approved (#143, #177, #181, #193, #197, #204–#208) merge together without conflicts. Combined, lint, typecheck, the Ringward build and the app, function, game and script tests pass, apart from the two Windows line-ending failures. I didn't run the database tests on the combination. All ten are behind `main`, which has to be merged in first, and that has cleared an approval before, so each will probably need Reece to approve it again.
   - **Analysis:** once those ten are in, [#211](https://github.com/rresnik2/gametime/pull/211) will conflict in `src/lib/database.types.ts`, which needs regenerating.
+- *"fix the End stream issue from #193"*
+  - **Analysis:** End stream only ended my database row. With OBS left running, IVS would keep taking and billing the video, because the housekeeping job only stopped channels at the 4-hour cap.
+  - **Fixed:** [#215](https://github.com/rresnik2/gametime/pull/215) (`857300a`, stacked on #193 so Reece's approval there stays): `end_my_stream` asks `stop-streams` to cut the broadcast off at once, and the every-minute job repeats it for 10 minutes. OBS reconnecting later was already handled by the webhook, and going live again stops the repeats.
+  - **Analysis (checked):** 240 database tests pass locally, 18 of them new. On local Supabase with a stand-in for IVS, the request arrived 0.2 s after ending, a simulated failure was retried by the next run, and a new Go Live stopped the repeats. Not tried against real IVS, which is still pending. I started only the database container and shut Docker down after.
 
 ## 4. Features
 
@@ -373,6 +377,7 @@ Mine first, then Reece's main features for context.
 | A failed profile save could delete a photo already in use | Clean-up treated the whole save as failed even when the photo part had gone through | Each part is recorded as it saves; live or maybe-live photos are kept | Dec 21, [#213](https://github.com/rresnik2/gametime/pull/213) (open) |
 | Blocked people's live messages could show in chat | Messages arrived before the block list had loaded | Live messages wait for the block list | Dec 21, [#198](https://github.com/rresnik2/gametime/pull/198) (open) |
 | Space didn't start a Ringward round after clicking a checkbox | The checkbox counted as a typing field | Checkboxes only keep Space when reached with Tab | Dec 21, [#145](https://github.com/rresnik2/gametime/pull/145) (open) |
+| Ending a stream in the app left the IVS broadcast running and billed | End stream only updated the database row | It also asks `stop-streams` to cut the channel off, with retries | Dec 21, [#215](https://github.com/rresnik2/gametime/pull/215) (open) |
 
 ## 6. Removed and abandoned
 
@@ -410,10 +415,11 @@ Mine first, then Reece's main features for context.
 - **One shared safety provider for report and block (Dec 13).** Every place that offers report and block opens the same menu and flow, and a block event updates the feed, chat and profiles, instead of each screen keeping its own modals and state.
 - **Whole-word chat filtering with a private list (Dec 13, decision 034, proposed).** It catches the common dodges without blocking ordinary words, and nobody can read the list to find what gets past it. Spaced-out letters and look-alike Unicode still get through; report and block cover those.
 - **Put my session history on its own branch (Dec 12).** It's a team repo, so the history file stays off `main` and out of my PRs unless Reece and I decide it belongs there. AWS account IDs and the Supabase project ref are redacted in it.
+- **Fix End stream in its own PR, not on #193 (Dec 21).** A push to #193 would clear Reece's approval, and only streams the streamer ends themselves are cut off, so a dropped connection isn't treated the same way.
 
 ## 8. Where it stands / next
 
-**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. Still to do: a phone check of chat, report and block.
+**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. [#215](https://github.com/rresnik2/gametime/pull/215) (End stream stops the broadcast) goes after #193, and its migration after #201's and #211's. Still to do: a phone check of chat, report and block.
 
 **Demo without IVS (Dec 14):** works from my PC (`gametime-wt-demo`): Supabase linked, clips in place, OBS profiles `Untitled` (key `sudip`) and `Gametime` (placeholder key, for screenshots). It's stopped, with every demo stream ended. Run it again with `run.mjs` when needed. Only one of us can run it at a time.
 
@@ -469,3 +475,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-21 | Phase 19: Reece's change requests ranked and fixed on #213, #198, #202, #145, #180; conflicts cleared on #199, #201, #203, #210, #211; #145 run end to end |
 | 2026-12-21 | Phase 19: replies posted on the ten PRs and Reece's review re-requested |
 | 2026-12-21 | Phase 19: merged Reece's #214 (`9fc58ce`); the ten approved PRs checked together |
+| 2026-12-21 | Phase 19: #215, End stream also stops the IVS broadcast |
