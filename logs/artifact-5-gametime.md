@@ -304,6 +304,10 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - **Changed:** merged main into [#199](https://github.com/rresnik2/gametime/pull/199) (`53f649d`) and [#210](https://github.com/rresnik2/gametime/pull/210) (`79367e6`). Migrations renamed so they come after the avatars one already on main: `20261221000100_chat_filters.sql` in [#201](https://github.com/rresnik2/gametime/pull/201) (`6baa21c`) and `20261221000200_discover_rpcs.sql` in [#211](https://github.com/rresnik2/gametime/pull/211) (`79a2c5b`). [#203](https://github.com/rresnik2/gametime/pull/203) (`01fe523`) has the updated #201 and #202 merged in.
 - **Analysis:** all ten PRs merge cleanly on GitHub. My PC hit 99% CPU and 98% memory with subagents, Docker and the dev server going, so I switched to one task at a time and turned everything off after use. Two legal-doc tests still fail only on my PC, from Windows line endings. None of this has been tried on a real iPhone or Android phone.
 - *"Post and re-request"*: replied on all ten PRs with what changed and what I haven't tested, and asked Reece for review on each.
+- *"push both, then review the other prs to check if its good to merge. See if reece opened any new pr for me, if so review an merge if its good."*
+  - **Changed:** approved and merged Reece's [#214](https://github.com/rresnik2/gametime/pull/214) (`9fc58ce`), a note about his new daily PR check. From Dec 22 at about 3:13 AM it reviews open PRs from his Mac, can merge `main` into my branches, and squash-merges PRs that have the other person's approval. So I pull before I push, and make a PR a draft to hold it. Reece merged #212 and #209 himself earlier in the day.
+  - **Analysis:** the ten PRs Reece approved (#143, #177, #181, #193, #197, #204–#208) merge together without conflicts. Combined, lint, typecheck, the Ringward build and the app, function, game and script tests pass, apart from the two Windows line-ending failures. I didn't run the database tests on the combination. All ten are behind `main`, which has to be merged in first, and that has cleared an approval before, so each will probably need Reece to approve it again.
+  - **Analysis:** once those ten are in, [#211](https://github.com/rresnik2/gametime/pull/211) will conflict in `src/lib/database.types.ts`, which needs regenerating.
 
 ## 4. Features
 
@@ -464,3 +468,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-20 | Phase 18: #212 (closes #20) avatars bucket and #213 (closes #15) edit profile, checked against local Storage |
 | 2026-12-21 | Phase 19: Reece's change requests ranked and fixed on #213, #198, #202, #145, #180; conflicts cleared on #199, #201, #203, #210, #211; #145 run end to end |
 | 2026-12-21 | Phase 19: replies posted on the ten PRs and Reece's review re-requested |
+| 2026-12-21 | Phase 19: merged Reece's #214 (`9fc58ce`); the ten approved PRs checked together |
