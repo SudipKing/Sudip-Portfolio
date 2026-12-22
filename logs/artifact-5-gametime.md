@@ -316,6 +316,11 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - *"fix Reece's two small points on #207"*
   - **Fixed:** [#216](https://github.com/rresnik2/gametime/pull/216) (`1a58510`, stacked on #207 so its approval stays): reports whose user is unknown are no longer counted together (three unrelated ones each showed 3), and the runbook uses `supabase db query --remote` instead of the outdated `--linked`.
   - **Analysis (checked):** 231 database tests pass locally; the new count test fails without the fix. I haven't run the runbook command against the hosted project.
+- *"request review, then start on another issue so we can get other stuff done"*: requested Reece's review on #216, then took #42 (Reece's ticket, assigned myself too) because it was small, unblocked and next in his plan.
+  - **Added:** [#217](https://github.com/rresnik2/gametime/pull/217) (#42, `daeaa1f`, stacked on #193): the end-of-stream summary from the G5 mockup. Time streamed, peak viewers, new followers, chat messages and reactions from `get_stream_summary` (#175), "Go live again" with the same game picked, and "Done" to my profile. The heading depends on how the stream ended.
+  - **Changed (from the mockup):** the app can't tell a lost OBS connection from Stop Streaming in OBS, so it doesn't claim "OBS disconnected"; the copy covers both.
+  - **Analysis (checked):** 155 app tests pass (7 new; the 2 legal-doc tests fail only on my PC). I built the web app and ran it on local Supabase: ending in the app, ending from outside, and both buttons work at desktop and phone sizes. Not tried on a real phone or with OBS. Everything is off again.
+  - **Analysis:** on the web, the game and orientation buttons in Go Live setup don't tell screen readers which one is selected. It's already on `main`; it fits the accessibility audit (#74).
 
 ## 4. Features
 
@@ -362,6 +367,7 @@ Mine first, then Reece's main features for context.
 | Ringward final art | Art drawn in code, title screen, cover image, hit and score effects | Dec 10, [#188](https://github.com/rresnik2/gametime/pull/188) (open) |
 | Streaming runbooks and scripts | IAM user and secrets, EventBridge webhook, replay loop, cost check | Dec 10, [#180](https://github.com/rresnik2/gametime/pull/180), [#177](https://github.com/rresnik2/gametime/pull/177), [#183](https://github.com/rresnik2/gametime/pull/183) (open) |
 | StreamPlayer, feed data, age gate, onboarding (Reece) | HLS playback on iOS/Android/web; ranked feed RPCs; 13+ age gate; device favorites | Dec 6, `34703a3`, `192d591`, `3fdabfc`, `18dbbc8` ([#149](https://github.com/rresnik2/gametime/pull/149), [#151](https://github.com/rresnik2/gametime/pull/151)–[#153](https://github.com/rresnik2/gametime/pull/153)) |
+| End-of-stream summary (Reece's #42, in review) | Stream numbers after ending, Go live again, Done | Dec 21, `daeaa1f` ([#217](https://github.com/rresnik2/gametime/pull/217), stacked on #193) |
 
 ## 5. Bug fixes
 
@@ -424,7 +430,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. [#215](https://github.com/rresnik2/gametime/pull/215) (End stream stops the broadcast) goes after #193, and its migration after #201's and #211's. [#216](https://github.com/rresnik2/gametime/pull/216) goes after #207, with its migration before those three. Still to do: a phone check of chat, report and block.
+**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. [#215](https://github.com/rresnik2/gametime/pull/215) (End stream stops the broadcast) goes after #193, and its migration after #201's and #211's. [#216](https://github.com/rresnik2/gametime/pull/216) goes after #207, with its migration before those three. [#217](https://github.com/rresnik2/gametime/pull/217) (summary) goes after #193. Still to do: a phone check of chat, report and block.
 
 **Demo without IVS (Dec 14):** works from my PC (`gametime-wt-demo`): Supabase linked, clips in place, OBS profiles `Untitled` (key `sudip`) and `Gametime` (placeholder key, for screenshots). It's stopped, with every demo stream ended. Run it again with `run.mjs` when needed. Only one of us can run it at a time.
 
@@ -483,3 +489,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-21 | Phase 19: #215, End stream also stops the IVS broadcast |
 | 2026-12-21 | Phase 19: review requested on #215 and #196; merge notices on the PRs with no change requests |
 | 2026-12-21 | Phase 19: #216, Reece's two small points on #207 |
+| 2026-12-21 | Phase 19: #217, the end-of-stream summary (#42) |
