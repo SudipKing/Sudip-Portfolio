@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-20 (#210 follow, #211 Discover RPCs, #212 avatars bucket, #213 edit profile; end-to-end runs of #143 and #181; IVS still pending)
+**Last updated:** 2026-12-21 (Reece's change requests fixed on #213, #198, #202, #145 and #180; conflicts cleared on #199, #201, #203, #210, #211; IVS still pending)
 
 ---
 
@@ -291,6 +291,19 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Analysis:** npm on my PC rewrote unrelated parts of `package-lock.json` (dropped `libc` fields, moved `peer`/`dev` flags), which could change what Linux CI installs. I kept the original lockfile and added only the three new package entries in npm's order.
   - **Analysis (checked for real):** I built the web app, ran local Supabase with Storage on, and signed in as the seed user `nova`: adding two games and a new bio and pressing Save went straight back to a profile showing them, and the database had them. Through Storage's real API as `nova`, a small JPEG uploads to her own folder and loads by public URL signed out, her listing shows only her folder, pixelpilot's folder is refused by RLS, an 11 MB photo is refused as too large, and a text file as the wrong type. I couldn't pick a photo in the app itself: the web picker opens the system file dialog, which my test browser can't drive.
 
+### Phase 19: Reece's review round, worst problem first (Dec 21)
+
+- *"check my open PRs, Reece has requested changes for some. Read it all, then rank it by priority. Then fix/make those necessary chaanges so Reece can merge it when he reviews it."*
+- **Analysis (ranking):** [#213](https://github.com/rresnik2/gametime/pull/213) first (a failed save could delete a photo that was live), then [#198](https://github.com/rresnik2/gametime/pull/198) (blocked people's messages could show, and #202 and #203 sit on it), [#202](https://github.com/rresnik2/gametime/pull/202), [#145](https://github.com/rresnik2/gametime/pull/145), [#180](https://github.com/rresnik2/gametime/pull/180), then the ones that only had conflicts: [#201](https://github.com/rresnik2/gametime/pull/201), [#211](https://github.com/rresnik2/gametime/pull/211), [#210](https://github.com/rresnik2/gametime/pull/210), [#199](https://github.com/rresnik2/gametime/pull/199) and [#203](https://github.com/rresnik2/gametime/pull/203). I left the PRs Reece has already approved alone (#143, #177, #181, #193, #197, #204–#208), because a push clears his approval.
+- **Fixed:** [#213](https://github.com/rresnik2/gametime/pull/213) edit profile (`6b5a8cc`): each part of a save is remembered as it goes through, a photo that is live or might be is never deleted, you can't leave halfway through a save, and an avatar that fails to load falls back to the initial.
+- **Fixed:** [#198](https://github.com/rresnik2/gametime/pull/198) chat (`e34dd30`): live messages wait until the block list has loaded, history reloads after a reconnect, a late send can't land in another stream's chat, the unread count goes by message, Android's back button is only caught while the feed is on screen, and the keyboard stays open while sending.
+- **Fixed:** [#202](https://github.com/rresnik2/gametime/pull/202) report and block (`b3b5dd9`): blocking the streamer on screen moves to the next card, the menu, report and block steps share one modal so iOS doesn't open two at once, web gets a ⋯ button on each chat message, and an old block list can't undo a new block. The feed test for blocking fails without the fix.
+- **Fixed:** [#145](https://github.com/rresnik2/gametime/pull/145) Ringward raids (`ff19ef9`): Space works again after clicking a checkbox, and shots are kept in a `Map`. #143's head is merged in (`842420c`).
+- **Analysis (#145, end to end):** against local Supabase with a signed-in host and a second signed-in viewer: names on the cannonballs, the queue, the cooldown, raids switched off and saved, and raids and rounds starting and restarting all work. Not covered: a round ending by itself, or launches from the app.
+- **Fixed:** [#180](https://github.com/rresnik2/gametime/pull/180) streaming runbook (`a24793b`): prompts written to work in zsh as well as bash, no comments inside the paste blocks, `stop-streams` added to the deploy and secrets steps, and the deploy moved after the secrets. I have no zsh here, so the prompts are untested in it.
+- **Changed:** merged main into [#199](https://github.com/rresnik2/gametime/pull/199) (`53f649d`) and [#210](https://github.com/rresnik2/gametime/pull/210) (`79367e6`). Migrations renamed so they come after the avatars one already on main: `20261221000100_chat_filters.sql` in [#201](https://github.com/rresnik2/gametime/pull/201) (`6baa21c`) and `20261221000200_discover_rpcs.sql` in [#211](https://github.com/rresnik2/gametime/pull/211) (`79a2c5b`). [#203](https://github.com/rresnik2/gametime/pull/203) (`01fe523`) has the updated #201 and #202 merged in.
+- **Analysis:** all ten PRs merge cleanly on GitHub. My PC hit 99% CPU and 98% memory with subagents, Docker and the dev server going, so I switched to one task at a time and turned everything off after use. Two legal-doc tests still fail only on my PC, from Windows line endings. None of this has been tried on a real iPhone or Android phone.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
@@ -352,6 +365,9 @@ Mine first, then Reece's main features for context.
 | SigV4 helper failed Deno's type check | `hmac()` took a type Deno rejects; Node tests didn't type-check | Takes a `BufferSource` | Dec 9, [#173](https://github.com/rresnik2/gametime/pull/173) (open) |
 | Anyone could read anyone's block list | `is_blocked_by` was exposed through the public API | Moved it to a private schema | Dec 6, [#158](https://github.com/rresnik2/gametime/issues/158) / [#159](https://github.com/rresnik2/gametime/pull/159) (open) |
 | StreamPlayer said "playing" on a stuck first frame; onboarding re-copied device picks (Reece's code) | Found in my review on Dec 4 | Reece fixed both before I merged | Dec 6, `34703a3`, `18dbbc8` |
+| A failed profile save could delete a photo already in use | Clean-up treated the whole save as failed even when the photo part had gone through | Each part is recorded as it saves; live or maybe-live photos are kept | Dec 21, [#213](https://github.com/rresnik2/gametime/pull/213) (open) |
+| Blocked people's live messages could show in chat | Messages arrived before the block list had loaded | Live messages wait for the block list | Dec 21, [#198](https://github.com/rresnik2/gametime/pull/198) (open) |
+| Space didn't start a Ringward round after clicking a checkbox | The checkbox counted as a typing field | Checkboxes only keep Space when reached with Tab | Dec 21, [#145](https://github.com/rresnik2/gametime/pull/145) (open) |
 
 ## 6. Removed and abandoned
 
@@ -391,6 +407,8 @@ Mine first, then Reece's main features for context.
 - **Put my session history on its own branch (Dec 12).** It's a team repo, so the history file stays off `main` and out of my PRs unless Reece and I decide it belongs there. AWS account IDs and the Supabase project ref are redacted in it.
 
 ## 8. Where it stands / next
+
+**Review round (Dec 21):** the fixes for Reece's change requests are pushed and wait for him to review again. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. Still to do: a phone check of chat, report and block.
 
 **Demo without IVS (Dec 14):** works from my PC (`gametime-wt-demo`): Supabase linked, clips in place, OBS profiles `Untitled` (key `sudip`) and `Gametime` (placeholder key, for screenshots). It's stopped, with every demo stream ended. Run it again with `run.mjs` when needed. Only one of us can run it at a time.
 
@@ -443,3 +461,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-20 | Phase 18: pushed #143 and #181 and posted the end-to-end results; nothing mergeable without Reece's approval; no PRs missing |
 | 2026-12-20 | Phase 18: #210 (closes #45) and #211 (closes #55), Reece's tickets taken by me |
 | 2026-12-20 | Phase 18: #212 (closes #20) avatars bucket and #213 (closes #15) edit profile, checked against local Storage |
+| 2026-12-21 | Phase 19: Reece's change requests ranked and fixed on #213, #198, #202, #145, #180; conflicts cleared on #199, #201, #203, #210, #211; #145 run end to end |
