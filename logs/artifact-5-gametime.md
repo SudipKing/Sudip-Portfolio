@@ -303,6 +303,7 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - **Fixed:** [#180](https://github.com/rresnik2/gametime/pull/180) streaming runbook (`a24793b`): prompts written to work in zsh as well as bash, no comments inside the paste blocks, `stop-streams` added to the deploy and secrets steps, and the deploy moved after the secrets. I have no zsh here, so the prompts are untested in it.
 - **Changed:** merged main into [#199](https://github.com/rresnik2/gametime/pull/199) (`53f649d`) and [#210](https://github.com/rresnik2/gametime/pull/210) (`79367e6`). Migrations renamed so they come after the avatars one already on main: `20261221000100_chat_filters.sql` in [#201](https://github.com/rresnik2/gametime/pull/201) (`6baa21c`) and `20261221000200_discover_rpcs.sql` in [#211](https://github.com/rresnik2/gametime/pull/211) (`79a2c5b`). [#203](https://github.com/rresnik2/gametime/pull/203) (`01fe523`) has the updated #201 and #202 merged in.
 - **Analysis:** all ten PRs merge cleanly on GitHub. My PC hit 99% CPU and 98% memory with subagents, Docker and the dev server going, so I switched to one task at a time and turned everything off after use. Two legal-doc tests still fail only on my PC, from Windows line endings. None of this has been tried on a real iPhone or Android phone.
+- *"Post and re-request"*: replied on all ten PRs with what changed and what I haven't tested, and asked Reece for review on each.
 
 ## 4. Features
 
@@ -408,7 +409,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Review round (Dec 21):** the fixes for Reece's change requests are pushed and wait for him to review again. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. Still to do: a phone check of chat, report and block.
+**Review round (Dec 21):** the fixes for Reece's change requests are pushed; I replied on all ten PRs and re-requested his review. Merge order: #143 then #145 (once #143 is squash-merged, #145 needs main merged in again); #198 → #202 and #201 → #203; #213, #210, #211, #199 and #180 on their own. Reece's warning: #193 and #207 have migrations dated before the avatars one, so merge them before that one is pushed to the hosted database, or rename them. Still to do: a phone check of chat, report and block.
 
 **Demo without IVS (Dec 14):** works from my PC (`gametime-wt-demo`): Supabase linked, clips in place, OBS profiles `Untitled` (key `sudip`) and `Gametime` (placeholder key, for screenshots). It's stopped, with every demo stream ended. Run it again with `run.mjs` when needed. Only one of us can run it at a time.
 
@@ -462,3 +463,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-20 | Phase 18: #210 (closes #45) and #211 (closes #55), Reece's tickets taken by me |
 | 2026-12-20 | Phase 18: #212 (closes #20) avatars bucket and #213 (closes #15) edit profile, checked against local Storage |
 | 2026-12-21 | Phase 19: Reece's change requests ranked and fixed on #213, #198, #202, #145, #180; conflicts cleared on #199, #201, #203, #210, #211; #145 run end to end |
+| 2026-12-21 | Phase 19: replies posted on the ten PRs and Reece's review re-requested |
