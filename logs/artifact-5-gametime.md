@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-23 (Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main` and the account-switch block bug fixed; IVS not rechecked)
+**Last updated:** 2026-12-23 (Discover tab built in #219; Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main`; IVS not rechecked)
 
 ---
 
@@ -332,6 +332,10 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - **Fixed (#202, `673e473`):** four points from the automated review. The serious one: blocks and unblocks made by one account carried over to the next account that logged in on the same device, so it could see people it had blocked. Also, a feed page requested before a block no longer brings the streamer back, a blocked streamer leaves "Usually live" at once, and logging out in Settings no longer adds a second copy of the tabs. Each has a test that fails without the fix.
 - **Added (#203, `465256d`):** a "Chat filters" link on the live dashboard's stream card, the part that was waiting for #193. #203 now closes #51.
 - **Analysis (checked):** lint and typecheck pass on #202 and #203. The full app suite on #203, which contains #202, passes 246 of 248; the other two are the legal-document tests that fail only on my PC. My PC was low on memory, so I left the database tests to CI, and they pass on #211. Not run in a browser, on a phone or against a real Supabase.
+- *"Request those reviews, then build the Discover tab (#46) stacked on #211"*: requested Reece's review on #202, #203 and #211 with a note on merge order, and assigned myself to #46 (his ticket).
+  - **Added:** [#219](https://github.com/rresnik2/gametime/pull/219) (closes #46, `040f4f8`, stacked on #211): the Discover tab from the D1 mockup. A "Live now" row of the 20 streams with the most viewers, each opening the feed at that stream, and a tile for every game with its cover or color and live count: our own games first, then your favorites, then by live count. Counts refresh every 30 seconds while the tab is open, and if one of the two lists fails the other still shows.
+  - **Analysis (checked):** 12 new tests; 229 of 231 app tests pass (the other two are the Windows-only legal ones). I ran the web build at phone and desktop sizes against a small stand-in API, because my PC was too low on memory for Docker: opening a stream, a tile and Back, a count changing by itself, and an error with Try again all worked. Not run against a real Supabase or on a phone.
+  - **Decision:** the tiles open a placeholder game page until #47 builds the real one, so the two should merge close together.
 
 ## 4. Features
 
@@ -340,6 +344,7 @@ Mine first, then Reece's main features for context.
 | Feature | What it does | Added (date, commit) |
 |---|---|---|
 | Chat overlay and panel (Reece's #43, merged Dec 23 in #218) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |
+| Discover tab (Reece's #46, in review) | Live row and game tiles with live counts, refreshed every 30 s | Dec 23, `040f4f8` ([#219](https://github.com/rresnik2/gametime/pull/219), stacked on #211) |
 | Chat filter settings (Reece's #51, in review) | The streamer's two switches, saved at once; Settings row for 16+; link on the live dashboard (Dec 23) | Dec 14, `c593f9d` ([#203](https://github.com/rresnik2/gametime/pull/203), stacked on #202) |
 | Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202)) |
 | Biosphere stream view without the session panel (#131, in review) | The `?session` test panel is hidden in the stream view; OBS URL in the demo notes; OBS and phone shots plus the 5-second test | Dec 14, `af53219` ([#204](https://github.com/rresnik2/gametime/pull/204)) |
@@ -442,7 +447,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Next once #202 is in: #52 signed-out prompts. Once #211 is in: #46 the Discover tab and #47 the game page. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
+**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Next once #202 is in: #52 signed-out prompts. Once #211 is in: [#219](https://github.com/rresnik2/gametime/pull/219), the Discover tab (#46), with its base switched to `main`. Then #47, the game page, which its tiles open. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
 
 **Update (Dec 21, late):** Reece merged #143, #193 and #207 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215, #216 and #217, which wait for his review. #202 and #203 are stacked and wait for the PR below them.
 
@@ -508,3 +513,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-21 | Phase 19: #217, the end-of-stream summary (#42) |
 | 2026-12-21 | Phase 19: Reece merged #143 and #193; `main` merged into #145, #215, #217 |
 | 2026-12-23 | Phase 20: Reece merged #218 (nine of my PRs); #202, #203 and #211 updated, block-list bug fixed, Chat filters link added |
+| 2026-12-23 | Phase 20: reviews requested on #202, #203 and #211; #219, the Discover tab (#46) |
