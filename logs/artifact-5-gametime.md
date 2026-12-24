@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-21 (Reece's change requests fixed on #213, #198, #202, #145 and #180; conflicts cleared on #199, #201, #203, #210, #211; IVS still pending)
+**Last updated:** 2026-12-23 (Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main` and the account-switch block bug fixed; IVS not rechecked)
 
 ---
 
@@ -324,21 +324,30 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Changed:** while I worked on #217, Reece merged #143 (`580a70c`) and #193 (`ba03b81`) and approved #180, #198, #199, #201, #210, #211 and #213. That put #145, #215 and #217 in conflict, so I merged `main` into all three (`6159637`, `3c28e4d`, `b119559`). They now go straight into `main`, and #217 closes #42. Then he merged #207 (`95adcc7`), so I did the same for #216 (`d4f0e60`).
   - **Fixed (my mistake):** #211 conflicted in the generated types file. My first push (`02466d1`) still had the conflict markers in it, because the push ran even though the fix had failed. CI caught it; `8b539e9` fixes it. Pushing cleared Reece's approval there.
 
+### Phase 20: What Reece's batch merge unblocked (Dec 23)
+
+- *"Has reece merged the pr yet? If so, lets start on the work thats been unblocked by it."*
+- **Analysis:** yes. Reece merged [#218](https://github.com/rresnik2/gametime/pull/218) (`29a68d1`), one PR holding nine of mine he had approved (#177, #180, #181, #198, #199, #201, #204, #210, #213), to stay under Vercel's 100 deployments a day. He also merged #145 (`063d432`) and #216 (`838a5ac`). That freed [#202](https://github.com/rresnik2/gametime/pull/202) (stacked on #198) and [#203](https://github.com/rresnik2/gametime/pull/203) (needed #201), and left [#211](https://github.com/rresnik2/gametime/pull/211) in conflict.
+- **Changed:** merged `main` into #202 (`36e4fff`) and #211 (`b6afabe`), and #202 into #203 (`a102c27`). #202's base is now `main`; #203 stays stacked on it. The conflicts were in notes, one comment and the app's screen list.
+- **Fixed (#202, `673e473`):** four points from the automated review. The serious one: blocks and unblocks made by one account carried over to the next account that logged in on the same device, so it could see people it had blocked. Also, a feed page requested before a block no longer brings the streamer back, a blocked streamer leaves "Usually live" at once, and logging out in Settings no longer adds a second copy of the tabs. Each has a test that fails without the fix.
+- **Added (#203, `465256d`):** a "Chat filters" link on the live dashboard's stream card, the part that was waiting for #193. #203 now closes #51.
+- **Analysis (checked):** lint and typecheck pass on #202 and #203. The full app suite on #203, which contains #202, passes 246 of 248; the other two are the legal-document tests that fail only on my PC. My PC was low on memory, so I left the database tests to CI, and they pass on #211. Not run in a browser, on a phone or against a real Supabase.
+
 ## 4. Features
 
 Mine first, then Reece's main features for context.
 
 | Feature | What it does | Added (date, commit) |
 |---|---|---|
-| Chat overlay and panel (Reece's #43, in review) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |
-| Chat filter settings (Reece's #51, in review) | The streamer's two switches, saved at once; Settings row for 16+ | Dec 14, `c593f9d` ([#203](https://github.com/rresnik2/gametime/pull/203), stacked on #202 with #201) |
-| Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202), stacked on #198) |
+| Chat overlay and panel (Reece's #43, merged Dec 23 in #218) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |
+| Chat filter settings (Reece's #51, in review) | The streamer's two switches, saved at once; Settings row for 16+; link on the live dashboard (Dec 23) | Dec 14, `c593f9d` ([#203](https://github.com/rresnik2/gametime/pull/203), stacked on #202) |
+| Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202)) |
 | Biosphere stream view without the session panel (#131, in review) | The `?session` test panel is hidden in the stream view; OBS URL in the demo notes; OBS and phone shots plus the 5-second test | Dec 14, `af53219` ([#204](https://github.com/rresnik2/gametime/pull/204)) |
 | Ringward OBS-to-phone check (closes #30, in review) | Stream frame, phone screenshots, 5-second test and an app note in the design doc | Dec 14 ([#205](https://github.com/rresnik2/gametime/pull/205)) |
 | OBS guide screenshots (closes #68, in review) | Ten highlighted OBS shots for the Connect OBS guide; OBS 33 names in the guide | Dec 14 ([#206](https://github.com/rresnik2/gametime/pull/206)) |
 | Moderation runbook (closes #56, in review) | `docs/moderation.md`, the `private.open_reports` view and a database test of the whole process | Dec 14 ([#207](https://github.com/rresnik2/gametime/pull/207)) |
 | Biosphere load-order fix (in review) | No error toast when a frame runs before `session.js` loads; load-order test | Dec 14 ([#208](https://github.com/rresnik2/gametime/pull/208)) |
-| Chat filters (Reece's #54, in review) | Built-in word list and "block links" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |
+| Chat filters (Reece's #54, merged Dec 23 in #218) | Built-in word list and "block links" per streamer, enforced by an insert trigger; private list; decision 034 | Dec 13, `be9b0aa` ([#201](https://github.com/rresnik2/gametime/pull/201)) |
 | Phase 3 hi-fi mockups (Reece's #35, in review) | 44 phone frames for Go Live, chat, Discover, safety, raids and omens, with contrast fixes | Dec 13, `5900f5b` ([#199](https://github.com/rresnik2/gametime/pull/199)) |
 | The Biosphere Realm in the repo | My god-sim game as a candidate original game in `games/` | Nov 16, `946a974` ([#5](https://github.com/rresnik2/gametime/pull/5)) |
 | Shared session engine | Roles (host, players, viewers, AIs) and twelve house rules any game can use through an adapter; tested on Biosphere | Nov 22, `a0cbc88` ([#114](https://github.com/rresnik2/gametime/pull/114)) |
@@ -387,7 +396,8 @@ Mine first, then Reece's main features for context.
 | Anyone could read anyone's block list | `is_blocked_by` was exposed through the public API | Moved it to a private schema | Dec 6, [#158](https://github.com/rresnik2/gametime/issues/158) / [#159](https://github.com/rresnik2/gametime/pull/159) (open) |
 | StreamPlayer said "playing" on a stuck first frame; onboarding re-copied device picks (Reece's code) | Found in my review on Dec 4 | Reece fixed both before I merged | Dec 6, `34703a3`, `18dbbc8` |
 | A failed profile save could delete a photo already in use | Clean-up treated the whole save as failed even when the photo part had gone through | Each part is recorded as it saves; live or maybe-live photos are kept | Dec 21, [#213](https://github.com/rresnik2/gametime/pull/213) (open) |
-| Blocked people's live messages could show in chat | Messages arrived before the block list had loaded | Live messages wait for the block list | Dec 21, [#198](https://github.com/rresnik2/gametime/pull/198) (open) |
+| Blocked people's live messages could show in chat | Messages arrived before the block list had loaded | Live messages wait for the block list | Dec 21, [#198](https://github.com/rresnik2/gametime/pull/198) (merged Dec 23) |
+| One account's blocks carried over to the next account on the same device | The chat kept its list of recent block changes when the account changed | The list is cleared when the account changes | Dec 23, [#202](https://github.com/rresnik2/gametime/pull/202) (open) |
 | Space didn't start a Ringward round after clicking a checkbox | The checkbox counted as a typing field | Checkboxes only keep Space when reached with Tab | Dec 21, [#145](https://github.com/rresnik2/gametime/pull/145) (open) |
 | Ending a stream in the app left the IVS broadcast running and billed | End stream only updated the database row | It also asks `stop-streams` to cut the channel off, with retries | Dec 21, [#215](https://github.com/rresnik2/gametime/pull/215) (open) |
 | Unrelated open reports were counted as one person's | Reports with deleted content or a bad id all share an empty user | The count is empty when the user is unknown | Dec 21, [#216](https://github.com/rresnik2/gametime/pull/216) (open) |
@@ -431,6 +441,8 @@ Mine first, then Reece's main features for context.
 - **Fix End stream in its own PR, not on #193 (Dec 21).** A push to #193 would clear Reece's approval, and only streams the streamer ends themselves are cut off, so a dropped connection isn't treated the same way.
 
 ## 8. Where it stands / next
+
+**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Next once #202 is in: #52 signed-out prompts. Once #211 is in: #46 the Discover tab and #47 the game page. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
 
 **Update (Dec 21, late):** Reece merged #143, #193 and #207 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215, #216 and #217, which wait for his review. #202 and #203 are stacked and wait for the PR below them.
 
@@ -495,3 +507,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-21 | Phase 19: #216, Reece's two small points on #207 |
 | 2026-12-21 | Phase 19: #217, the end-of-stream summary (#42) |
 | 2026-12-21 | Phase 19: Reece merged #143 and #193; `main` merged into #145, #215, #217 |
+| 2026-12-23 | Phase 20: Reece merged #218 (nine of my PRs); #202, #203 and #211 updated, block-list bug fixed, Chat filters link added |
