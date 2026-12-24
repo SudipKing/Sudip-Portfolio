@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-23 (Discover tab built in #219; Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main`; IVS not rechecked)
+**Last updated:** 2026-12-23 (game page built in #220 and Discover tab in #219; Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main`; IVS not rechecked)
 
 ---
 
@@ -336,6 +336,11 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Added:** [#219](https://github.com/rresnik2/gametime/pull/219) (closes #46, `040f4f8`, stacked on #211): the Discover tab from the D1 mockup. A "Live now" row of the 20 streams with the most viewers, each opening the feed at that stream, and a tile for every game with its cover or color and live count: our own games first, then your favorites, then by live count. Counts refresh every 30 seconds while the tab is open, and if one of the two lists fails the other still shows.
   - **Analysis (checked):** 12 new tests; 229 of 231 app tests pass (the other two are the Windows-only legal ones). I ran the web build at phone and desktop sizes against a small stand-in API, because my PC was too low on memory for Docker: opening a stream, a tile and Back, a count changing by itself, and an error with Try again all worked. Not run against a real Supabase or on a phone.
   - **Decision:** the tiles open a placeholder game page until #47 builds the real one, so the two should merge close together.
+- *"Build the game page / Request review on #219, then build #47 stacked on it"*: requested Reece's review on #219 and assigned myself to #47 (his ticket).
+  - **Added:** [#220](https://github.com/rresnik2/gametime/pull/220) (closes #47, `954d988`, stacked on #219): the game page from the D3 and D4 mockups, in place of the placeholder. It lists the game's live streams, links our own games to their web build ("Play it"), adds the game to your favorites, and opens Go Live with the game picked. With nobody live it lists who usually streams that game. Tapping a stream opens the feed with only that game's streams, starting there, with a way back and an end card.
+  - **Changed:** the 30-second refresh moved out of Discover into a shared hook, so both screens use it.
+  - **Analysis (checked):** 14 new tests; 243 of 245 app tests pass (the other two are the Windows-only legal ones). I ran the web build against the stand-in API from Discover to a stream and back, plus the empty, not-found and favorite states. My first web build silently mixed old and new code from a shared build cache, so I rebuilt with an empty one before checking. Not run against a real Supabase or on a phone.
+  - **Analysis:** on the live site, opening a `/u/<name>` link directly returns 404, because the host has no rule for pages with a name in the address. Game page links will do the same until that's fixed.
 
 ## 4. Features
 
@@ -344,6 +349,7 @@ Mine first, then Reece's main features for context.
 | Feature | What it does | Added (date, commit) |
 |---|---|---|
 | Chat overlay and panel (Reece's #43, merged Dec 23 in #218) | Collapsed chat, a phone sheet and a docked column; Realtime for the card on screen; blocked accounts hidden; 300-character limit | Dec 13, `e4adb17` ([#198](https://github.com/rresnik2/gametime/pull/198)) |
+| Game page and filtered feed (Reece's #47, in review) | A game's live streams, Play it, add to favorites, Go live with it; a feed with only that game's streams | Dec 23, `954d988` ([#220](https://github.com/rresnik2/gametime/pull/220), stacked on #219) |
 | Discover tab (Reece's #46, in review) | Live row and game tiles with live counts, refreshed every 30 s | Dec 23, `040f4f8` ([#219](https://github.com/rresnik2/gametime/pull/219), stacked on #211) |
 | Chat filter settings (Reece's #51, in review) | The streamer's two switches, saved at once; Settings row for 16+; link on the live dashboard (Dec 23) | Dec 14, `c593f9d` ([#203](https://github.com/rresnik2/gametime/pull/203), stacked on #202) |
 | Report and block (Reece's #49, in review) | ⋯ menu on streams, profiles and chat messages; report flow; block with confirm; Settings and Blocked accounts | Dec 13, `7f07aec` ([#202](https://github.com/rresnik2/gametime/pull/202)) |
@@ -447,7 +453,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Next once #202 is in: #52 signed-out prompts. Once #211 is in: [#219](https://github.com/rresnik2/gametime/pull/219), the Discover tab (#46), with its base switched to `main`. Then #47, the game page, which its tiles open. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
+**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Next once #202 is in: #52 signed-out prompts. Once #211 is in: [#219](https://github.com/rresnik2/gametime/pull/219), the Discover tab (#46), with its base switched to `main`. Then [#220](https://github.com/rresnik2/gametime/pull/220), the game page (#47), which its tiles open; it and #202 both change the feed, so whichever goes second needs a conflict fix. To fix: links straight to a profile or game page return 404 on the web. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
 
 **Update (Dec 21, late):** Reece merged #143, #193 and #207 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215, #216 and #217, which wait for his review. #202 and #203 are stacked and wait for the PR below them.
 
@@ -514,3 +520,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-21 | Phase 19: Reece merged #143 and #193; `main` merged into #145, #215, #217 |
 | 2026-12-23 | Phase 20: Reece merged #218 (nine of my PRs); #202, #203 and #211 updated, block-list bug fixed, Chat filters link added |
 | 2026-12-23 | Phase 20: reviews requested on #202, #203 and #211; #219, the Discover tab (#46) |
+| 2026-12-23 | Phase 20: review requested on #219; #220, the game page and filtered feed (#47) |
