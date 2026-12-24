@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-23 (game page built in #220 and Discover tab in #219; Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main`; IVS not rechecked)
+**Last updated:** 2026-12-23 (direct web links fixed in #221; game page built in #220 and Discover tab in #219; Reece merged his batch PR #218 with nine of mine; #202, #203 and #211 brought onto `main`; IVS not rechecked)
 
 ---
 
@@ -341,6 +341,9 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Changed:** the 30-second refresh moved out of Discover into a shared hook, so both screens use it.
   - **Analysis (checked):** 14 new tests; 243 of 245 app tests pass (the other two are the Windows-only legal ones). I ran the web build against the stand-in API from Discover to a stream and back, plus the empty, not-found and favorite states. My first web build silently mixed old and new code from a shared build cache, so I rebuilt with an empty one before checking. Not run against a real Supabase or on a phone.
   - **Analysis:** on the live site, opening a `/u/<name>` link directly returns 404, because the host has no rule for pages with a name in the address. Game page links will do the same until that's fixed.
+- *"Request review, fix links / Ask Reece to review #220, then fix the 404s in a separate PR"*: requested Reece's review on #220.
+  - **Fixed:** [#221](https://github.com/rresnik2/gametime/pull/221) (`37ab723`, on `main`, can merge in any order): opening or reloading a profile link on the web was a 404. The build has one file per kind of page, and nothing told Vercel which one to serve for a given name. `vercel.json` now has a rule for profiles, the game page and its feed, and a new test fails if a page like that is added without one.
+  - **Analysis (checked):** I ran the config through Vercel's own routing library and served #220's web build with only those rules: all three kinds of link opened the right page, and unknown addresses still gave a 404. I couldn't try it on Vercel, because previews need Reece's login, so check `/u/ringward` on the live site after the deploy.
 
 ## 4. Features
 
@@ -412,6 +415,7 @@ Mine first, then Reece's main features for context.
 | Space didn't start a Ringward round after clicking a checkbox | The checkbox counted as a typing field | Checkboxes only keep Space when reached with Tab | Dec 21, [#145](https://github.com/rresnik2/gametime/pull/145) (open) |
 | Ending a stream in the app left the IVS broadcast running and billed | End stream only updated the database row | It also asks `stop-streams` to cut the channel off, with retries | Dec 21, [#215](https://github.com/rresnik2/gametime/pull/215) (open) |
 | Unrelated open reports were counted as one person's | Reports with deleted content or a bad id all share an empty user | The count is empty when the user is unknown | Dec 21, [#216](https://github.com/rresnik2/gametime/pull/216) (open) |
+| Profile links opened directly on the web were a 404 | No rule told Vercel to serve the profile page for a given name | Rewrites in `vercel.json`, with a test that every such page has one | Dec 23, `37ab723` ([#221](https://github.com/rresnik2/gametime/pull/221), in review) |
 
 ## 6. Removed and abandoned
 
@@ -453,7 +457,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Next once #202 is in: #52 signed-out prompts. Once #211 is in: [#219](https://github.com/rresnik2/gametime/pull/219), the Discover tab (#46), with its base switched to `main`. Then [#220](https://github.com/rresnik2/gametime/pull/220), the game page (#47), which its tiles open; it and #202 both change the feed, so whichever goes second needs a conflict fix. To fix: links straight to a profile or game page return 404 on the web. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
+**Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Next once #202 is in: #52 signed-out prompts. Once #211 is in: [#219](https://github.com/rresnik2/gametime/pull/219), the Discover tab (#46), with its base switched to `main`. Then [#220](https://github.com/rresnik2/gametime/pull/220), the game page (#47), which its tiles open; it and #202 both change the feed, so whichever goes second needs a conflict fix. Also with Reece: [#221](https://github.com/rresnik2/gametime/pull/221), which makes links straight to a profile or game page work on the web; check it on the live site after the deploy. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
 
 **Update (Dec 21, late):** Reece merged #143, #193 and #207 and approved everything on `main` except #145, #196, #211 (approval cleared by my push), #215, #216 and #217, which wait for his review. #202 and #203 are stacked and wait for the PR below them.
 
@@ -521,3 +525,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-23 | Phase 20: Reece merged #218 (nine of my PRs); #202, #203 and #211 updated, block-list bug fixed, Chat filters link added |
 | 2026-12-23 | Phase 20: reviews requested on #202, #203 and #211; #219, the Discover tab (#46) |
 | 2026-12-23 | Phase 20: review requested on #219; #220, the game page and filtered feed (#47) |
+| 2026-12-23 | Phase 20: review requested on #220; #221, direct web links |
