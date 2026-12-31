@@ -8,7 +8,7 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/SudipKing/Sudip-Portfolio
-- **Branch when this file was last updated:** `artifact-logs`, latest commit `2a872e6 Artifact 1 log: PR #8 merged, page live (2026-12-30)`
+- **Branch when this file was last updated:** `artifact-logs`, latest commit `e7c9e7d HISTORY.md: PR #8 merge (2026-12-30)`
 - **Last updated:** 2026-12-30, 5 Claude Code session(s) in this file
 - **Most recently active session:** "Expand the Artifacts page" (last active 2026-12-31)
 - **Note:** my GameTime sessions (also run from this folder) are saved in HISTORY.md in the rresnik2/gametime repo instead.
@@ -28,7 +28,7 @@ The full step-by-step record follows, oldest session first.
 | 2 | Genome repo in portfolio artifact | 2026-10-31 → 2026-10-31 | 2 |
 | 3 | Artifact-specific logs with subagents | 2026-12-07 → 2026-12-07 | 5 |
 | 4 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
-| 5 | Expand the Artifacts page | 2026-12-31 → 2026-12-31 | 5 |
+| 5 | Expand the Artifacts page | 2026-12-31 → 2026-12-31 | 6 |
 
 ## Where each session ended
 
@@ -117,7 +117,11 @@ The full step-by-step record follows, oldest session first.
 
 **Claude's last message:**
 
-> Merged, and the live page now shows all eleven cards. Recording it in your log and history.
+> Your new Artifacts page is live: https://sudipking.github.io/Sudip-Portfolio/artifacts.html
+> 
+> I merged [SudipKing/Sudip-Portfolio#8](https://github.com/SudipKing/Sudip-Portfolio/pull/8) into `main`, and the site updated about a minute later. I checked the live page: it shows all eleven projects, with no reflections. If you still see the old version, refresh with Ctrl+F5.
+> 
+> I also recorded the merge in your Artifact 1 log and `HISTORY.md`. Those two small commits are pushed to `artifact-logs` but aren't in `main` yet. They don't affect the site, so they can go in with your next log merge.
 
 ---
 
@@ -12386,7 +12390,7 @@ for r in "/c/Users/sncha/gametime-wt-history" "/c/Users/sncha/Sudip-Portfolio"; 
 ## Session: Expand the Artifacts page
 
 - Transcript id: `5b95dd12-16ff-490f-8e84-f5e0b8510873`
-- Dates (UTC): 2026-12-31 05:17 → 2026-12-31 05:23
+- Dates (UTC): 2026-12-31 05:17 → 2026-12-31 05:25
 - Git branches seen: `artifact-logs`
 
 ### 🧑 Me (2026-12-31 05:17)
@@ -13962,6 +13966,97 @@ git commit -qam "Artifact 1 log: PR #8 merged, page live" 2>/dev/null
 python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/Sudip-Portfolio" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/5b95dd12-16ff-490f-8e84-f5e0b8510873.jsonl" --title "Expand the Artifacts page"
 git diff 2>/dev/null | grep "^+" | grep -o -i -E "[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z.]{2,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{12,}|eyJ[A-Za-z0-9_-]{20,}" | sort -u
 git commit -qam "HISTORY.md: PR #8 merge" 2>/dev/null; git push -q origin artifact-logs; git fetch -q; git status -sb | head -3; git log --oneline origin/main..HEAD
+```
+
+<details><summary>Result</summary>
+
+```
+--- a/logs/artifact-1-portfolio.md
++++ b/logs/artifact-1-portfolio.md
+-- **Added:** [PR #8](https://github.com/SudipKing/Sudip-Portfolio/pull/8) into `main`, for me to merge.
++- **Added:** [PR #8](https://github.com/SudipKing/Sudip-Portfolio/pull/8) into `main`. I had Claude merge it the same night (`03a2e09`), and the live page showed all eleven cards about a minute later.
+-**Live now:** the home page (hero with photo, About, skill cards, six experience entries, five projects, Research, Currently learning, Contact), the light/dark toggle, the budgie in the header, `resume.html`, and `artifacts.html`
++**Live now:** the home page (hero with photo, About, skill cards, six experience entries, five projects, Research, Currently learning, Contact), the light/dark toggle, the budgie in the header, `resume.html`, and `artifacts.html`
+-**Waiting to go live:** the eleven-project Artifacts page (`74e7954`) is in [PR #8](https://github.com/SudipKing/Sudip-Portfolio/pull/8), opened Dec 30 and not merged yet.
++**Artifacts page:** the eleven-project version (`74e7954`) went live on Dec 30 through [PR #8](https://github.com/SudipKing/Sudip-Portfolio/pull/8) (merge `03a2e09`).
+-| 2026-12-30 | Phase 17: PR #8 opened |
++| 2026-12-30 | Phase 17: PR #8 opened and merged, page live |
+C:/Users/sncha/Sudip-Portfolio\HISTORY.md: 5 session(s), 0.62 MB; updated 'Expand the Artifacts page' from 5b95dd12-16ff-490f-8e84-f5e0b8510873.jsonl
+## artifact-logs...origin/artifact-logs
+?? .claude/
+e7c9e7d HISTORY.md: PR #8 merge
+2a872e6 Artifact 1 log: PR #8 merged, page live
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__wrap_up`**
+
+- **recap**:
+
+```
+The Artifacts page is live with all eleven projects and no reflections. PR 8 is merged into main. Two small log and history commits recording the merge are pushed to artifact-logs but not yet in main; they don't affect the site.
+```
+
+<details><summary>Result</summary>
+
+```
+Nothing is pending, so the app draws no box; the recap is the session's status. Your closing message is your answer to the user: write it now, as the last thing you say this turn.
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:24)
+
+Your new Artifacts page is live: https://sudipking.github.io/Sudip-Portfolio/artifacts.html
+
+I merged [SudipKing/Sudip-Portfolio#8](https://github.com/SudipKing/Sudip-Portfolio/pull/8) into `main`, and the site updated about a minute later. I checked the live page: it shows all eleven projects, with no reflections. If you still see the old version, refresh with Ctrl+F5.
+
+I also recorded the merge in your Artifact 1 log and `HISTORY.md`. Those two small commits are pushed to `artifact-logs` but aren't in `main` yet. They don't affect the site, so they can go in with your next log merge.
+
+### 🧑 Me (2026-12-31 05:25)
+
+merge the log commits into main too
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll refresh the session history once more so it's included, then merge the log commits into main.`
+- **scope**: `continuation`
+- **items**:
+
+```
+[
+ {
+  "content": "Refresh history and push",
+  "status": "in_progress"
+ },
+ {
+  "content": "Merge into main and verify",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (2 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; git fetch -q; git branch --show-current
+python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/Sudip-Portfolio" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/5b95dd12-16ff-490f-8e84-f5e0b8510873.jsonl" --title "Expand the Artifacts page"
+S=$(git diff 2>/dev/null | grep "^+" | grep -o -i -E "[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z.]{2,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{12,}|eyJ[A-Za-z0-9_-]{20,}" | sort -u); [ -n "$S" ] && { echo "possible secrets: $S"; exit 1; }
+git commit -qam "HISTORY.md: Dec 30 session, final update" 2>/dev/null; git push -q origin artifact-logs || exit 1
+echo "going into main:"; git log --oneline origin/main..HEAD; git diff --stat origin/main...HEAD
+gh api repos/SudipKing/Sudip-Portfolio/merges -f base=main -f head="$(git rev-parse HEAD)" -f commit_message="Merge artifact-logs: Artifact 1 log and session history" --jq '.sha[0:7]+" "+.commit.author.name+": "+.commit.message'
+git fetch -q; echo "left over: $(git rev-list --count origin/main..HEAD)"; git diff --stat HEAD origin/main; git status -sb | head -2
 ```
 
 ---
