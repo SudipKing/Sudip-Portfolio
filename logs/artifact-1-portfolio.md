@@ -216,6 +216,7 @@ I asked Claude to expand the Artifacts page with Bird on the Bike, The Chronicle
 - **Removed:** the reflections, the "Artifact 1" to "Artifact 5" labels, and the assignment prefixes in the titles ("AI Inside It", "For Someone Else", "The Moonshot"), so a card is only name, description and links.
 - **Fixed:** two unclosed `<div>` tags at the end of the page.
 - **Analysis:** all 22 repo and live links returned 200, and the page fit without sideways scrolling at desktop and phone widths.
+- **Added:** [PR #8](https://github.com/SudipKing/Sudip-Portfolio/pull/8) into `main`, for me to merge.
 
 ## 4. Features
 
@@ -289,7 +290,7 @@ I asked Claude to expand the Artifacts page with Bird on the Bike, The Chronicle
 
 **Live now:** the home page (hero with photo, About, skill cards, six experience entries, five projects, Research, Currently learning, Contact), the light/dark toggle, the budgie in the header, `resume.html`, and `artifacts.html` with all five artifacts linked to repos and live sites.
 
-**Waiting to go live:** the eleven-project Artifacts page (`74e7954`) is committed on `artifact-logs`, not pushed or merged yet.
+**Waiting to go live:** the eleven-project Artifacts page (`74e7954`) is in [PR #8](https://github.com/SudipKing/Sudip-Portfolio/pull/8), opened Dec 30 and not merged yet.
 
 **Logs:** on 2026-12-06 the per-artifact logs were split out. `PORTFOLIO_LOG.md` became this file, and Artifacts 2 to 5 each got their own file in `logs/`. The plan is that whenever an artifact is updated, its log is updated too. The `artifact-logs` branch was not yet committed or merged when this was written.
 
@@ -316,3 +317,4 @@ I asked Claude to expand the Artifacts page with Bird on the Bike, The Chronicle
 | 2026-12-12 | Phase 15: deleted the local `artifact-4-genome` branch; history files for Hex research (PR #18) and The-Chronicle (PR #6) |
 | 2026-12-12 | Phase 16: noreply git email, AWS policy ID redacted from `HISTORY.md` |
 | 2026-12-30 | Phase 17: Artifacts page expanded to eleven projects, reflections removed (`74e7954`) |
+| 2026-12-30 | Phase 17: PR #8 opened |
