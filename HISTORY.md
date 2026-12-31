@@ -8,9 +8,9 @@ images are left out, and emails or token-like strings are redacted.
 ## How to pick this up again
 
 - **Repo:** https://github.com/SudipKing/Sudip-Portfolio
-- **Branch when this file was last updated:** `artifact-logs`, latest commit `a657b62 Artifact 5 log: #197, #198, #199 for Reece's #31, #43, #35 (2026-12-13)`
-- **Last updated:** 2026-12-13, 4 Claude Code session(s) in this file
-- **Most recently active session:** "AWS verification and D1 spike" (last active 2026-12-13)
+- **Branch when this file was last updated:** `artifact-logs`, latest commit `d89320f Artifact 1 log: Artifacts page expanded, reflections removed (2026-12-30)`
+- **Last updated:** 2026-12-30, 5 Claude Code session(s) in this file
+- **Most recently active session:** "Expand the Artifacts page" (last active 2026-12-31)
 - **Note:** my GameTime sessions (also run from this folder) are saved in HISTORY.md in the rresnik2/gametime repo instead.
 
 To continue with a new Claude account, open this repo folder in Claude Code and start with:
@@ -28,6 +28,7 @@ The full step-by-step record follows, oldest session first.
 | 2 | Genome repo in portfolio artifact | 2026-10-31 → 2026-10-31 | 2 |
 | 3 | Artifact-specific logs with subagents | 2026-12-07 → 2026-12-07 | 5 |
 | 4 | AWS verification and D1 spike | 2026-12-13 → 2026-12-13 | 11 |
+| 5 | Expand the Artifacts page | 2026-12-31 → 2026-12-31 | 3 |
 
 ## Where each session ended
 
@@ -107,6 +108,16 @@ The full step-by-step record follows, oldest session first.
 **Claude's last message:**
 
 > All required CI checks pass on #197, #198 and #199. Last step: the GameTime log and the history files.
+
+### 5. Expand the Artifacts page
+
+**First prompt:**
+
+> can u expand the artifact page in the portfolio page. Add Bird on the Bike, The Chronicle, The Gates at Harrowmere, underwater_explorer, 3 minutes till midnight, and Cat Cradle. Also remove the reflection from the artifacts. the only thing needed is the project name, link to the repo and its live, and a short detailed description of each artifact.
+
+**Claude's last message:**
+
+> The page looks right at both sizes. Now the commit, my log entry and the session history.
 
 ---
 
@@ -12369,5 +12380,1059 @@ for r in "/c/Users/sncha/gametime-wt-history" "/c/Users/sncha/Sudip-Portfolio"; 
 **Tool call — `mcp__ccd_turn__update_plan`**
 
 - **advance**: `true`
+
+---
+
+## Session: Expand the Artifacts page
+
+- Transcript id: `5b95dd12-16ff-490f-8e84-f5e0b8510873`
+- Dates (UTC): 2026-12-31 05:17 → 2026-12-31 05:20
+- Git branches seen: `artifact-logs`
+
+### 🧑 Me (2026-12-31 05:17)
+
+can u expand the artifact page in the portfolio page. Add Bird on the Bike, The Chronicle, The Gates at Harrowmere, underwater_explorer, 3 minutes till midnight, and Cat Cradle. Also remove the reflection from the artifacts. the only thing needed is the project name, link to the repo and its live, and a short detailed description of each artifact.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **intro**: `I'll look at the current artifacts page and the six other projects, then rebuild the page.`
+- **scope**: `first_task`
+- **items**:
+
+```
+[
+ {
+  "content": "Read the artifacts page and site structure",
+  "status": "in_progress"
+ },
+ {
+  "content": "Gather facts and links for projects",
+  "status": "pending"
+ },
+ {
+  "content": "Rewrite the artifacts page",
+  "status": "pending"
+ },
+ {
+  "content": "Check it in the browser",
+  "status": "pending"
+ },
+ {
+  "content": "Update log and history, commit",
+  "status": "pending"
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+Plan shown (5 steps).
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; git ls-files | head -60; git branch -vv; git log --oneline -3 main; cat artifacts.html; grep -rn -i "reflection\|artifacts.html" --include=*.html --include=*.md . | grep -v "^./HISTORY\|^./logs\|^./artifacts.html" | cut -c1-250 | head -40
+```
+
+**Tool call — `Bash`**
+
+- **command**: `gh repo list SudipKing --limit 60 --json name,description,homepageUrl,visibility,url,updatedAt; gh api users/SudipKing/repos --jq '.[]|[.name,.has_pages]|@tsv'`
+
+<details><summary>Result</summary>
+
+```
+HISTORY.md
+README.md
+artifacts.html
+assests/sudip.jpg
+css/style.css
+index.html
+js/main.js
+js/theme.js
+logs/README.md
+logs/artifact-1-portfolio.md
+logs/artifact-2-biosphere-realm.md
+logs/artifact-3-mind-map-canvas.md
+logs/artifact-4-genome-phase-transition.md
+logs/artifact-5-gametime.md
+resume.html
+update_portfolio.py
+  artifact-3-mind-map dffc1ec [origin/artifact-3-mind-map] Add Mind Map Canvas as Artifact 3
+  artifact-5-gametime 16bd35f [origin/artifact-5-gametime] Add GameTime as Artifact 5
+* artifact-logs       5cfd04d [origin/artifact-logs: ahead 1] Artifact 5 log: Reece's merges, #226 and #227
+  main                4223ab5 [origin/main: behind 15] Artifact 5 log: PR #196 for HISTORY.md
+4223ab5 Artifact 5 log: PR #196 for HISTORY.md
+5561e34 Logs: Artifact 4 history file (PR #18), branch cleanup, The-Chronicle history
+f31bd52 Artifact 1 log: history merged into main (PR #5)
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifacts | Sudip Chaudhary</title>
+<meta name="description" content="Five artifacts documenting what I build, how my plans change, and what I learn along the way.">
+<link rel="stylesheet" href="css/style.css">
+<script>
+try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (_) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="logo" href="index.html#top">Sudip Chaudhary</a><nav aria-label="Main"><a href="index.html#top">Home</a><a href="index.html#about">About</a><a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a><a href="index.html#research">Research</a><a href="index.html#contact">Contact</a></nav><div class="nav-cta"><a class="nav-artifacts" href="artifacts.html" aria-current="page">Artifacts</a><a class="nav-github" href="https://github.com/SudipKing" target="_blank" rel="noopener">GitHub ↗</a><a class="nav-resume" href="resume.html">Resume ↗</a></div></header>
+<main id="main" class="panel artifacts-page">
+<div class="wrap">
+<div class="artifacts-intro">
+<p class="eyebrow">BUILD LOG · WEEK 1–10</p>
+<h1>Artifacts</h1>
+<p class="lead">Five things built through experimentation, iteration, and learning.</p>
+</div>
+  
+<div class="artifact-grid">
+<article class="artifact-card">
+<p class="artifact-number">Artifact 1</p>
+<h2>The Portfolio</h2>
+<p>A personal portfolio t
+… [6,150 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+[{"description":"","homepageUrl":"https://sudipking.github.io/HomeWork-Game/","name":"HomeWork-Game","updatedAt":"2026-12-31T04:24:29Z","url":"https://github.com/SudipKing/HomeWork-Game","visibility":"PUBLIC"},{"description":"birds riding a bike with wonderful scenery","homepageUrl":"https://sudipking.github.io/Bird-on-the-Bike/","name":"Bird-on-the-Bike","updatedAt":"2026-12-23T07:39:23Z","url":"https://github.com/SudipKing/Bird-on-the-Bike","visibility":"PUBLIC"},{"description":"My Portfolio - Includes everything you need to know me","homepageUrl":"https://sudipking.github.io/Sudip-Portfolio/","name":"Sudip-Portfolio","updatedAt":"2026-11-01T18:35:08Z","url":"https://github.com/SudipKing/Sudip-Portfolio","visibility":"PUBLIC"},{"description":"","homepageUrl":"https://sudipking.github.io/Genome-Phase-Transition/","name":"Genome-Phase-Transition","updatedAt":"2026-12-13T19:46:31Z","url":"https://github.com/SudipKing/Genome-Phase-Transition","visibility":"PUBLIC"},{"description":"","homepageUrl":"https://sudipking.github.io/The-Chronicle/","name":"The-Chronicle","updatedAt":"2026-12-10T05:56:46Z","url":"https://github.com/SudipKing/The-Chronicle","visibility":"PUBLIC"},{"description":"a strict guard guarding a castle gate who is under absolute orders never to let anyone pass without a pass","homepageUrl":"https://sudipking.github.io/The-Gates-At-Harrowmere/","name":"The-Gates-At-Harrowmere","updatedAt":"2026-11-12T07:32:03Z","url":"https://github.com/SudipKing/The-Gates-At-Harrowmere","visibility":"PUBLIC"},{"description":"","homepageUrl":"https://sudipking.github.io/underwater_explorer/","name":"underwater_explorer","updatedAt":"2026-12-13T07:50:56Z","url":"https://github.com/SudipKing/underwater_explorer","visibility":"PUBLIC"},{"description":"","homepageUrl":"https://sudipking.github.io/3-minutes-to-midnight/","name":"3-minutes-to-midnight","updatedAt":"2026-11-12T06:56:38Z","url":"https://github.com/SudipKing/3-minutes-to-midnight","visibility":"PUBLIC"},{"description":"A world simulation game","homepageUrl":"https://sudipking.github.io/The-Biosphere-Realm/","name":"The-Biosphere-Realm","updatedAt":"2026-11-05T00:36:02Z","url":"https://github.com/SudipKing/The-Biosphere-Realm","visibility":"PUBLIC"},{"description":" an interactive 'cat's cradle' string animation","homepageUrl":"https://sudipking.github.io/Cat-Cradle/","name":"Cat-Cradle","updatedAt":"2026-10-26T06:36:01Z","url":"https://github.com/SudipKing/Cat-Cradle","visibility":"PUBLIC"},{"descripti
+… [4,072 more characters cut]
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 2 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; git fetch -q; git log --oneline -8 origin/main; echo; git log --oneline origin/main..HEAD; echo "behind:"; git log --oneline HEAD..origin/main; git diff --stat HEAD origin/main; grep -n "artifact" css/style.css; tail -60 logs/artifact-1-portfolio.md; head -20 logs/artifact-1-portfolio.md; grep -n "^#" logs/artifact-1-portfolio.md; grep -n -i "artifact" update_portfolio.py README.md index.html | cut -c1-200
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+for r in Bird-on-the-Bike The-Chronicle The-Gates-At-Harrowmere underwater_explorer 3-minutes-to-midnight Cat-Cradle; do echo "=================== $r"; gh api repos/SudipKing/$r/git/trees/HEAD?recursive=1 --jq '.tree[]|select(.type=="blob")|[.path,.size]|@tsv' | head -30; echo "--- README"; gh api repos/SudipKing/$r/readme -H "Accept: application/vnd.github.raw" 2>/dev/null | head -c 5000; echo; curl -s -o /dev/null -w "live %{http_code}\n" https://sudipking.github.io/$r/; curl -s https://sudipking.github.io/$r/ | grep -i -m3 "<title\|description"|cut -c1-300; done
+for u in Mind-Map-Canvas/mindmap.html Genome-Phase-Transition/ The-Biosphere-Realm/ Sudip-Portfolio/; do curl -s -o /dev/null -w "$u %{http_code}\n" https://sudipking.github.io/$u; done; curl -s -o /dev/null -w "gametime %{http_code}\n" https://gametime-gold.vercel.app/; curl -s -o /dev/null -w "gametime repo %{http_code}\n" https://github.com/rresnik2/gametime
+```
+
+<details><summary>Result</summary>
+
+```
+8f687a4 Merge pull request #7 from SudipKing/artifact-logs
+cfe8306 Artifact 5 log: #201 chat filters, demo blocked on Supabase access
+03de325 Merge pull request #6 from SudipKing/artifact-logs
+1a2d885 Artifact 5 log: approved #200, Windows demo setup
+6b7a4fe Artifact 4 log: PR #20 merged
+12d6c66 Artifact 4 log: PR #20 opened
+0ac50a6 Artifact 4 log: seed 11 long run and population-only phase test
+7e26dea HISTORY.md: update Dec 12–13 session
+
+5cfd04d Artifact 5 log: Reece's merges, #226 and #227
+aab6a2e Artifact 5 log: #225 Omen button and sheet
+8d32c12 Artifact 5 log: #224 Ringward repeats its round
+3a3a546 Artifact 5 log: #223 Raid button and sheet
+47b585e Artifact 5 log: #222 reactions
+8a40383 Artifact 5 log: #221 direct web links
+5f6af92 Artifact 5 log: #220 game page and filtered feed
+3753bca Artifact 5 log: #219 Discover tab
+11494ce Artifact 5 log: #218 merged, #202, #203 and #211 brought onto main
+1880f2a Artifact 5 log: #207 merged, #216 up to date
+ab776df Artifact 5 log: #143 and #193 merged, branches brought up to date
+56b2d69 Artifact 5 log: #217 end-of-stream summary
+fcba25f Artifact 5 log: #216 follow-up to #207
+db1ede1 Artifact 5 log: merge notices, review requested on #215
+ad3111b Artifact 5 log: #215 End stream stops the broadcast
+e06d5d5 Artifact 5 log: merged #214, approved PRs checked together
+57453a6 Artifact 5 log: replies posted, review re-requested
+67e4632 Artifact 5 log: Reece's Dec 21 review round
+ca269fa Artifact 5 log: #212 avatars bucket, #213 edit profile
+9138d2d Artifact 5 log: #210 follow and unfollow, #211 Discover RPCs
+47ea8a6 Artifact 5 log: #143 and #181 pushed, merge check
+1a3f2cc Artifact 5 log: end-to-end runs of #143 and #181
+1d4c575 Artifact 5 log: local Docker and Supabase working
+d97c247 Artifact 5 log: unblocked work and why Docker can't start
+8b32b79 Artifact 5 log: Dec 19 PR check, merged #200, D1 still pending
+e7a27a3 Artifact 4 log: PR #21 merged
+42b5601 Artifact 4 log: neutral wording in the repo docs
+ed2eeef Artifact 5 log: Dec 14 reflection, section 8 refreshed
+34ad565 Artifact 5 log: five PRs unconflicted, Reece's review changes on #177, #180, #193
+cf4fb3c Artifact 5 log: #130 waits on Vercel team access
+cef60e5 Artifact 5 log: #207 CI green, #208 Biosphere load-order fix
+56cde18 Artifact 5 log: #207 moderation runbook, issue assignments
+9a3bf31 Artifact 5 log: demo closed, streams ended
+82e00d1 Artifact 5 log: #206 OBS guide screenshots, closes #68
+539d950 Artifact 5 log: #68 5a and 5b done, OBS 33 naming
+1
+… [13,475 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+=================== Bird-on-the-Bike
+.claude/launch.json	162
+HISTORY.md	2115032
+README.md	17900
+game/bicycle.js	13716
+game/bikes.js	10730
+game/birds.js	7846
+game/blur.js	3972
+game/clothes.js	5072
+game/clouds.js	4913
+game/coast.js	31802
+game/controls.js	10977
+game/core.js	6269
+game/detail.js	8040
+game/foliage.js	13774
+game/frame.js	12052
+game/lands.js	13483
+game/levels.js	34138
+game/lightning.js	8642
+game/materials.js	13486
+game/menu.js	8012
+game/mountains.js	17665
+game/music.js	14022
+game/paint.js	3114
+game/particles.js	11717
+game/pelican.js	10669
+game/picture.js	8739
+game/posing.js	7761
+game/rain.js	8292
+game/ride.js	11867
+game/scans.js	15142
+--- README
+# Bird on the Bike
+
+A pelican riding a bicycle along an endless coast road, in 3D in the browser. Sprint until the wings open and it flies, or play five levels with a finish line.
+
+## The files
+
+`index.html` holds only the page and a short main script, which starts the parts in `game/` in this order. They are plain scripts that share their names, so there is no build step.
+
+| File | What it does |
+|---|---|
+| `core.js` | Renderer, maths helpers and mesh building |
+| `sky-sea.js` | Sky, sun, sea and the shape of the road |
+| `water.js` | Ripple simulation, mirrors and reflections |
+| `weather.js` | Time of day, weather, seasons, rain and snow |
+| `clouds.js` | 3D noise and clouds with real depth |
+| `coast.js` | Ground, road, leaves, grass and trees |
+| `mountains.js` | The mountain range: nested grids, ground cover, forest and blue distance |
+| `sdf.js` | Cliffs, sea stacks and islands shaped by distance fields |
+| `paint.js` | Glossy flake paint |
+| `sights.js` | Windmills, balloons, islands, boats and small life |
+| `lands.js` | Ground, sky and scenery of each level |
+| `foliage.js` | Trees, long grass and hanging ivy |
+| `village.js` | Lamps, flags, signs, harbours, island cottages and people |
+| `materials.js` | Plaster, tiles, wood and stone, the detailed house and the lighthouse masonry |
+| `scans.js` | Loads the photoscanned rocks, plants and ground |
+| `bicycle.js` | The town bike |
+| `bikes.js` | The other bikes |
+| `pelican.js` | The pelican |
+| `birds.js` | The other birds |
+| `clothes.js` | Hats, glasses, scarves and the thrown fish |
+| `controls.js` | State, keyboard, touch, gamepad and menus |
+| `music.js` | Music, sounds and the camera drag |
+| `picture.js` | Picture effects and styles |
+| `posing.js` | How the bird sits, pedals and flaps |
+| `particles.js` | Spray, splashes, dust, feathers 
+… [19,291 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:18)
+
+I'll run independent lookups in parallel from here. Two projects have no README, so I'm reading their code and in-game text directly.
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "$TEMP/claude/s/419648992108/scratchpad" 2>/dev/null || cd /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad
+R="Accept: application/vnd.github.raw"
+gh api repos/SudipKing/underwater_explorer/contents/CONTRACT.md -H "$R" > c.md & gh api repos/SudipKing/underwater_explorer/contents/HANDOFF.md -H "$R" > h.md & gh api repos/SudipKing/underwater_explorer/contents/src/ui.html -H "$R" > ui.html & curl -s https://sudipking.github.io/3-minutes-to-midnight/ > m.html & wait
+head -c 5000 c.md; echo; echo =====; cat h.md; echo =====; cat ui.html
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+curl -s https://sudipking.github.io/3-minutes-to-midnight/ | python -I -c "
+import sys,re
+s=sys.stdin.buffer.read().decode('utf8')
+b=re.sub(r'<(style|script)[\s\S]*?</\1>',' ',s); print(re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',b))[:2500])
+print('----'); 
+for m in re.findall(r'[\"\x60\']([^\"\x60\n]{70,400})[\"\x60\']',s)[:45]: print('-',m[:260])"
+```
+
+**Tool call — `Bash`**
+
+- **command**: `cd /c/Users/sncha/Sudip-Portfolio; sed -n 185,237p logs/artifact-1-portfolio.md; grep -n "How to pick" -A25 HISTORY.md | cut -c1-400 | head -40; cat .claude/launch.json; ls .claude`
+
+<details><summary>Result</summary>
+
+```
+# Abyssal Labyrinth — module contract (v3: mesh renderer)
+
+Product: ONE self-contained `index.html` for GitHub Pages. Vanilla JS + WebGL2 + GLSL ES 3.00. Zero external assets,
+libraries, fonts or network requests. Budget: up to **350 KB**, readable un-minified code is fine. Target: **locked 60+ FPS on
+integrated graphics** (reference machine: AMD Vega 10 iGPU, ~1100x800 canvas) at Medium quality.
+
+`build.js` concatenates into one classic `<script>`, in this order:
+`src/geo.js`, `src/world.js`, `src/atmo.js`, `src/life.js`, `src/benth.js`, `src/ctrl.js`, `src/main.js` (`src/ui.html` goes in `<body>` first).
+All top-level names are shared globals. **Read `src/main.js` first — it is the host and is authoritative.**
+The previous (raymarched) implementation is kept for reference in `ref/` (old_geo.js, old_atmo.js, old_main.js, old_CONTRACT.md).
+
+## v3 architecture — NO raymarching anywhere
+The old version sphere-traced an SDF per pixel. That is gone. Now:
+- The labyrinth's JS signed distance function is polygonised at load time into chunked triangle meshes (world.js, in a Web Worker,
+  streamed nearest-first), plus a baked 3D **light volume** texture (soft sun visibility + coarse distance).
+- Everything is forward-rendered with cheap vertex/fragment shaders into an off-screen HDR target with a real depth buffer; one
+  post pass tonemaps to the canvas. See the frame order and the GL state contract in `main.js`.
+- There is NO GLSL `map()`, `gQ()` or `surf()` any more. Shaders get occlusion from `vis(p)` / `sdv(p)` (one 3D texture fetch) and
+  detail from the tiling noise texture `nz(uv)`. Never march or loop over the scene in a shader.
+
+## World conventions
+- Metres, +Y up, mean water surface y = 0, camera `cam = {p:[x,y,z], v:[x,y,z], yaw, pitch, sub, tx, td}` (ctrl.js).
+  yaw=0,pitch=0 looks down -Z; forward = (sin yaw·cos pitch, sin pitch, -cos yaw·cos pitch).
+- Quality `QL` = 0 Low | 1 Medium | 2 High (ctrl.js). Shaders get `#define Q <QL>`; JS reads `QL`. Modules that bake `Q` into
+  programs rebuild them when QL changes (see how life.js does it). `paused` (ctrl.js).
+- Layout (unchanged): seabed y≈-28; rock massif radius ~90 at the origin, plateau y≈-5; SPAWN [0,-7,128,0] facing -Z; grand hall on
+  x=0 from z=100 to z=-24 (12 m wide, floor -30, ceiling -20, colonnade of pillars r=0.7 at x=±3.8 every 8 m: z = 4+8k);
+  tier-2 ruin corridors on x,z=±18,±54 (floor -30, 5.2 m wide, 6 m high, door frames); coral-cave tiers at y≈-15 and y≈-48;
+  Oculus shaft (0,-26
+… [8,338 more characters cut]
+```
+
+</details>
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    b=re.sub(r'<(style|script)[\s\S]*?</\1>',' ',s); print(re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',b))[:2500])
+                                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sncha\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u25c0' in position 913: character maps to <undefined>
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+### Phase 14: Per-artifact logs (Dec 6)
+
+I asked Claude: *"can you make 5 separate logs, so each artifact has its own. Then write the entire timeline of what started, how, why, any analysis, what was implemented, anything deleted, new feature, bug fixes and such. And everytime any one of the artifacts gets updated, the log for it does too."*
+
+- **Changed:** on the branch `artifact-logs`, `PORTFOLIO_LOG.md` was moved to `logs/artifact-1-portfolio.md` (this file) and restructured into the shared nine-section layout. Deep detail about the other artifacts moved to their own logs: `logs/artifact-2-biosphere-realm.md`, `logs/artifact-3-mind-map-canvas.md`, `logs/artifact-4-genome-phase-transition.md`, and `logs/artifact-5-gametime.md`. Not yet committed at the time of writing.
+
+### Phase 15: Saving my session history before losing access (Dec 12)
+
+I asked Claude to go through my Claude Code chats and sessions and save everything I said, everything it said and everything it did into a history file in each project's repo, because *"soon i wont have acess to this account and i want to pick it up again from the moment its at rather than starting new."*
+
+Claude converted the saved session transcripts on my PC into Markdown with a script: every prompt and reply in order, every tool call with its input, and each result (long output cut to its start). Images were dropped, and emails, tokens, AWS account IDs and the Supabase project ref were redacted. Each file opens with a "How to pick this up again" section (repo, branch, latest commit, and the prompt to give a new account), a table of the sessions, and where each one ended.
+
+- **Added:** `HISTORY.md` in this repo (`5e70a26`, on `artifact-logs`) with the three sessions run here about the portfolio itself: adding the Genome repo to the Artifact 4 card, building the Mind Map Canvas (Artifact 3), and splitting out the per-artifact logs. My GameTime sessions also ran from this folder, but their history went into the GameTime repo instead.
+- **Added (other repos):** the same kind of file in The Biosphere Realm, GameTime, Cat-Cradle, NPC-Manipulation (The Gate at Harrowmere), 3-minutes-to-midnight and underwater_explorer. All except GameTime were pushed to GitHub on Dec 12.
+- **Changed:** then I asked to *"merge everything after so its in main"*. The history and log commits went into `main` here through [PR #5](https://github.com/SudipKing/Sudip-Portfolio/pull/5) (`d0ba699`), and Harrowmere's `HISTORY.md` went into its `main
+… [7,725 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad; ls -la m.html; PYTHONIOENCODING=utf8 python -I -c "
+import re
+s=open('m.html',encoding='utf8').read()
+b=re.sub(r'<(style|script)[\s\S]*?</\1>',' ',s); print(re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',b))[:2500])
+print('----')
+for m in re.findall(r'[\"\x60\']([^\"\x60\n]{70,400})[\"\x60\']',s)[:60]: print('-',m[:240])"
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd "/c/Users/sncha/Sudip-Portfolio"; gh api repos/SudipKing/3-minutes-to-midnight/contents/HISTORY.md -H "Accept: application/vnd.github.raw" | grep -n -i -A12 "user\b\|prompt" | cut -c1-900 | head -70
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh api repos/SudipKing/underwater_explorer/contents/HISTORY.md -H "Accept: application/vnd.github.raw" | tail -60 | cut -c1-900; gh api "repos/SudipKing/underwater_explorer/commits?per_page=8" --jq '.[]|.commit.author.date+" "+.commit.message'; gh api repos/SudipKing/underwater_explorer/contents/src/geo.js -H "Accept: application/vnd.github.raw" | grep -n "LM *=" -A10 | cut -c1-600
+```
+
+<details><summary>Result (error)</summary>
+
+```
+Exit code 1
+-rw-r--r-- 1 Sudip 197121 92015 Dec 30 21:18 m.html
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    b=re.sub(r'<(style|script)[\s\S]*?</\1>',' ',s); print(re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',b))[:2500])
+                                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\sncha\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u25c0' in position 913: character maps to <undefined>
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+3:A full record of my Claude Code sessions for this project: every prompt I gave, every reply,
+4-and every tool call Claude made (commands, file edits, searches) with its result.
+5-Long tool output and file contents are shortened (the real code is in this repo's git history),
+6-images are left out, and emails or token-like strings are redacted.
+7-
+8-## How to pick this up again
+9-
+10-- **Repo:** https://github.com/SudipKing/3-minutes-to-midnight
+11-- **Branch when this file was saved:** `main`, latest commit `adc7d4c Add horror, procedural music and sound, and fluid animation (2026-11-20)`
+12-- **Saved on:** 2026-12-12, from 1 Claude Code session(s)
+13-- **Last session started:** "3 Minutes Till Midnight" (last active 2026-11-21)
+14-- **Note:** at save time `clocktower.html` was untracked (not committed).
+15-
+--
+25:| # | Session | Dates (UTC) | My prompts |
+26-|---|---|---|---|
+27-| 1 | 3 Minutes Till Midnight | 2026-11-11 → 2026-11-21 | 8 |
+28-
+29-## Where each session ended
+30-
+31-### 1. 3 Minutes Till Midnight
+32-
+33:**First prompt:**
+34-
+35-> Build a 3-minute time-loop scenario in a clocktower. An automated event occurs every 60 seconds (a bell rings, a lever drops, a door locks). Track actions the player performs across loops, allowing actions from previous runs to leave permanent mechanical markers or open shortcut passages.
+36-
+37-**Claude's last message:**
+38-
+39-> The horror version is live at the same link, **[Three Minutes to Midnight](https://claude.ai/artifact/55tndW4sV42pHRNMPDtPzM)**, and pushed to [SudipKing/3-minutes-to-midnight](https://github.com/SudipKing/3-minutes-to-midnight).
+40-> 
+41-> **What's tested:**
+42-> - **Logic:** a scripted two-loop playthrough wins. In loop 1 the character opens the hatch, the creature waits at the vault door, and later catches them in the gallery. In loop 2 the character escapes it and locks the escapement.
+43-> - **Visuals:** I looked at rendered frames of the vestibule, a climb, the creature hunting in the dark gallery, the jump scare, and phone width.
+44-> 
+45-> **What isn't:** I haven't heard the audio, and nobody has played it live in real time yet. Sound balance and the creature's speed are the things most likely to need tuning.
+--
+88:Quickstart. This one result stands in for listing the Artifact types — do not make that call as well. For a dashboard, metrics page, KPI tracker or scorecard, start from the Dashboard type (listed as "Data"): publish with `type_url`: "https://claude.ai/artifact/GZLZthZ
+… [3,747 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+````
+- **Not committed or pushed.** The repo still has the old raymarched version; all of the rebuild is only in this session's working folder.
+- **The new renderer runs.** Terrain is now real triangle meshes with a baked light volume, and the current 248 KB build compiles with no shader errors.
+- **Frame cost is much lower.** On your integrated GPU the whole frame takes about 7–13 ms at Medium at a 1080p-equivalent internal resolution; the old renderer took 17–34 ms at a much smaller size.
+- **Sea floor is unfinished.** The agent rewriting the dense sea-floor ecosystem (reef gardens, sea fans, starfish on the columns) was still working when I stopped. The note tells Opus to check whether that file is complete first.
+- **Two tweaks are unviewed.** I thinned the fog and strengthened the god rays just before stopping and have not looked at the result.
+
+The note also covers the build command, the timing and screenshot helpers, the known gaps, and the remaining steps through to commit and push.
+
+One thing to watch: these files live in a folder the app made for this session, and deleting this session also deletes that folder. If you want to keep this work, I can move this session to a folder you choose.
+
+### 🧑 Me (2026-11-17 07:50)
+
+yes make a folder for this called - Underwater Maze
+
+**Tool call — `ToolSearch`**
+
+- **query**: `select:mcp__ccd_directory__change_directory,mcp__ccd_directory__request_directory`
+- **max_results**: `2`
+
+<details><summary>Result</summary>
+
+```
+{"type": "tool_reference", "tool_name": "mcp__ccd_directory__change_directory"}
+{"type": "tool_reference", "tool_name": "mcp__ccd_directory__request_directory"}
+```
+
+</details>
+
+**Tool call — `mcp__ccd_directory__request_directory`**
+
+
+
+<details><summary>Result</summary>
+
+```
+Folder access granted: C:\Users\sncha\OneDrive - UW\Computer Science\490_Generative AI and Software Development\UnderwaterMaze
+
+Use this exact path with Read/Write/Edit/Grep/Glob.
+```
+
+</details>
+
+### 🤖 Claude (2026-11-17 07:51)
+
+You've hit your 5-hour limit · resets 4am (America/Los_Angeles)
+
+### 🧑 Me (2026-11-17 07:51)
+
+<task-notification>
+<task-id>a18ada50af5b40a07</task-id>
+<tool-use-id>toolu_01UJthMob1Gf7LqA8HabSg2z</tool-use-id>
+<output-file>C:\Users\sncha\AppData\Local\Temp\claude\4bf76b2ea08852c3\cc54f92b-7c2a-4601-b3df-5144607b98f2\tasks\a18ada50af5b40a07.output</output-file>
+<status>failed</status>
+<summary>Agent "Dense benthic ecosystem v3" failed: Agent terminated early due to an API error: You've hit your 5-hour l
+… [2,974 more characters cut]
+````
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad; python -I -X utf8 -c "
+import re
+s=open('m.html',encoding='utf8').read()
+b=re.sub(r'<(style|script)[\s\S]*?</\1>',' ',s); print(re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',b))[:2500])
+print('----')
+for m in re.findall(r'[\"\x60\']([^\"\x60\n]{70,400})[\"\x60\']',s)[:60]: print('-',m[:240])"
+```
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+gh api repos/SudipKing/underwater_explorer/contents/index.html -H "Accept: application/vnd.github.raw" | grep -o -i "manta\|jellyfish\|turtle\|shark\|whale\|anemone\|starfish\|school" | tr A-Z a-z | sort | uniq -c
+for r in underwater_explorer The-Chronicle; do gh api repos/SudipKing/$r/pages --jq '.source,.html_url'; done
+curl -s https://sudipking.github.io/The-Chronicle/stories/library.json | grep -c '"id"'
+```
+
+<details><summary>Result</summary>
+
+```
+Three Minutes to Midnight Three Minutes to Midnight Vestibule 11:57:00 Loop 1 · empty hands 1:00 ? 2:00 ? 3:00 ? TIME SLIPS » Three Minutes to Midnight It is 11:57. At midnight the bell tolls and the night winds back to 11:57, with you at the foot of the tower and your hands empty. The clockwork keeps a timetable, and something happens at each minute. Lock the escapement in the vault before the bell and the night can end. The clock rewinds its own machinery. It does not undo what you change in the stone and iron around it. And when the lever falls at two, you are no longer alone in the tower. Sound on, headphones recommended. Contains jump scares. Enter the tower Forget everything and start over 12:00:01 The key turns. The anchor seizes, the pendulum hangs still, and the thing in the dark comes apart like smoke. For the first time, the minute hand passes midnight. Wind the night back and play again ◀ ▶ HIDE » USE ▲ ▼ What the tower keeps Controls A D walk W S climb, standing at a ladder's foot or head E use; hold it for work that takes time Shift or F hold to shutter the lantern and creep Q hold to let time slip by quickly M sound on or off 
+----
+- https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cinzel:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap
+- The clockmaker's portrait. The eyes were scratched out once, and painted back in.
+- The street door is barred from the outside. Someone does not want you to leave.
+- A long-case clock, stopped at midnight. The glass is cracked from the inside.
+- Someone who tried before you. The finger bones are worn flat from scratching.
+- The escapement. A square socket in the wheel's arbor is cut for a great key.
+- A crank that draws the hatch bolts. The nut is rusted; it needs a wrench.
+- The ladder unrolls down the weight shaft and slaps the vestibule floor.
+- The trapdoor's counterweight chain runs over this sprocket. An iron bar could jam it.
+- The trapdoor hangs open on a chain. An iron bar could wedge the hinge.
+- A great iron key, pinned under the tail of the bell hammer. It will not shift.
+- ,ff:1400,fq:1.2});tone({f:140,f1:90,dur:.06,vol:.05*k});}else{hiss({dur:.09,vol:.09*k,filt:
+- ,ff:380,fq:1.4});tone({f:95,f1:55,dur:.11,vol:.1*k});if(Math.random()<.14)tone({f:rnd(240,320),f1:rnd(200,250),dur:.35,vol:.02*k,type:
+- ,ff:1200,fq:2});}else{tone({f:rnd(260,320),f1:200,dur:.06,vol:.06,type:
+- ,ff:2000});if(Math.random(
+… [3,651 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+15 anemone
+      4 jellyfish
+      4 manta
+      5 school
+     10 starfish
+      8 turtle
+      1 whale
+{"branch":"main","path":"/"}
+https://sudipking.github.io/underwater_explorer/
+{"branch":"main","path":"/"}
+https://sudipking.github.io/The-Chronicle/
+7
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 3 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio
+cat > /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad/build.py <<'EOF'
+import re,sys
+G="https://github.com/SudipKing/"; L="https://sudipking.github.io/"
+A=[
+("The Portfolio",G+"Sudip-Portfolio",L+"Sudip-Portfolio/","Live portfolio",
+ "This site: a personal portfolio that presents my projects, experience and research, with a printable resume. Plain HTML, CSS and JavaScript with no build step, a light and dark theme, and a small budgie that follows your cursor and perches by my name."),
+("The Biosphere Realm",G+"The-Biosphere-Realm",L+"The-Biosphere-Realm/","Live game",None),
+("Mind Map Canvas",G+"Mind-Map-Canvas",L+"Mind-Map-Canvas/mindmap.html","Live app",None),
+("Genome Phase Transition",G+"Genome-Phase-Transition",L+"Genome-Phase-Transition/","Live simulation",None),
+("GameTime","https://github.com/rresnik2/gametime","https://gametime-gold.vercel.app/","Live app",None),
+("Bird on the Bike",G+"Bird-on-the-Bike",L+"Bird-on-the-Bike/","Live game",
+ "A 3D browser game about a pelican riding a bicycle along an endless coast road. Sprint until the wings open and it flies, or race the clock through five levels, from a harbour road to a fire mountain. Choose from six birds and five bikes that each ride differently, and change the weather, season, time of day and picture style."),
+("The Chronicle",G+"The-Chronicle",L+"The-Chronicle/","Live library",
+ "A fantasy library of seven epic stories written from simulated worlds: six from WorldBox and one from my own Biosphere Realm. Each story sits on the shelf as an emblem over pixel art drawn in code, and opens into a parchment reader with chapters, themes and saved progress. You can also add your own story from a Word, text, Markdown or HTML file."),
+("The Gates at Harrowmere",G+"The-Gates-At-Harrowmere",L+"The-Gates-At-Harrowmere/","Live game",
+ "An interactive fiction about a guard who can't be talked round. Sergeant Vale lets nobody through the castle gate without a valid pass, and you type whatever you want to try. Every trick raises his suspicion and every action moves the hour toward midnight. An optional small language model, run entirely in your browser, lets Vale answer in his own words while fixed rules decide what happens."),
+("Underwater Explorer",G+"underwater_explorer",L+"underwater_explorer/","Live world",
+ "A first-person dive through Abyssal Labyrinth, a drowned maze of ruins, coral caves, glowing grottoes and a deep trench. Everything, from the rock and light to the manta rays, jellyfish and fish schools, is generated in code with WebGL2 in a single HTML file, with no libraries or outside assets. Three quality levels help it run on integrated graphics."),
+("3 Minutes Till Midnight",G+"3-minutes-to-midnight",L+"3-minutes-to-midnight/","Live game",
+ "A horror puzzle game set in a clocktower stuck in a three-minute time loop. Something happens at each minute, and at midnight the night winds back and empties your hands, but what you change in the tower itself stays. Use those changes to open shortcuts, hide from the thing that hunts your lantern light, and lock the clock before the bell. Contains jump scares."),
+("Cat Cradle",G+"Cat-Cradle",L+"Cat-Cradle/","Live app",
+ "A webcam toy that tracks both hands and stretches glowing neon strings between your matching fingertips. Play the strings like an instrument, draw your own in midair with air harp mode, freeze them into a rotating 3D sculpture, or share the cradle with a friend over a direct browser connection."),
+]
+p="artifacts.html"; s=open(p,encoding="utf8",newline="").read(); crlf="\r\n" in s; s=s.replace("\r\n","\n")
+old=re.findall(r'</h2>\n<p>(.*?)</p>',s,re.S); assert len(old)==5
+cards=[]
+for i,(n,r,l,t,d) in enumerate(A):
+    d=d or old[i]
+    cards.append(f'''<article class="artifact-card">
+<h2>{n}</h2>
+<p>{d}</p>
+<div class="artifact-actions"><a class="artifact-link" href="{r}" target="_blank" rel="noopener">View repository ↗</a><a class="artifact-link" href="{l}" target="_blank" rel="noopener">{t} ↗</a></div>
+</article>''')
+a=s.index('<div class="artifact-grid">'); b=s.index('</main>')
+s=s[:a]+'<div class="artifact-grid">\n'+"\n\n".join(cards)+'\n</div>\n</div>\n'+s[b:]
+s=s.replace("<p class=\"lead\">Five things","<p class=\"lead\">Eleven things").replace("Five artifacts documenting what I build, how my plans change, and what I learn along the way.","Eleven projects I have built, each with a short description, its repository and a live version.")
+open(p,"w",encoding="utf8",newline="").write(s.replace("\n","\r\n") if crlf else s)
+p="css/style.css"; c=open(p,encoding="utf8",newline="").read()
+c=re.sub(r'\.artifact-number \{.*\r?\n','',c); c=re.sub(r'\.artifact-card \.artifact-reflection \{.*\r?\n','',c)
+c=c.replace("gap:10px; margin-top:18px; }","gap:10px; margin-top:auto; padding-top:18px; }")
+open(p,"w",encoding="utf8",newline="").write(c)
+EOF
+python -I -X utf8 /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad/build.py; git diff --stat; git diff css; grep -n -i "reflection" artifacts.html css/style.css
+```
+
+<details><summary>Result</summary>
+
+```
+artifacts.html | 84 ++++++++++++++++++++++++++++++++++++----------------------
+ css/style.css  |  4 +--
+ 2 files changed, 54 insertions(+), 34 deletions(-)
+diff --git a/css/style.css b/css/style.css
+index 6be8d84..854785d 100644
+--- a/css/style.css
++++ b/css/style.css
+@@ -163,11 +163,9 @@ html[data-theme="light"] .nav-cta .nav-artifacts { background: rgba(155,108,24,.
+ .artifact-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+ .artifact-card { min-height:290px; padding:25px; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:12px; transition:transform .25s,border-color .25s,box-shadow .25s; }
+ .artifact-card:hover { transform:translateY(-5px); border-color:var(--accent2); box-shadow:0 18px 44px rgba(0,0,0,.18); }
+-.artifact-number { color:var(--accent); font:700 11px var(--mono); letter-spacing:.12em; text-transform:uppercase; margin:0 0 16px; }
+ .artifact-card h2 { font-size:clamp(25px,3vw,34px); margin:0 0 14px; letter-spacing:-.04em; }
+ .artifact-card p { color:var(--muted); font-size:14px; }
+-.artifact-card .artifact-reflection { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); }
+-.artifact-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
++.artifact-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:18px; }
+ .artifact-link { display:inline-flex; align-items:center; width:fit-content; padding:9px 13px; border:1px solid var(--line); border-radius:999px; text-decoration:none; font-size:13px; font-weight:600; transition:background .2s,border-color .2s; }
+ .artifact-link:hover { border-color:var(--accent); background:rgba(216,180,95,.12); }
+ .artifact-status { display:inline-block; align-self:flex-start; padding:5px 9px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font:10px var(--mono); margin-top:4px; }
+```
+
+</details>
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 4 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `mcp__Claude_Browser__navigate`**
+
+- **url**: `file:///C:/Users/sncha/Sudip-Portfolio/artifacts.html`
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; grep -o 'artifact-link" href="[^"]*' artifacts.html | sed 's/.*href="//' | xargs -P 8 -I{} curl -s -m 20 -o /dev/null -w "%{http_code} {}\n" {}
+python -I -X utf8 -c "
+from html.parser import HTMLParser
+st=[];V={'meta','link','br','img'}
+class P(HTMLParser):
+  def handle_starttag(s,t,a):
+    if t not in V: st.append(t)
+  def handle_endtag(s,t):
+    x=st.pop(); assert x==t,(x,t,s.getpos())
+P().feed(open('artifacts.html',encoding='utf8').read()); print('balanced',st)"
+```
+
+<details><summary>Result</summary>
+
+```
+opened file:///C:/Users/sncha/Sudip-Portfolio/artifacts.html in the Browser pane. This preview may have no network access: if parts that it loads from the web are missing, that may be why, and is then no fault in the file.
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+200 https://sudipking.github.io/Sudip-Portfolio/
+200 https://sudipking.github.io/The-Biosphere-Realm/
+200 https://sudipking.github.io/Mind-Map-Canvas/mindmap.html
+200 https://sudipking.github.io/Genome-Phase-Transition/
+200 https://github.com/SudipKing/Sudip-Portfolio
+200 https://github.com/SudipKing/Mind-Map-Canvas
+200 https://sudipking.github.io/Bird-on-the-Bike/
+200 https://sudipking.github.io/The-Chronicle/
+200 https://github.com/SudipKing/Genome-Phase-Transition
+200 https://gametime-gold.vercel.app/
+200 https://sudipking.github.io/The-Gates-At-Harrowmere/
+200 https://github.com/SudipKing/The-Biosphere-Realm
+200 https://github.com/SudipKing/The-Chronicle
+200 https://github.com/SudipKing/underwater_explorer
+200 https://sudipking.github.io/underwater_explorer/
+200 https://github.com/SudipKing/Bird-on-the-Bike
+200 https://github.com/rresnik2/gametime
+200 https://sudipking.github.io/3-minutes-to-midnight/
+200 https://sudipking.github.io/Cat-Cradle/
+200 https://github.com/SudipKing/3-minutes-to-midnight
+200 https://github.com/SudipKing/The-Gates-At-Harrowmere
+200 https://github.com/SudipKing/Cat-Cradle
+balanced []
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:20)
+
+All 22 links answer. Next, how it looks on desktop and phone.
+
+**Tool call — `mcp__Claude_Browser__browser_batch`**
+
+- **actions**:
+
+```
+[
+ {
+  "name": "resize_window",
+  "input": {
+   "width": 1280,
+   "height": 1900
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot"
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[document.querySelectorAll('.artifact-card').length, document.documentElement.scrollWidth, innerWidth, document.documentElement.scrollHeight]"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "mobile"
+  }
+ },
+ {
+  "name": "computer",
+  "input": {
+   "action": "screenshot",
+   "scale": 0.6
+  }
+ },
+ {
+  "name": "javascript_tool",
+  "input": {
+   "action": "javascript_exec",
+   "text": "[document.documentElement.scrollWidth, innerWidth]"
+  }
+ },
+ {
+  "name": "resize_window",
+  "input": {
+   "preset": "desktop"
+  }
+ }
+]
+```
+
+<details><summary>Result</summary>
+
+```
+[resize_window] Viewport set to 1280x1900 on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "Artifacts | Sudip Chaudhary" ("claude-preview-page:")
+- Viewport: emulating 1280x1900 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[computer:screenshot] Screenshot size: 425x632
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "Artifacts | Sudip Chaudhary" ("claude-preview-page:")
+- Viewport: emulating 1280x1900 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes). Clicks and zoom regions take positions in 425x632, not in the viewport's size.
+[image]
+[Image: source: C:\Users\sncha\.claude\projects\C--Users-sncha-Sudip-Portfolio\5b95dd12-16ff-490f-8e84-f5e0b8510873\tool-results\mcp-Claude_Browser-blob-1798694417353-zg8zky.jpg]
+[javascript_tool:javascript_exec] [
+  11,
+  1265,
+  1280,
+  2167
+]
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "Artifacts | Sudip Chaudhary" ("claude-preview-page:")
+- Viewport: emulating 1280x1900 (you set this; reset it with preset "desktop" when you finish testing; the app also clears it when your turn ends or the pane's width changes)
+[resize_window] Viewport set to 375x812 (mobile) on this tab (scaled down to fit if larger than the pane). Reset it with preset "desktop" as soon as you finish testing; the desktop app also clears a size you set when your turn ends or the pane's width changes, so set it again if you still need it. To keep a size after your turn, the user can pick Mobile, Tablet, 1024 × 768 or 1280 × 800 in the pane's Viewport menu, where Responsive clears it; any other size you set again next turn.
+
+
+Tab Context:
+- Executed on tabId: tab-1
+- Available tabs:
+  • tabId tab-1: "Artifacts | Sudip Chaudhary" ("claude-preview-page:")
+- Viewport: emulating 375x812 (you set this; reset it with preset "desktop" when you finish testing
+… [1,324 more characters cut]
+```
+
+</details>
+
+### 🤖 Claude (2026-12-31 05:20)
+
+The page looks right at both sizes. Now the commit, my log entry and the session history.
+
+**Tool call — `mcp__ccd_turn__update_plan`**
+
+- **advance**: `true`
+
+<details><summary>Result</summary>
+
+```
+Plan updated: step 5 of 5 is in progress.
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio; git config user.email | grep -c noreply
+git add artifacts.html css/style.css && git commit -qm "Artifacts page: add six projects, remove reflections" && export H=$(git rev-parse --short HEAD); echo $H
+grep -n "Last updated" logs/artifact-1-portfolio.md logs/README.md
+cat > /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad/log.py <<'EOF'
+import os,re
+H=os.environ["H"]; p="logs/artifact-1-portfolio.md"
+s=open(p,encoding="utf8",newline="").read(); crlf="\r\n" in s; s=s.replace("\r\n","\n")
+def r(a,b):
+    global s
+    assert s.count(a)==1,(s.count(a),a); s=s.replace(a,b)
+r("\n## 4. Features\n",f'''
+### Phase 17: Eleven projects, no reflections (Dec 30)
+
+I asked Claude to expand the Artifacts page with Bird on the Bike, The Chronicle, The Gates at Harrowmere, underwater_explorer, 3 Minutes Till Midnight and Cat Cradle, and to take the reflections out: *"the only thing needed is the project name, link to the repo and its live, and a short detailed description of each artifact."*
+
+- **Added:** six cards (`{H}`), each with its repo link, live link and a description Claude wrote from the project's README, or from its code and in-game text where there is no README (Underwater Explorer, 3 Minutes Till Midnight). The page now has eleven.
+- **Changed:** The Portfolio's description says more about the site. The intro and page description no longer say "five", and the links line up at the bottom of each card.
+- **Removed:** the reflections, the "Artifact 1" to "Artifact 5" labels, and the assignment prefixes in the titles ("AI Inside It", "For Someone Else", "The Moonshot"), so a card is only name, description and links.
+- **Fixed:** two unclosed `<div>` tags at the end of the page.
+- **Analysis:** all 22 repo and live links returned 200, and the page fit without sideways scrolling at desktop and phone widths.
+
+## 4. Features
+''')
+r("\n## 5. Bug fixes\n",f'''| Six more project cards | Bird on the Bike, The Chronicle, The Gates at Harrowmere, Underwater Explorer, 3 Minutes Till Midnight and Cat Cradle, with repo and live links | Dec 30, `{H}` |
+
+## 5. Bug fixes
+''') if False else None
+i=s.index("\n## 5. Bug fixes"); s=s[:i].rstrip("\n")+f"\n| Six more project cards | Bird on the Bike, The Chronicle, The Gates at Harrowmere, Underwater Explorer, 3 Minutes Till Midnight and Cat Cradle, with repo and live links | Dec 30, `{H}` |\n"+s[i:]
+i=s.index("\n## 6. Removed"); s=s[:i].rstrip("\n")+f"\n| Unclosed tags on the Artifacts page | The grid and wrapper `<div>`s were never closed | Closed both | Dec 30, `{H}` |\n"+s[i:]
+i=s.index("\n## 7. Decisions"); s=s[:i].rstrip("\n")+f"\n- **All reflections, artifact numbers and assignment prefixes on the Artifacts page** (Dec 30, `{H}`). I only want the name, links and description there. The text is still in the git history.\n"+s[i:]
+i=s.index("\n## 8. Where"); s=s[:i].rstrip("\n")+"\n- **The Artifacts page shows all my projects, not only the five course artifacts (Dec 30).** Each card is just a name, a description and two links.\n"+s[i:]
+r("and `artifacts.html` with all five artifacts linked to repos and live sites.",f"and `artifacts.html` with all five artifacts linked to repos and live sites.\n\n**Waiting to go live:** the eleven-project Artifacts page (`{H}`) is committed on `artifact-logs`, not pushed or merged yet.")
+s,n=re.subn(r"- \*\*Artifact 5 reflection\.\*\*.*\n","",s); assert n==1
+s=s.rstrip("\n")+f"\n| 2026-12-30 | Phase 17: Artifacts page expanded to eleven projects, reflections removed (`{H}`) |\n"
+s,n=re.subn(r"(\*\*Last updated:?\*\*:? *)\S+",r"\g<1>2026-12-30",s,count=1); print("last-updated lines:",n)
+open(p,"w",encoding="utf8",newline="").write(s.replace("\n","\r\n") if crlf else s)
+EOF
+python -I -X utf8 /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad/log.py && git diff --stat && git diff logs | grep "^[+-]" | cut -c1-160
+```
+
+**Tool call — `Bash`**
+
+- **command**: `sed -n 1,60p "/c/Users/sncha/.claude/tools/history/update_history.py"; ls -t ~/.claude/projects/C--Users-sncha-Sudip-Portfolio/*.jsonl | head -3`
+
+<details><summary>Result</summary>
+
+```
+1
+74e7954
+logs/artifact-1-portfolio.md:23:**Last updated:** 2026-12-12 (noreply git email; personal info check of my public repos)
+logs/README.md:15:**Keeping them current.** Whenever one of the artifacts changes, its log is updated in the same session: a timeline entry, the feature/bug/removal tables, "Where it stands", the "Last updated" line, and a row in "Update history". The rule for Claude Code lives in my user-level `~/.claude/CLAUDE.md`, so it applies in every artifact's repo.
+last-updated lines: 1
+warning: in the working copy of 'logs/artifact-1-portfolio.md', LF will be replaced by CRLF the next time Git touches it
+ logs/artifact-1-portfolio.md | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+warning: in the working copy of 'logs/artifact-1-portfolio.md', LF will be replaced by CRLF the next time Git touches it
+--- a/logs/artifact-1-portfolio.md
++++ b/logs/artifact-1-portfolio.md
+-**Last updated:** 2026-12-12 (noreply git email; personal info check of my public repos)
++**Last updated:** 2026-12-30 (noreply git email; personal info check of my public repos)
++### Phase 17: Eleven projects, no reflections (Dec 30)
++
++I asked Claude to expand the Artifacts page with Bird on the Bike, The Chronicle, The Gates at Harrowmere, underwater_explorer, 3 Minutes Till Midnight and Cat
++
++- **Added:** six cards (`74e7954`), each with its repo link, live link and a description Claude wrote from the project's README, or from its code and in-game t
++- **Changed:** The Portfolio's description says more about the site. The intro and page description no longer say "five", and the links line up at the bottom o
++- **Removed:** the reflections, the "Artifact 1" to "Artifact 5" labels, and the assignment prefixes in the titles ("AI Inside It", "For Someone Else", "The Mo
++- **Fixed:** two unclosed `<div>` tags at the end of the page.
++- **Analysis:** all 22 repo and live links returned 200, and the page fit without sideways scrolling at desktop and phone widths.
++
++| Six more project cards | Bird on the Bike, The Chronicle, The Gates at Harrowmere, Underwater Explorer, 3 Minutes Till Midnight and Cat Cradle, with repo and
++| Unclosed tags on the Artifacts page | The grid and wrapper `<div>`s were never closed | Closed both | Dec 30, `74e7954` |
++- **All reflections, artifact numbers and assignment prefixes on the Artifacts page** (Dec 30, `74e7954`). I only want the name, links and description there. T
++- **The Artifacts page shows all my proj
+… [484 more characters cut]
+```
+
+</details>
+
+<details><summary>Result</summary>
+
+```
+"""Add (or refresh) one Claude Code session in a repo's HISTORY.md.
+
+usage: python -I update_history.py [--repo PATH] [--transcript FILE.jsonl] [--title TITLE] [--note TEXT]
+
+  --repo        repo to write HISTORY.md in (default: git top level of the current folder)
+  --transcript  session transcript (default: the newest .jsonl in ~/.claude/projects/<current folder>)
+  --title       session title (default: the title saved in the transcript)
+  --note        extra "Note:" line for the "How to pick this up again" section
+
+If HISTORY.md already has this session (same transcript id) its section is replaced, so running
+this again at the end of a session is safe. Sessions already in the file are kept even when their
+transcripts are no longer on this machine. The header (resume section, session table, where each
+session ended) is rebuilt from the sessions in the file.
+"""
+import argparse, glob, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tohistory as th  # noqa: E402
+
+sys.stdout.reconfigure(encoding="utf-8")
+SPLIT = re.compile(r"\n---\n\n(?=## Session: )")
+
+
+def git(repo, *a):
+    return subprocess.run(["git", "-C", repo, *a], capture_output=True, text=True, encoding="utf-8").stdout.strip()
+
+
+def newest_transcript(folder):
+    enc = re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(folder))
+    files = glob.glob(os.path.join(os.path.expanduser("~"), ".claude", "projects", enc, "*.jsonl"))
+    if not files:
+        sys.exit(f"no transcripts found for {folder} (looked for project folder {enc})")
+    return max(files, key=os.path.getmtime)
+
+
+def meta_from_md(md):
+    title = md.split("\n", 1)[0].replace("## Session: ", "").strip()
+    sid = (re.search(r"- Transcript id: `([^`]+)`", md) or [None, "?"])[1]
+    d = re.search(r"- Dates \(UTC\): (.+?) → (.+)", md)
+    t0, t1 = (d[1].strip(), d[2].strip()) if d else ("?", "?")
+    me = re.findall(r"### 🧑 Me \([^)]*\)\n\n(.*?)(?=\n### |\n\*\*Tool call|\n<details>|\Z)", md, re.S)
+    cl = re.findall(r"### 🤖 Claude \([^)]*\)\n\n(.*?)(?=\n### |\n\*\*Tool call|\n<details>|\Z)", md, re.S)
+    return {"title": title, "sid": sid, "t0": t0, "t1": t1, "turns": len(me),
+            "first": me[0].strip() if me else "", "last": cl[-1].strip() if cl else ""}
+
+
+def header(project, metas, repo, notes):
+    remote = re.sub(r"\.git$", "", git(repo, "remote", "get-url", "origin")) or "(no remote)"
+    branch = git(repo, "branch", "--show-current")
+    last = git(repo, "log", "-1", "--format=%h %s 
+… [1,057 more characters cut]
+```
+
+</details>
+
+**Tool call — `Bash`**
+
+- **command**:
+
+```
+cd /c/Users/sncha/Sudip-Portfolio
+sed -i '23s/(noreply git email; personal info check of my public repos)/(Artifacts page: eleven projects, no reflections)/; s/The Artifacts page shows all my projects, not only the five course artifacts/The Artifacts page covers more of my projects, not only the five course artifacts/' logs/artifact-1-portfolio.md
+git commit -qam "Artifact 1 log: Artifacts page expanded, reflections removed"
+python -I "C:/Users/sncha/.claude/tools/history/update_history.py" --repo "C:/Users/sncha/Sudip-Portfolio" --transcript "C:/Users/sncha/.claude/projects/C--Users-sncha-Sudip-Portfolio/5b95dd12-16ff-490f-8e84-f5e0b8510873.jsonl" --title "Expand the Artifacts page"
+sed -n 8,34p HISTORY.md | cut -c1-250; git diff --stat
+git diff HISTORY.md | grep "^+" > /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad/new.txt
+grep -n -o -i -E ".{0,40}([a-z0-9._%+-]+@[a-z0-9-]+\.[a-z.]{2,}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9-]{20,}|AKIA[A-Z0-9]{12,}|eyJ[A-Za-z0-9_-]{20,}|\b[0-9]{12}\b|sudipc).{0,30}" /c/Users/sncha/AppData/Local/Temp/claude/s/419648992108/scratchpad/new.txt | sort -u | head -30
+```
 
 ---
