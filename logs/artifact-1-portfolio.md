@@ -20,7 +20,7 @@ Gap: most of the early site (Oct 7 to Oct 9 and Oct 18) was built in a web chat 
 | `Sudip Chaudhary` with committer `GitHub` | I edited or uploaded files myself in GitHub's web editor. |
 | `sudip` (local git) | Committed from my own computer: the theme script on Oct 9, then Claude Code on Oct 25, Oct 31 and Nov 15. |
 
-**Last updated:** 2026-12-12 (noreply git email; personal info check of my public repos)
+**Last updated:** 2026-12-30 (Artifacts page: eleven projects, no reflections)
 
 ---
 
@@ -207,6 +207,16 @@ I switched my git email to GitHub's noreply address and asked that my public rep
 - **Fixed:** this repo's `HISTORY.md` still had an AWS policy ID, so I redacted it (`9e031b3`). The history script now catches policy IDs and my email name on its own.
 - **Analysis:** what's left is my Gmail as the author on past commits in every repo, the `C:\Users\sncha` paths in the `HISTORY.md` files, and the mailto links on `index.html` and `resume.html`. I kept those. The contact links are meant to be there, and rewriting commit history would break old links and clones. Genome's `CLAUDE.md` is fixed in its own PR (Artifact 4 log, Phase 15).
 
+### Phase 17: Eleven projects, no reflections (Dec 30)
+
+I asked Claude to expand the Artifacts page with Bird on the Bike, The Chronicle, The Gates at Harrowmere, underwater_explorer, 3 Minutes Till Midnight and Cat Cradle, and to take the reflections out: *"the only thing needed is the project name, link to the repo and its live, and a short detailed description of each artifact."*
+
+- **Added:** six cards (`74e7954`), each with its repo link, live link and a description Claude wrote from the project's README, or from its code and in-game text where there is no README (Underwater Explorer, 3 Minutes Till Midnight). The page now has eleven.
+- **Changed:** The Portfolio's description says more about the site. The intro and page description no longer say "five", and the links line up at the bottom of each card.
+- **Removed:** the reflections, the "Artifact 1" to "Artifact 5" labels, and the assignment prefixes in the titles ("AI Inside It", "For Someone Else", "The Moonshot"), so a card is only name, description and links.
+- **Fixed:** two unclosed `<div>` tags at the end of the page.
+- **Analysis:** all 22 repo and live links returned 200, and the page fit without sideways scrolling at desktop and phone widths.
+
 ## 4. Features
 
 | Feature | What it does | Added (date, commit) |
@@ -223,6 +233,7 @@ I switched my git email to GitHub's noreply address and asked that my public rep
 | Artifacts page | `artifacts.html` with five artifact cards, links and my reflections, plus an Artifacts nav pill | Oct 18, `284921c` to `e6a34f2` |
 | All five artifact cards filled | Repo and live links for Artifacts 1 to 5 | Oct 18 to Nov 15, `342cf05`, `dffc1ec`, `8701879`, `16bd35f` |
 | Project log | `ARTIFACT_LOG.md`, then `PORTFOLIO_LOG.md`, then `logs/artifact-1-portfolio.md` | Oct 18 `e6a34f2`; Oct 31 `d463bee`; Dec 6 (uncommitted) |
+| Six more project cards | Bird on the Bike, The Chronicle, The Gates at Harrowmere, Underwater Explorer, 3 Minutes Till Midnight and Cat Cradle, with repo and live links | Dec 30, `74e7954` |
 
 ## 5. Bug fixes
 
@@ -234,6 +245,7 @@ I switched my git email to GitHub's noreply address and asked that my public rep
 | Reflection formatting on the Artifacts page | Formatting of my first hand-written reflections (diff only; no stated reason) | Reformatted the reflection paragraphs | Oct 18, `a3a0833` |
 | Artifact 4 push rejected | Local branch was behind GitHub (PR #1 merge and my reflection edit) | Rebased onto `origin/main` and pushed without overwriting | Oct 31, `8701879` |
 | AI attribution lines on the GameTime commit and PR | Claude's default commit and PR footers, against my sole-authorship rule | Rewrote the commit under my name and removed the footer before the portfolio PR | Nov 15, before `16bd35f` |
+| Unclosed tags on the Artifacts page | The grid and wrapper `<div>`s were never closed | Closed both | Dec 30, `74e7954` |
 
 ## 6. Removed and abandoned
 
@@ -249,6 +261,7 @@ I switched my git email to GitHub's noreply address and asked that my public rep
 - **"Artifact 01" numbering** (Oct 18, `50c26a9`). Changed to "Artifact 1".
 - **Scratch files copied into the repo folder** (Nov 15): a `gametime/` working copy and `npm-ci.log`, never committed, deleted on my go-ahead.
 - **The "My pull request" link on the GameTime card** (Nov 29, `be26ca4`). Dropped once the PR was merged.
+- **All reflections, artifact numbers and assignment prefixes on the Artifacts page** (Dec 30, `74e7954`). I only want the name, links and description there. The text is still in the git history.
 
 ## 7. Decisions
 
@@ -268,6 +281,7 @@ I switched my git email to GitHub's noreply address and asked that my public rep
 - **One log per artifact** (Dec 6). This file covers the portfolio and the Artifacts page; each artifact's own build history lives in its own log in `logs/`.
 
 - **Keep a full session history in each repo (Dec 12).** I'm losing access to this Claude account, so each project carries its own `HISTORY.md` that a new account can read to pick up where I left off. Secrets and personal details are redacted because these repos are on GitHub.
+- **The Artifacts page covers more of my projects, not only the five course artifacts (Dec 30).** Each card is just a name, a description and two links.
 
 ## 8. Where it stands / next
 
@@ -275,12 +289,13 @@ I switched my git email to GitHub's noreply address and asked that my public rep
 
 **Live now:** the home page (hero with photo, About, skill cards, six experience entries, five projects, Research, Currently learning, Contact), the light/dark toggle, the budgie in the header, `resume.html`, and `artifacts.html` with all five artifacts linked to repos and live sites.
 
+**Waiting to go live:** the eleven-project Artifacts page (`74e7954`) is committed on `artifact-logs`, not pushed or merged yet.
+
 **Logs:** on 2026-12-06 the per-artifact logs were split out. `PORTFOLIO_LOG.md` became this file, and Artifacts 2 to 5 each got their own file in `logs/`. The plan is that whenever an artifact is updated, its log is updated too. The `artifact-logs` branch was not yet committed or merged when this was written.
 
 **Still to do:**
 
 - **Pull `be26ca4` locally.** My local `main` is one commit behind `origin/main` (the Nov 29 web-editor change).
-- **Artifact 5 reflection.** The GameTime card's reflection is the draft written from the Nov 15 session; I may rewrite it in my own words.
 - **Stale README.** `README.md` still describes the Oct 7 placeholder workflow (`data-placeholder`, `assets/resume.pdf`), which no longer applies.
 - **Leftover patch script.** `update_portfolio.py` is still in the repo. It could be removed now that its changes are applied.
 - **Theme toggle on `resume.html`.** The resume page doesn't load `theme.js`, so it ignores the toggle.
@@ -300,3 +315,4 @@ I switched my git email to GitHub's noreply address and asked that my public rep
 | 2026-12-12 | Phase 15: history merged into `main` (PR #5) and Harrowmere's PR #3 |
 | 2026-12-12 | Phase 15: deleted the local `artifact-4-genome` branch; history files for Hex research (PR #18) and The-Chronicle (PR #6) |
 | 2026-12-12 | Phase 16: noreply git email, AWS policy ID redacted from `HISTORY.md` |
+| 2026-12-30 | Phase 17: Artifacts page expanded to eleven projects, reflections removed (`74e7954`) |
