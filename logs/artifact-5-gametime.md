@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-30 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; #52 is next; IVS not rechecked)
+**Last updated:** 2026-12-30 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; IVS not rechecked)
 
 ---
 
@@ -373,6 +373,11 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
 - **Analysis (what's next):** #52, signed-out prompts, was waiting on #202 and is free now. Today every signed-out tap opens the full sign-up page, and the ticket wants a short sheet that brings you back and finishes the action. IVS not rechecked: my AWS sign-in has expired.
 - *"Push the migration / Push only 20261230000100 to production, then confirm signed-out calls are refused"*
   - **Fixed (production):** pushed `20261230000100`, the only migration waiting. A signed-out call to `can_stream` now gets "permission denied" (it answered before). Production's grants refuse signed-in users too and still allow the service role, and the rule for creating a stream uses the private check. I didn't create a real stream in production to try it.
+- *"Build the signed-out prompts and open a PR for Reece"*
+  - **Added:** [#228](https://github.com/rresnik2/gametime/pull/228) (closes #52, `73f374a`, waiting on Reece): tapping chat, follow, heart, report, block, raid or omen while signed out opens a short sign-up sheet. After signing up or logging in, the feed goes back to the same stream and finishes the action. "Not now" or leaving the sign-up pages forgets it.
+  - **Fixed (in the same PR):** a feed that loaded just before a follow was saved no longer turns "Following" back into "Follow".
+  - **Analysis (checked):** 334 of 336 app tests pass on my PC; the other two only fail on Windows. I tried every action except omen and block in the web build against a stand-in API. Not tried on a phone or against real Supabase.
+  - **Analysis (found, not fixed):** on the web, opening a page from the feed and going back puts you at the first stream. The cause is already on `main`.
 
 ## 4. Features
 
@@ -425,6 +430,7 @@ Mine first, then Reece's main features for context.
 | Streaming runbooks and scripts | IAM user and secrets, EventBridge webhook, replay loop, cost check | Dec 10, [#180](https://github.com/rresnik2/gametime/pull/180), [#177](https://github.com/rresnik2/gametime/pull/177), [#183](https://github.com/rresnik2/gametime/pull/183) (open) |
 | StreamPlayer, feed data, age gate, onboarding (Reece) | HLS playback on iOS/Android/web; ranked feed RPCs; 13+ age gate; device favorites | Dec 6, `34703a3`, `192d591`, `3fdabfc`, `18dbbc8` ([#149](https://github.com/rresnik2/gametime/pull/149), [#151](https://github.com/rresnik2/gametime/pull/151)–[#153](https://github.com/rresnik2/gametime/pull/153)) |
 | End-of-stream summary (Reece's #42, merged Dec 24) | Stream numbers after ending, Go live again, Done | Dec 21, `daeaa1f` ([#217](https://github.com/rresnik2/gametime/pull/217), stacked on #193) |
+| Sign-up sheet for signed-out taps (Reece's #52, in review) | Says what you tapped, then brings you back to the stream and finishes it | Dec 30, `73f374a` ([#228](https://github.com/rresnik2/gametime/pull/228)) |
 
 ## 5. Bug fixes
 
@@ -491,7 +497,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Update (Dec 30):** everything I had in review is merged except [#196](https://github.com/rresnik2/gametime/pull/196) (this history, waiting on Reece) and [#146](https://github.com/rresnik2/gametime/pull/146) (online duo, a draft that now conflicts). The 16+ leak is closed: `20261230000100` is on the hosted project. Next to build: #52, signed-out prompts. Then a real run of hearts, raids, omens, chat filters, report and block on a phone, and the check on a real iPhone. Small follow-up: `stop-streams` refuses more than 20 channels in one request, so its callers need batches. Still waiting on others: IVS (sign in to AWS again and recheck), which holds up #59 to #62, #67, #71 and #79; and Biosphere's Vercel project (#130), which its "Play it" link and cover need. The updates below are older.
+**Update (Dec 30):** everything I had in review is merged except [#196](https://github.com/rresnik2/gametime/pull/196) (this history, waiting on Reece) and [#146](https://github.com/rresnik2/gametime/pull/146) (online duo, a draft that now conflicts). The 16+ leak is closed: `20261230000100` is on the hosted project. #52, the sign-up sheet, is waiting on Reece as [#228](https://github.com/rresnik2/gametime/pull/228). Next: a real run of hearts, raids, omens, chat filters, report and block on a phone, and the check on a real iPhone. Small follow-ups: on the web, going back to the feed should keep your stream; and `stop-streams` refuses more than 20 channels in one request, so its callers need batches. Still waiting on others: IVS (sign in to AWS again and recheck), which holds up #59 to #62, #67, #71 and #79; and Biosphere's Vercel project (#130), which its "Play it" link and cover need. The updates below are older.
 
 **Update (Dec 23):** nine of my PRs are on `main` through [#218](https://github.com/rresnik2/gametime/pull/218), plus #145 and #216. Waiting on Reece: [#202](https://github.com/rresnik2/gametime/pull/202) (his change request is still standing), then [#203](https://github.com/rresnik2/gametime/pull/203) once its base is switched to `main`; [#211](https://github.com/rresnik2/gametime/pull/211), then [#215](https://github.com/rresnik2/gametime/pull/215) (approved, but it conflicts now and goes after #211 because of migration order); [#217](https://github.com/rresnik2/gametime/pull/217); and [#196](https://github.com/rresnik2/gametime/pull/196). Once #202 is in: [#222](https://github.com/rresnik2/gametime/pull/222), reactions (#44), with its base switched to `main`. After it, [#223](https://github.com/rresnik2/gametime/pull/223), the Raid button and sheet (#106), the same way. Then [#225](https://github.com/rresnik2/gametime/pull/225), the Omen button and sheet (#127), the same way. [#224](https://github.com/rresnik2/gametime/pull/224), the game repeating its round, is on `main` and can go in any time. Next once #202 is in: #52 signed-out prompts. Once #211 is in: [#219](https://github.com/rresnik2/gametime/pull/219), the Discover tab (#46), with its base switched to `main`. Then [#220](https://github.com/rresnik2/gametime/pull/220), the game page (#47), which its tiles open; it and #202 both change the feed, so whichever goes second needs a conflict fix. Also with Reece: [#221](https://github.com/rresnik2/gametime/pull/221), which makes links straight to a profile or game page work on the web; check it on the live site after the deploy. Small follow-ups Reece named: #145's raids switch can undo itself on a reconnect and a missed "ended" message, and #215's stop requests need batches of 20. Report and Block still need a check on a real iPhone.
 
@@ -568,3 +574,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-24 | Phase 20: review requested on #224; #225, the Omen button and sheet (#127) |
 | 2026-12-30 | Phase 21: Reece merged twelve of my PRs; I merged his #226 and #227; checked the live site; #52 is next |
 | 2026-12-30 | Phase 21: pushed migration `20261230000100` to production and confirmed the 16+ leak is closed |
+| 2026-12-30 | Phase 21: #228, the sign-up sheet for signed-out taps (#52) |
