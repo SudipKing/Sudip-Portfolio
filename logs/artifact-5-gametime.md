@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2027-01-01 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236, with the desktop layout on top as #237; IVS not rechecked)
+**Last updated:** 2027-01-01 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236, with the desktop layout on top as #237; the two web chat fixes are in review on their own as #238; IVS not rechecked)
 
 ---
 
@@ -427,6 +427,10 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Analysis:** I tested #237 with two signed-in test accounts on a throwaway local Supabase, with the real Raid function and Ringward's own host code. Chat, the chat filter, hearts, Raid and the stream ending all worked between the two viewers, and the heart count matched the database.
   - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `d0fa78b`):** on the web, Enter added a new line instead of sending the chat message. `main` has it too. Enter now sends and Shift+Enter starts a new line.
   - **Not checked:** Omen, the hosted backend, Safari, Firefox and a real tablet.
+- *"Fix chat on main"* (Jan 1, 2027)
+  - **Changed:** the two web chat fixes now have their own small PR straight onto `main`, [#238](https://github.com/rresnik2/gametime/pull/238) (`e51d7d8`, `6791de4`), so Reece can merge them before the feed work. I merged that branch into [#237](https://github.com/rresnik2/gametime/pull/237) (`da799cd`) so the two don't conflict. [#233](https://github.com/rresnik2/gametime/pull/233) will conflict with it in two places in the chat file.
+  - **Analysis:** in Chrome, `main` opens desktop chat at 336 of 656 px and Enter sends nothing; with the fix it opens at the end and Enter sends.
+  - **Analysis:** I found a third chat bug on `main` and didn't fix it: at phone width on the web, the chat sheet shows only the first 10 messages and can't scroll, because it is a list inside the feed's list. The native code has the same rule, but I haven't tried a phone.
 
 ## 4. Features
 
@@ -522,8 +526,8 @@ Mine first, then Reece's main features for context.
 | OBS reconnecting before the old broadcast's end left a broadcast running, and billed, with no stream | The early start was ignored, and nothing looked at it again | When the old stream ends, a newer broadcast still running is stopped | Dec 31, `c2fd13d` ([#235](https://github.com/rresnik2/gametime/pull/235)) |
 | On a wide window a portrait stream was cropped by up to 65% | The video always filled its card, and the card was as wide as the window | A 9:16 card from 768 px, showing the whole video | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
 | On the web the feed stopped partway to the "You've seen everyone live" card | `flex: 1` overrode the card's height, so it was only as tall as its text | A minimum height of one screen | Dec 31, `bcd13a8` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
-| On the web chat opened partway through its messages and didn't follow new ones | React Native's `scrollToEnd` misjudged the end, and the list growing counted as the viewer scrolling up | Scroll to the element's real end; only moving up stops following | Dec 31, `e56f33d` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
-| On the web, Enter didn't send a chat message | react-native-web ignores the `submitBehavior` setting | Enter is handled directly on the web; Shift+Enter starts a new line | Jan 1, 2027, `d0fa78b` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
+| On the web chat opened partway through its messages and didn't follow new ones | React Native's `scrollToEnd` misjudged the end, and the list growing counted as the viewer scrolling up | Scroll to the element's real end; only moving up stops following | Dec 31, `e56f33d` ([#237](https://github.com/rresnik2/gametime/pull/237), [#238](https://github.com/rresnik2/gametime/pull/238)) |
+| On the web, Enter didn't send a chat message | react-native-web ignores the `submitBehavior` setting | Enter is handled directly on the web; Shift+Enter starts a new line | Jan 1, 2027, `d0fa78b` ([#237](https://github.com/rresnik2/gametime/pull/237), [#238](https://github.com/rresnik2/gametime/pull/238)) |
 
 ## 6. Removed and abandoned
 
@@ -566,6 +570,8 @@ Mine first, then Reece's main features for context.
 - **Stop a reconnect instead of keeping the stream going (Dec 31, decision 028 amendment, proposed).** A reconnect is already cut off when the events arrive in order, so the result no longer depends on which comes first. A grace period for short drops can come after the live IVS test. Reece confirms on [#235](https://github.com/rresnik2/gametime/pull/235).
 
 ## 8. Where it stands / next
+
+**Update (Jan 1, 2027):** [#238](https://github.com/rresnik2/gametime/pull/238) has just the two web chat fixes, straight onto `main`, so it can merge first. Still to fix: the phone-width chat sheet, which shows only the first 10 messages.
 
 **Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last review gap fixed and waits on Reece. The OBS reconnect fix is [#235](https://github.com/rresnik2/gametime/pull/235): merge [#231](https://github.com/rresnik2/gametime/pull/231) first, switch #235's base to `main`, merge it, then push all four migrations. The web and tablet feed (#17) is [#236](https://github.com/rresnik2/gametime/pull/236), with two small conflicts noted in the PR. The desktop layout is [#237](https://github.com/rresnik2/gametime/pull/237) on top of it; it conflicts with #233, so merge #236, #233, #228 and #230 first and I'll bring #237 up to date. The rest of the Dec 30 update still holds.
 
@@ -656,3 +662,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-31 | Phase 21: #237, the desktop feed layout (X1) and the end card fix |
 | 2026-12-31 | Phase 21: M and C keys, collapsible chat and the chat scroll fix added to #237 |
 | 2027-01-01 | Phase 21: #237 tested signed in on local Supabase, and the Enter fix |
+| 2027-01-01 | Phase 21: the two web chat fixes moved to their own PR, #238; phone-width chat sheet bug found |
