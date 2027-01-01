@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236, with the desktop layout on top as #237; IVS not rechecked)
+**Last updated:** 2027-01-01 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236, with the desktop layout on top as #237; IVS not rechecked)
 
 ---
 
@@ -423,6 +423,10 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Added ([#237](https://github.com/rresnik2/gametime/pull/237), `3434836`):** M turns sound on and off, C goes to the chat box, and docked chat collapses to give the stream the whole column. A half-typed message is kept.
   - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `e56f33d`):** on the web, chat opened partway through its messages and didn't follow new ones. `main` has it too.
   - **Analysis (checked):** in Chrome with a stand-in server and session. 356 of 358 app tests pass (the other two only fail on Windows). One open question for Reece: single-letter shortcuts need an off switch to meet WCAG 2.1.4.
+- *"Test on local Supabase"* (Jan 1, 2027)
+  - **Analysis:** I tested #237 with two signed-in test accounts on a throwaway local Supabase, with the real Raid function and Ringward's own host code. Chat, the chat filter, hearts, Raid and the stream ending all worked between the two viewers, and the heart count matched the database.
+  - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `d0fa78b`):** on the web, Enter added a new line instead of sending the chat message. `main` has it too. Enter now sends and Shift+Enter starts a new line.
+  - **Not checked:** Omen, the hosted backend, Safari, Firefox and a real tablet.
 
 ## 4. Features
 
@@ -519,6 +523,7 @@ Mine first, then Reece's main features for context.
 | On a wide window a portrait stream was cropped by up to 65% | The video always filled its card, and the card was as wide as the window | A 9:16 card from 768 px, showing the whole video | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
 | On the web the feed stopped partway to the "You've seen everyone live" card | `flex: 1` overrode the card's height, so it was only as tall as its text | A minimum height of one screen | Dec 31, `bcd13a8` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
 | On the web chat opened partway through its messages and didn't follow new ones | React Native's `scrollToEnd` misjudged the end, and the list growing counted as the viewer scrolling up | Scroll to the element's real end; only moving up stops following | Dec 31, `e56f33d` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
+| On the web, Enter didn't send a chat message | react-native-web ignores the `submitBehavior` setting | Enter is handled directly on the web; Shift+Enter starts a new line | Jan 1, 2027, `d0fa78b` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
 
 ## 6. Removed and abandoned
 
@@ -650,3 +655,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-31 | Phase 21: #236, the web and tablet feed (#17) |
 | 2026-12-31 | Phase 21: #237, the desktop feed layout (X1) and the end card fix |
 | 2026-12-31 | Phase 21: M and C keys, collapsible chat and the chat scroll fix added to #237 |
+| 2027-01-01 | Phase 21: #237 tested signed in on local Supabase, and the Enter fix |
