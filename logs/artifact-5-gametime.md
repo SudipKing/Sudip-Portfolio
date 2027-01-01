@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236; IVS not rechecked)
+**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236, with the desktop layout on top as #237; IVS not rechecked)
 
 ---
 
@@ -414,6 +414,11 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Fixed (in the same PR):** with chat open over the stream, an arrow key could still move the feed.
   - **Analysis (checked):** six window sizes in Chrome, with the wheel, keys, focus, open sheets and chat. 336 of 338 app tests pass (the other two only fail on Windows). Not tried in Safari or Firefox, on a real trackpad or on a tablet.
   - **Not done:** the hi-fi's row of buttons under the video, chat under the video on tablets, and "Full screen" (#93).
+- *"Finish the X1 design"* (Dec 31)
+  - **Added ([#237](https://github.com/rresnik2/gametime/pull/237), `0e75fee`, on top of #236, waiting on Reece):** on desktop the streamer, title and buttons sit in a row under the video instead of over it, with ▲ ▼ buttons to change streams and a "Click for sound" button on the video. It starts at about 1140 px, because the feed's column is too narrow for the row below that.
+  - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `bcd13a8`):** on the web the "You've seen everyone live" card was only as tall as its text, so the feed stopped partway to it. I found it while trying the ▼ button; `main` has it too.
+  - **Analysis (checked):** eight window sizes in Chrome. 348 of 350 app tests pass (the other two only fail on Windows). Not tried signed in, in Safari or Firefox, or on a tablet.
+  - **Not done:** the M and C keys, collapsing chat, and chat under the video on tablets.
 
 ## 4. Features
 
@@ -471,6 +476,7 @@ Mine first, then Reece's main features for context.
 | Accessibility pass (Reece's #74, in review) | Readable contrast, web screen reader and keyboard support, bigger touch targets, reduced motion | Dec 30, `9c64adc` ([#233](https://github.com/rresnik2/gametime/pull/233)) |
 | "Blocked · Undo" (part of Reece's #49, in review) | A message with Undo after every block; Undo goes back to the stream | Dec 31, `0f2c419` ([#234](https://github.com/rresnik2/gametime/pull/234)) |
 | Web and tablet feed (Reece's #17, in review) | Whole portrait streams in a 9:16 frame; arrow keys and the wheel change streams on the web | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
+| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; sound button on the video | Dec 31, `0e75fee` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
 
 ## 5. Bug fixes
 
@@ -507,6 +513,7 @@ Mine first, then Reece's main features for context.
 | Signing in from a chat message's report menu lost your stream | The menu didn't pass on which stream the chat was in | The feed passes it, and comes back to it | Dec 31, `c5458bd` ([#228](https://github.com/rresnik2/gametime/pull/228)) |
 | OBS reconnecting before the old broadcast's end left a broadcast running, and billed, with no stream | The early start was ignored, and nothing looked at it again | When the old stream ends, a newer broadcast still running is stopped | Dec 31, `c2fd13d` ([#235](https://github.com/rresnik2/gametime/pull/235)) |
 | On a wide window a portrait stream was cropped by up to 65% | The video always filled its card, and the card was as wide as the window | A 9:16 card from 768 px, showing the whole video | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
+| On the web the feed stopped partway to the "You've seen everyone live" card | `flex: 1` overrode the card's height, so it was only as tall as its text | A minimum height of one screen | Dec 31, `bcd13a8` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
 
 ## 6. Removed and abandoned
 
@@ -550,7 +557,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last review gap fixed and waits on Reece. The OBS reconnect fix is [#235](https://github.com/rresnik2/gametime/pull/235): merge [#231](https://github.com/rresnik2/gametime/pull/231) first, switch #235's base to `main`, merge it, then push all four migrations. The web and tablet feed (#17) is [#236](https://github.com/rresnik2/gametime/pull/236), with two small conflicts noted in the PR. The rest of the Dec 30 update still holds.
+**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last review gap fixed and waits on Reece. The OBS reconnect fix is [#235](https://github.com/rresnik2/gametime/pull/235): merge [#231](https://github.com/rresnik2/gametime/pull/231) first, switch #235's base to `main`, merge it, then push all four migrations. The web and tablet feed (#17) is [#236](https://github.com/rresnik2/gametime/pull/236), with two small conflicts noted in the PR. The desktop layout is [#237](https://github.com/rresnik2/gametime/pull/237) on top of it; it conflicts with #233, so merge #236, #233, #228 and #230 first and I'll bring #237 up to date. The rest of the Dec 30 update still holds.
 
 **Update (Dec 30):** everything I had in review is merged except [#196](https://github.com/rresnik2/gametime/pull/196) (this history, waiting on Reece) and [#146](https://github.com/rresnik2/gametime/pull/146) (online duo, a draft that now conflicts). The 16+ leak is closed: `20261230000100` is on the hosted project. #52, the sign-up sheet, is waiting on Reece as [#228](https://github.com/rresnik2/gametime/pull/228). Also waiting on Reece: [#229](https://github.com/rresnik2/gametime/pull/229) (#72, the browser test), [#231](https://github.com/rresnik2/gametime/pull/231) (three database fixes) and [#232](https://github.com/rresnik2/gametime/pull/232) (five app fixes). After #231 merges, push its three migrations. Next: a real run of hearts, raids, omens, chat filters, report and block on a phone, and the check on a real iPhone. The web feed losing your place when you go back is fixed in [#230](https://github.com/rresnik2/gametime/pull/230), also waiting on Reece. The accessibility pass (#74) is [#233](https://github.com/rresnik2/gametime/pull/233); its phone checks with VoiceOver and TalkBack are left. The "Blocked · Undo" message is waiting on Reece too, as [#234](https://github.com/rresnik2/gametime/pull/234). Still waiting on others: IVS (sign in to AWS again and recheck), which holds up #59 to #62, #67, #71 and #79; and Biosphere's Vercel project (#130), which its "Play it" link and cover need. The updates below are older.
 
@@ -636,3 +643,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-31 | Phase 21: #234, the "Blocked · Undo" message (#49) |
 | 2026-12-31 | Phase 21: #228's last review gap fixed; #235, the OBS reconnect fix |
 | 2026-12-31 | Phase 21: #236, the web and tablet feed (#17) |
+| 2026-12-31 | Phase 21: #237, the desktop feed layout (X1) and the end card fix |
