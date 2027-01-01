@@ -419,6 +419,10 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `bcd13a8`):** on the web the "You've seen everyone live" card was only as tall as its text, so the feed stopped partway to it. I found it while trying the ▼ button; `main` has it too.
   - **Analysis (checked):** eight window sizes in Chrome. 348 of 350 app tests pass (the other two only fail on Windows). Not tried signed in, in Safari or Firefox, or on a tablet.
   - **Not done:** the M and C keys, collapsing chat, and chat under the video on tablets.
+- *"Add the X1 extras"* (Dec 31)
+  - **Added ([#237](https://github.com/rresnik2/gametime/pull/237), `3434836`):** M turns sound on and off, C goes to the chat box, and docked chat collapses to give the stream the whole column. A half-typed message is kept.
+  - **Fixed ([#237](https://github.com/rresnik2/gametime/pull/237), `e56f33d`):** on the web, chat opened partway through its messages and didn't follow new ones. `main` has it too.
+  - **Analysis (checked):** in Chrome with a stand-in server and session. 356 of 358 app tests pass (the other two only fail on Windows). One open question for Reece: single-letter shortcuts need an off switch to meet WCAG 2.1.4.
 
 ## 4. Features
 
@@ -476,7 +480,7 @@ Mine first, then Reece's main features for context.
 | Accessibility pass (Reece's #74, in review) | Readable contrast, web screen reader and keyboard support, bigger touch targets, reduced motion | Dec 30, `9c64adc` ([#233](https://github.com/rresnik2/gametime/pull/233)) |
 | "Blocked · Undo" (part of Reece's #49, in review) | A message with Undo after every block; Undo goes back to the stream | Dec 31, `0f2c419` ([#234](https://github.com/rresnik2/gametime/pull/234)) |
 | Web and tablet feed (Reece's #17, in review) | Whole portrait streams in a 9:16 frame; arrow keys and the wheel change streams on the web | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
-| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; sound button on the video | Dec 31, `0e75fee` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
+| Desktop feed layout (hi-fi X1, in review) | Details and buttons in a row under the video; ▲ ▼ buttons; sound button on the video; M and C keys; collapsible chat | Dec 31, `0e75fee`, `3434836` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
 
 ## 5. Bug fixes
 
@@ -514,6 +518,7 @@ Mine first, then Reece's main features for context.
 | OBS reconnecting before the old broadcast's end left a broadcast running, and billed, with no stream | The early start was ignored, and nothing looked at it again | When the old stream ends, a newer broadcast still running is stopped | Dec 31, `c2fd13d` ([#235](https://github.com/rresnik2/gametime/pull/235)) |
 | On a wide window a portrait stream was cropped by up to 65% | The video always filled its card, and the card was as wide as the window | A 9:16 card from 768 px, showing the whole video | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
 | On the web the feed stopped partway to the "You've seen everyone live" card | `flex: 1` overrode the card's height, so it was only as tall as its text | A minimum height of one screen | Dec 31, `bcd13a8` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
+| On the web chat opened partway through its messages and didn't follow new ones | React Native's `scrollToEnd` misjudged the end, and the list growing counted as the viewer scrolling up | Scroll to the element's real end; only moving up stops following | Dec 31, `e56f33d` ([#237](https://github.com/rresnik2/gametime/pull/237)) |
 
 ## 6. Removed and abandoned
 
@@ -644,3 +649,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-31 | Phase 21: #228's last review gap fixed; #235, the OBS reconnect fix |
 | 2026-12-31 | Phase 21: #236, the web and tablet feed (#17) |
 | 2026-12-31 | Phase 21: #237, the desktop feed layout (X1) and the end card fix |
+| 2026-12-31 | Phase 21: M and C keys, collapsible chat and the chat scroll fix added to #237 |
