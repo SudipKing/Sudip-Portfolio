@@ -11,7 +11,7 @@ GameTime is a vertical, swipe-to-discover feed of live gaming streams: one Expo 
 
 Gaps: I have no transcript for the session that opened [#116](https://github.com/rresnik2/gametime/pull/116) and [#117](https://github.com/rresnik2/gametime/pull/117) on Nov 26, so that part comes from the PR descriptions only. I don't have Reece's own prompts or sessions, so his work is described from his commits, PRs and decision records. I have no source saying whether the Dec 4 gate demo took place or how it went. GitHub dates are UTC; I converted them to Pacific time, so a few PRs show a day later on GitHub than here.
 
-**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; IVS not rechecked)
+**Last updated:** 2026-12-31 (Reece merged twelve of my PRs, #202 to #225; I merged his #226 and #227; the 16+ leak is closed in production; the sign-up sheet for #52 is in review as #228; the web feed's going-back fix is in review as #230; the browser test #229, the bug fixes #231 and #232 the accessibility pass #233 and the "Blocked · Undo" message #234 are in review; the OBS reconnect fix is in review as #235; the web and tablet feed for #17 is in review as #236; IVS not rechecked)
 
 ---
 
@@ -407,6 +407,13 @@ By the end of the day: nine PRs from today (#204–#208, plus the fixes on #143,
   - **Fixed (the OBS gap, [#235](https://github.com/rresnik2/gametime/pull/235), `c2fd13d`, stacked on #231, waiting on Reece):** if OBS reconnected before the old broadcast's end event arrived, the new broadcast ran on and cost money with no stream attached. The database now keeps each leftover broadcast's start and end times, and the webhook stops one that's still running when the old stream ends. A new Go Live is never cut off.
   - **Analysis (the decision):** in the usual order of events, a reconnect was already stopped, so I made the other order do the same (decision 028, amendment proposed). Keeping the stream going through a short drop would be nicer for streamers, but it needs a grace period, and that waits on the live IVS test. Reece confirms.
   - **Analysis (checked):** 336 of 338 app tests pass on my PC (the other two only fail on Windows). All 360 database tests pass on local Supabase, and the new ones fail without the migration. Not tried against real IVS or on a phone.
+- *"look at the other open issues and start on one"* (Dec 31)
+  - **Analysis (picking the issue):** I took #17, the web and tablet feed, one of Reece's tickets. My own #65 only has the tuning left, and that waits for the playtest. Most of the others need phones, other people or Phase 3 finished.
+  - **Analysis (what was wrong):** I measured `main` in Chrome with test clips. A portrait stream lost 36% of its picture in a 1280 px window and 55% at 1920 px, and the mouse wheel and arrow keys couldn't change streams at all.
+  - **Added ([#236](https://github.com/rresnik2/gametime/pull/236), `91a9ced`, closes #17, waiting on Reece):** on wide screens a portrait stream sits whole in a centered 9:16 frame, and on the web one arrow key or wheel flick moves one stream. Phones look the same as before.
+  - **Fixed (in the same PR):** with chat open over the stream, an arrow key could still move the feed.
+  - **Analysis (checked):** six window sizes in Chrome, with the wheel, keys, focus, open sheets and chat. 336 of 338 app tests pass (the other two only fail on Windows). Not tried in Safari or Firefox, on a real trackpad or on a tablet.
+  - **Not done:** the hi-fi's row of buttons under the video, chat under the video on tablets, and "Full screen" (#93).
 
 ## 4. Features
 
@@ -463,6 +470,7 @@ Mine first, then Reece's main features for context.
 | Web smoke test (Reece's #72, in review) | A real browser checks onboarding, the feed, sign-up and chat on every PR | Dec 30 ([#229](https://github.com/rresnik2/gametime/pull/229)) |
 | Accessibility pass (Reece's #74, in review) | Readable contrast, web screen reader and keyboard support, bigger touch targets, reduced motion | Dec 30, `9c64adc` ([#233](https://github.com/rresnik2/gametime/pull/233)) |
 | "Blocked · Undo" (part of Reece's #49, in review) | A message with Undo after every block; Undo goes back to the stream | Dec 31, `0f2c419` ([#234](https://github.com/rresnik2/gametime/pull/234)) |
+| Web and tablet feed (Reece's #17, in review) | Whole portrait streams in a 9:16 frame; arrow keys and the wheel change streams on the web | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
 
 ## 5. Bug fixes
 
@@ -498,6 +506,7 @@ Mine first, then Reece's main features for context.
 | Opening `/onboarding` directly on the web squashed it into a thin column | The prebuilt page kept a width measured as 0 | CSS sets the width | Dec 30, `112de2d` ([#233](https://github.com/rresnik2/gametime/pull/233)) |
 | Signing in from a chat message's report menu lost your stream | The menu didn't pass on which stream the chat was in | The feed passes it, and comes back to it | Dec 31, `c5458bd` ([#228](https://github.com/rresnik2/gametime/pull/228)) |
 | OBS reconnecting before the old broadcast's end left a broadcast running, and billed, with no stream | The early start was ignored, and nothing looked at it again | When the old stream ends, a newer broadcast still running is stopped | Dec 31, `c2fd13d` ([#235](https://github.com/rresnik2/gametime/pull/235)) |
+| On a wide window a portrait stream was cropped by up to 65% | The video always filled its card, and the card was as wide as the window | A 9:16 card from 768 px, showing the whole video | Dec 31, `91a9ced` ([#236](https://github.com/rresnik2/gametime/pull/236)) |
 
 ## 6. Removed and abandoned
 
@@ -541,7 +550,7 @@ Mine first, then Reece's main features for context.
 
 ## 8. Where it stands / next
 
-**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last review gap fixed and waits on Reece. The OBS reconnect fix is [#235](https://github.com/rresnik2/gametime/pull/235): merge [#231](https://github.com/rresnik2/gametime/pull/231) first, switch #235's base to `main`, merge it, then push all four migrations. The rest of the Dec 30 update still holds.
+**Update (Dec 31):** the sign-up sheet ([#228](https://github.com/rresnik2/gametime/pull/228)) has its last review gap fixed and waits on Reece. The OBS reconnect fix is [#235](https://github.com/rresnik2/gametime/pull/235): merge [#231](https://github.com/rresnik2/gametime/pull/231) first, switch #235's base to `main`, merge it, then push all four migrations. The web and tablet feed (#17) is [#236](https://github.com/rresnik2/gametime/pull/236), with two small conflicts noted in the PR. The rest of the Dec 30 update still holds.
 
 **Update (Dec 30):** everything I had in review is merged except [#196](https://github.com/rresnik2/gametime/pull/196) (this history, waiting on Reece) and [#146](https://github.com/rresnik2/gametime/pull/146) (online duo, a draft that now conflicts). The 16+ leak is closed: `20261230000100` is on the hosted project. #52, the sign-up sheet, is waiting on Reece as [#228](https://github.com/rresnik2/gametime/pull/228). Also waiting on Reece: [#229](https://github.com/rresnik2/gametime/pull/229) (#72, the browser test), [#231](https://github.com/rresnik2/gametime/pull/231) (three database fixes) and [#232](https://github.com/rresnik2/gametime/pull/232) (five app fixes). After #231 merges, push its three migrations. Next: a real run of hearts, raids, omens, chat filters, report and block on a phone, and the check on a real iPhone. The web feed losing your place when you go back is fixed in [#230](https://github.com/rresnik2/gametime/pull/230), also waiting on Reece. The accessibility pass (#74) is [#233](https://github.com/rresnik2/gametime/pull/233); its phone checks with VoiceOver and TalkBack are left. The "Blocked · Undo" message is waiting on Reece too, as [#234](https://github.com/rresnik2/gametime/pull/234). Still waiting on others: IVS (sign in to AWS again and recheck), which holds up #59 to #62, #67, #71 and #79; and Biosphere's Vercel project (#130), which its "Play it" link and cover need. The updates below are older.
 
@@ -626,3 +635,4 @@ Mine first, then Reece's main features for context.
 | 2026-12-30 | Phase 21: #233, the accessibility pass (#74) |
 | 2026-12-31 | Phase 21: #234, the "Blocked · Undo" message (#49) |
 | 2026-12-31 | Phase 21: #228's last review gap fixed; #235, the OBS reconnect fix |
+| 2026-12-31 | Phase 21: #236, the web and tablet feed (#17) |
